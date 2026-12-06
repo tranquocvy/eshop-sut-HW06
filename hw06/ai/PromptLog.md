@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-007, prompt gửi ảnh Postman và giao chốt T00. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Phạm vi bản đồng bộ này kết thúc ở P-010, prompt duyệt và giao chốt T01. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -636,4 +636,293 @@ Backend vẫn chạy ở cổng 3000. Chưa commit. Mình dừng để Vỹ revi
 3\. Report.md: điền mục môi trường và mục Postman features đã dùng tới giờ (workspace, collection, folder, environment, variables, pre-request script cấp collection, test script, Newman CLI + htmlextra), kèm link ảnh và báo cáo smoke.\
 4\. AI files: đồng bộ PromptLog tới prompt này; thêm hàng Audit cho các artifact mới (bộ hồ sơ nộp và AI forms ở P-004, Environment.md ở P-005/P-006, collection + environment + smoke ở P-006), bạn đề xuất Verdict và Lý do, cột sửa viết ngôi "tôi" dẫn P-xxx; cập nhật mục 2 và mục 4. Cập nhật README.\
 5\. Commit "test(hw06): set up environment and Newman smoke", push, cập nhật GitCommitLog.txt theo quy ước, báo hash.
+```
+
+<a id="msg-c792989faa7aa35efe60"></a>
+
+### Output
+
+#### Phản hồi 1 — 14:43:20 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ kiểm nội dung và thời điểm của ảnh Console trước khi đưa vào repo. Sau đó mình sẽ chốt tài liệu và PromptLog, thêm các Verdict đề xuất cho P-004 đến P-006, rồi commit và push T00.
+```
+
+<a id="msg-bb5d2b4be8babcea05b4"></a>
+
+#### Phản hồi 2 — 14:44:43 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Ảnh của Vỹ hiển thị workspace `HW06-23120410`, HTTP 200, kết quả 2/2 và dòng `X-Student-Id: 23120410`. Mình đã lưu nguyên ảnh, lấy mốc 14:40 UTC+7 theo đồng hồ trong ảnh, và đồng bộ PromptLog đến P-007.
+```
+
+<a id="msg-8a17c3c7033650cf6b59"></a>
+
+#### Phản hồi 3 — 14:47:29 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã chốt T00 và push lên `main` tại [`bc4b4d10668290aebc2ee679c20311c97f122f69`](https://github.com/tranquocvy/eshop-sut-HW06/commit/bc4b4d10668290aebc2ee679c20311c97f122f69).
+
+- Đã lưu nguyên [ảnh Postman Console](https://github.com/tranquocvy/eshop-sut-HW06/blob/bc4b4d10668290aebc2ee679c20311c97f122f69/hw06/evidence/t00/postman-console-20261206-1440-utc-plus-07.png). Mốc **14:40, 06/12/2026 (UTC+7)** lấy từ đồng hồ trong ảnh. Ảnh hiện `X-Student-Id: 23120410`, HTTP 200 và **2/2 kiểm tra đạt**.
+- Đã chỉnh kết luận restart trong `Environment.md` và cập nhật môi trường, tính năng Postman, ảnh Console và Newman HTML trong [báo cáo T00](https://github.com/tranquocvy/eshop-sut-HW06/blob/bc4b4d10668290aebc2ee679c20311c97f122f69/hw06/Report.md).
+- PromptLog đã đồng bộ đến **P-007**. GitCommitLog ghi lịch sử đến `046c6c8`, theo quy ước xuất log trước commit chứa tệp.
+
+**Ba Verdict mới đề xuất:** Hồ sơ nộp và AI forms — `VALID`. Bản `Environment.md` ban đầu — `INCOMPLETE` vì sai hostname và thiếu kiểm tra restart riêng. Collection, environment và smoke — `VALID`. [AI Audit Report](https://github.com/tranquocvy/eshop-sut-HW06/blob/bc4b4d10668290aebc2ee679c20311c97f122f69/hw06/ai/AI_Audit_Report.md)
+```
+
+<a id="msg-65851b98205fa7d80693"></a>
+
+## P-008
+
+- Timestamp: 14:49:46 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+T00 mình duyệt. Sang T01: thiết kế Agent Skill sinh API test cho EShop (phần G9.5 của đề). Bước này chỉ đề xuất, chưa tạo file, chưa commit.\
+\
+Yêu cầu của mình cho skill:\
+\- Đầu vào: spec + trích FR/SEC trong hw06/inputs/ và tên endpoint. Black-box: không đọc code backend; references của skill không được chứa danh sách lỗi đã biết của SUT.\
+\- Chạy theo stage, mỗi stage do mình gọi bằng một prompt riêng và mình duyệt trước khi sang stage sau: (1) model endpoint, xuất OpenAPI fragment; (2) phân hoạch miền + BVA từng tham số; (3) mô hình trạng thái; (4) ánh xạ SEC-01→07 vào endpoint; (5) JSON Schema response; (6) ghép case ≥35. Output thô từng stage lưu nguyên vào hw06/ai/raw/\<api>/.\
+\- Một nguồn sự thật: hw06/cases/\<api>.json (id, kỹ thuật, tiền điều kiện, request, expected, source AI/STUDENT, P-xxx nguồn, verdict, lý do, bản sửa, knownBug). Script sinh từ đó: Postman collection (dùng pre-request X-Student-Id có sẵn, tests, kiểm schema, biến skipKnownBugs dùng pm.test.skip), file CSV data-driven cho phân hoạch, Excel test case + summary; và script chạy newman + htmlextra.\
+\- Skill đặt ở hw06/skills/\<tên>/ (SKILL.md, references/, scripts/), cài thêm vào skill của bạn để dùng thật ở T02–T04.\
+\
+Việc bây giờ:\
+1\. Đề xuất 2–3 phương án thiết kế khác nhau ở những điểm cần quyết định (ví dụ: thứ tự stage, case sinh ở dạng JSON hay bảng, chạy data-driven bằng CSV hay request riêng, tách collection theo API hay chung một collection, mức tự động giữa các stage). Mỗi phương án nêu ưu nhược và rủi ro với rubric.\
+2\. Liệt kê các quyết định mình cần chốt, dạng câu hỏi có lựa chọn.\
+3\. Nêu cấu trúc file dự kiến và schema cases JSON nháp.\
+Mình sẽ tự chọn và tự vẽ sơ đồ, nên đừng vẽ sơ đồ. Dừng báo mình.
+```
+
+<a id="msg-507d124e3fd25a91b069"></a>
+
+### Output
+
+#### Phản hồi 1 — 14:50:36 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill `course-skill-creator` để đề xuất cấu trúc Agent Skill cho T01. Mình sẽ đối chiếu các yêu cầu của đề với cách Newman xử lý dữ liệu và test bị skip, rồi trình bày các lựa chọn để Vỹ chốt.
+```
+
+<a id="msg-3bedbb5507453c84a040"></a>
+
+#### Phản hồi 2 — 14:52:35 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+````text
+## Ba phương án thiết kế
+
+Mình nghiêng về **A · Một collection chung, CSV cho phân hoạch và request riêng cho kịch bản trạng thái**. Phương án này tận dụng collection `HW06` đã chạy smoke, giữ được một dòng Excel cho mỗi case và giúp đối chiếu lỗi theo ID khi xem Newman. [Collection HW06 hiện tại]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/collections/HW06.postman_collection.json)
+
+| Phương án | Cách làm | Ưu, nhược và rủi ro khi chấm |
+|---|---|---|
+| **A · Collection chung, kết hợp CSV và request riêng** | Giữ `Smoke`, thêm folder theo API. Mỗi nhóm phân hoạch có một request mẫu và CSV riêng. Kịch bản cần setup, nhiều request hoặc teardown dùng các request tường minh. | Demo được cả data-driven và state transition, dùng chung pre-request script, dễ tổng hợp CI. Runner phải chọn đúng folder cho từng CSV để tránh lặp cả collection hoặc đếm trùng case. |
+| **B · Một collection cho mỗi API** | Sinh collection riêng từ từng `cases/<api>.json`. Phần lớn case có request riêng, mỗi API vẫn có một nhóm phân hoạch chạy CSV. Generator sao chép nguyên pre-request script đã duyệt. | Dễ review, chạy lại và lưu minh chứng riêng cho từng API. Tốn thêm cấu hình CI và tổng hợp kết quả. Cần kiểm tra cả ba collection đều giữ header `X-Student-Id`. |
+| **C · Ưu tiên CSV trong một collection chung** | Đưa phần lớn case một request vào CSV. Giữ folder riêng cho các chuỗi trạng thái, setup và teardown. | Collection gọn, tiện chứng minh data-driven. Khó hơn khi phân biệt trường thiếu, `null`, chuỗi rỗng và số. Nếu HTML chỉ hiện tên request mẫu, TA khó đối chiếu đủ số case. Cần gắn `caseId` vào từng assertion và kiểm lại kiểu dữ liệu CSV sau khi nạp. |
+
+Cả ba phương án giữ mục tiêu **≥35 ca AI phân biệt được cho mỗi API ở stage 6**. Phần audit từng ca và phần sinh viên tự bổ sung **ít nhất 5 ca/API** vẫn có dấu vết riêng. Ở G9.5, thiết kế trình sinh, sơ đồ Vỹ tự vẽ và giả mã là phần cần nộp. Hiện thực skill và video demo là phần đề khuyến khích. :codex-file-citation{path="[gốc workspace đã ẩn]/HW06/2026.HW06.API Testing_En.pdf" purpose="source"}
+
+## Quy trình sáu stage
+
+Giữ thứ tự Vỹ đã nêu. Mỗi stage bắt đầu bằng một prompt riêng, lưu nguyên output vào `ai/raw/<api>/` kèm dấu vết `P-xxx`, rồi dừng để Vỹ duyệt. Stage sau dùng kết quả đã duyệt của stage trước. Skill chỉ lấy căn cứ từ API spec và trích FR/SEC được cung cấp cho endpoint. References chứa phương pháp, định dạng và quy tắc kiểm tra. Các lỗi quan sát được chỉ đi vào hồ sơ thực thi hoặc case đã xác minh.
+
+| Stage | Đầu ra để duyệt |
+|---|---|
+| **1. Model endpoint** | OpenAPI fragment có method, path, auth và các tham số có căn cứ. Ghi rõ phần còn thiếu, chẳng hạn mã lỗi và response shape chưa được spec mô tả. |
+| **2. Domain + BVA** | Bảng miền và biên cho từng tham số, dẫn nguồn của từng ràng buộc. Giữ riêng các trường hợp thiếu trường, `null`, chuỗi rỗng và sai kiểu. |
+| **3. Trạng thái** | Trạng thái trước, hành động, trạng thái sau và cách quan sát qua HTTP. Setup dùng fixture riêng. Với chuỗi nhiều request, giữ nguyên tiến trình backend trong suốt case. |
+| **4. Ánh xạ SEC-01–07** | Mỗi SEC được ghi là kiểm trực tiếp qua API, quan sát gián tiếp hoặc ngoài phạm vi. Ví dụ, có thể kiểm `user.password` vắng mặt trong response login, còn cách lưu mật khẩu cần bằng chứng khác. |
+| **5. Response schema** | JSON Schema cho phần hợp đồng đã có căn cứ. Khoảng trống trong spec được ghi riêng để Vỹ quyết định cách kiểm. Đề xuất dùng Draft-07 và xác minh với bản Newman đã ghim. [Tài liệu kiểm schema của Postman](https://learning.postman.com/v11/docs/tests-and-scripts/write-scripts/postman-sandbox-reference/pm-response) |
+| **6. Ghép case** | Ghép miền, trạng thái, SEC và schema thành bộ case có ID ổn định. Kiểm trùng và truy vết nguồn. Sau audit, generator đọc bản case đã duyệt để xuất các định dạng chạy và nộp. |
+
+## Cấu trúc file dự kiến
+
+```text
+hw06/
+├── inputs/<api>/
+│   ├── api-spec.md
+│   └── fr-sec.md
+├── ai/raw/<api>/                 # Output nguyên văn của sáu stage
+├── cases/<api>.json              # Nguồn chính của case và audit
+├── collections/                  # Collection sinh từ cases, dùng environment T00
+├── data/<api>-partitions.csv
+├── reports/<api>/<run>/          # Newman HTML và JSON kết quả
+└── skills/eshop-api-test-generator/
+    ├── SKILL.md
+    ├── references/
+    │   ├── stages.md
+    │   └── cases.schema.json
+    └── scripts/
+        ├── generate.mjs          # Kiểm JSON, xuất collection và CSV
+        ├── run-newman.mjs        # Chạy đúng folder/dataset, xuất báo cáo
+        └── export-excel.mjs      # Xuất sheet Test Cases và Summary
+```
+
+Bản skill trong repo là nguồn chính để cài vào Codex sau khi Vỹ duyệt. Excel lấy nội dung case từ JSON và lấy kết quả thật từ **Newman JSON reporter** theo `caseId`. HTML Extra giữ vai trò minh chứng. Ca chưa chạy hoặc bị skip có trạng thái riêng, để tổng số pass phản ánh đúng các ca đã kiểm. [Newman reporters và iteration data](https://github.com/postmanlabs/newman#reporters)
+
+### Schema nháp của `cases/<api>.json`
+
+```json
+{
+  "schemaVersion": 1,
+  "apiId": "fr02-login",
+  "endpoint": { "method": "POST", "path": "/api/login" },
+  "responseSchemas": {
+    "loginOk": {
+      "type": "object",
+      "required": ["token", "user"],
+      "properties": {
+        "token": { "type": "string" },
+        "user": { "type": "object" }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "FR02-001",
+      "title": "Đăng nhập bằng tài khoản hợp lệ",
+      "techniques": ["DOMAIN", "SCHEMA"],
+      "preconditions": ["Tài khoản có thông tin hợp lệ và chưa bị khóa"],
+      "steps": { "before": [], "after": [] },
+      "request": {
+        "body": {
+          "email": "{{seedUserEmail}}",
+          "password": "{{seedUserPassword}}"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "loginOk",
+        "refs": ["API spec §1.2", "FR-02"]
+      },
+      "source": "AI",
+      "sourcePrompts": ["P-xxx"],
+      "audit": { "verdict": null, "reason": null, "revision": null },
+      "status": "DRAFT",
+      "execution": { "mode": "REQUEST" },
+      "knownBug": null
+    }
+  ]
+}
+```
+
+- **Audit và kết quả chạy.** `audit.verdict` nhận `VALID`, `INVALID` hoặc `INCOMPLETE`. Một ca đã sửa giữ verdict của bản AI ban đầu, ghi thay đổi trong `revision` và chuyển sang `APPROVED` khi Vỹ duyệt. Case do Vỹ bổ sung có `source: "STUDENT"`. `steps.before` và `steps.after` chứa các bước có cấu trúc như setup, lưu biến, kiểm trạng thái và teardown.
+- **Known bug.** Mặc định `knownBug` là `null` và `skipKnownBugs=false`. Sau khi xác minh lỗi, có thể gắn Issue và ID assertion bị ảnh hưởng. Khi bật cờ, generator dùng `pm.test.skip` cho đúng assertion đó. Các assertion khác vẫn chạy và báo cáo ghi riêng `SKIPPED`. [Postman `pm.test.skip`](https://learning.postman.com/docs/tests-and-scripts/write-scripts/postman-sandbox-reference/pm-test-expect/)
+
+## Các quyết định Vỹ cần chốt
+
+1. **Collection và cách chạy:** Chọn **A** collection chung kết hợp CSV, **B** collection riêng theo API, hay **C** ưu tiên CSV?
+2. **Định dạng stage 1–5:** Chọn **bảng/Markdown để review, kèm OpenAPI và JSON Schema ở stage tương ứng** hay **đầu ra có cấu trúc ngay từ mỗi stage** để validator kiểm được sớm hơn? Stage 6 đều chốt bằng `cases/<api>.json`.
+3. **Khi spec thiếu expected:** Chọn **ghi ca khảo sát và chưa tính vào số ca có expected chấm được** hay **cho phép Vỹ duyệt expected tạm có căn cứ**, rồi ghi rõ đó là quy ước kiểm thử?
+4. **Thời điểm xuất artifacts:** Chọn **xuất chính thức sau audit và bổ sung ca sinh viên** hay **xuất bản preview sau khi duyệt stage 6 rồi sinh lại từ case đã audit**? Cả hai giữ việc chạy Newman ở bước Vỹ giao riêng.
+5. **`skipKnownBugs` trong CI:** Chọn **chỉ bật khi chạy local để khoanh vùng** hay **cho phép một lượt CI riêng có ghi rõ các assertion bị skip**? Lượt mặc định vẫn giữ cờ `false`.
+
+Mình dừng ở bản đề xuất. Chưa tạo file, cài skill, vẽ sơ đồ hay commit.
+````
+
+<a id="msg-483d199aee531edf4593"></a>
+
+## P-009
+
+- Timestamp: 14:54:53 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Mình chốt thiết kế:\
+1\. Phương án A: một collection chung HW06, folder theo API, nhưng run-newman chạy riêng từng API (đúng --folder và đúng CSV) để mỗi API có báo cáo HTML/JSON riêng; không đếm trùng case.\
+2\. Stage 1–5 xuất bảng Markdown để mình review; stage 1 kèm OpenAPI fragment (yaml), stage 5 kèm JSON Schema. Validator chạy ở stage 6.\
+3\. Spec thiếu expected: cho mình duyệt expected tạm có căn cứ. Thêm trường oracle cho mỗi case: SPEC / FR / CONVENTION (CONVENTION phải ghi lý do, report sẽ nêu rõ).\
+4\. Chỉ xuất collection/CSV/Excel chính thức sau audit và bổ sung ca sinh viên. Ở bước generate script chỉ validate cases JSON.\
+5\. Cho phép lượt CI có skipKnownBugs=true, báo cáo phải ghi số assertion bị skip và Issue tương ứng; mặc định và lượt local vẫn false.\
+Bổ sung: ID case AI dạng FR02-001, case sinh viên dạng FR02-S01; mỗi dòng CSV có caseId riêng và tên assertion chứa caseId. Thêm hw06/skills/eshop-api-test-generator/design/pseudocode.py thể hiện vòng: gọi LLM theo stage → lưu raw → cổng duyệt của người → stage sau → validate → sinh artifact → Newman. Excel dùng thư viện ghim phiên bản trong hw06/package.json.\
+\
+Làm T01b, dừng ở cuối để mình review, chưa cập nhật AI files, chưa commit:\
+\- Tạo skill theo cấu trúc bạn đề xuất (SKILL.md, references/stages.md, references/cases.schema.json, scripts/generate.mjs, run-newman.mjs, export-excel.mjs, design/pseudocode.py). SKILL.md mô tả rõ 6 stage, prompt mẫu cho từng stage, quy tắc black-box, nơi lưu raw và cổng duyệt.\
+\- Kiểm script bằng một file cases mẫu tối thiểu (2–3 case giả trên GET /api/products, đặt ở thư mục tạm, không đưa vào hw06/cases/): validate, sinh collection + CSV, chạy newman, xuất Excel. Báo kết quả thật.\
+\- Chưa cài skill vào Codex; chờ mình duyệt.\
+\- Không vẽ sơ đồ; mình tự vẽ.
+```
+
+<a id="msg-522000a2e4b41a466be1"></a>
+
+### Output
+
+#### Phản hồi 1 — 14:55:59 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng lại `course-skill-creator` và dùng thêm `skill-creator` để đóng gói T01b. Mình sẽ kiểm script bằng fixture tạm, giữ riêng các đầu ra thử và dừng trước bước cài skill, cập nhật hồ sơ AI hoặc commit.
+```
+
+<a id="msg-9a2bf1b354d33d34f0f7"></a>
+
+#### Phản hồi 2 — 15:02:05 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Bộ script đã có hai chế độ: `validate` chỉ kiểm JSON, còn `build` chỉ xuất các ca đã duyệt. Mình sẽ chạy ba case tạm qua cả folder request riêng và folder CSV để kiểm ID, kết quả Newman và bảng Excel có khớp nhau không.
+```
+
+<a id="msg-a2d9b0963984936ea500"></a>
+
+#### Phản hồi 3 — 15:03:37 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Lượt thử đầu cho thấy request nhiều bước chạy được, nhưng script CSV trùng tên với một biến có sẵn trong Postman Sandbox. Mình đã bọc script sinh ra trong phạm vi riêng và sẽ chạy lại cả hai folder trước khi xác nhận kết quả Excel.
+```
+
+<a id="msg-e6e636d51cb04cde985c"></a>
+
+#### Phản hồi 4 — 15:06:11 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã tạo đủ 7 tệp cho [Agent Skill T01b]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/skills/eshop-api-test-generator/SKILL.md), gồm schema, ba script và [giả mã G9.5]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/skills/eshop-api-test-generator/design/pseudocode.py). Validator của skill báo hợp lệ. ExcelJS **4.4.0** được ghim trong `hw06/package.json` và lockfile.
+
+**Kết quả chạy thật trên fixture tạm `GET /api/products`**
+
+- Validate JSON và sinh collection/CSV thành công. Hai dòng CSV có ID riêng. Ca còn lại dùng chuỗi hai request.
+- Newman chạy **3 case qua 4 request, 11 assertion pass, 0 fail, 0 skip**. HTML của cả hai folder có host `localhost` và header `X-Student-Id`.
+- Đã mở lại Excel và đối chiếu **3 dòng case** cùng số liệu ở sheet `Summary`. [Excel mẫu]([thư mục cá nhân đã ẩn]/AppData/Local/Temp/hw06-t01b-dceaf0df/test-cases.xlsx) · [JSON kết quả]([thư mục cá nhân đã ẩn]/AppData/Local/Temp/hw06-t01b-dceaf0df/reports/fr05-products/summary.json)
+- Lượt mô phỏng CI ghi đúng **1 assertion skip** kèm Issue giả lập và **10 assertion pass**.
+
+Bộ test chính thức T02–T04 chưa chạy. Mình dừng để Vỹ review. Chưa cài skill vào Codex, cập nhật AI files, vẽ sơ đồ hay commit.
+```
+
+<a id="msg-32f6c9a353ef51912fc6"></a>
+
+## P-010
+
+- Timestamp: 15:07:47 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+T01b mình duyệt, sửa 1 điểm rồi chốt:\
+1\. Báo cáo HTML phải hiện body request và response (đây là bằng chứng lỗi cho Issue và cho TA), chỉ che header Authorization và giá trị token. Sửa run-newman.mjs và stages.md, chạy lại fixture tạm để xác nhận body hiện trong HTML và token bị che.\
+2\. Ghi chú cho sau này (chưa làm): cuối bài cần thêm một Excel gộp 3 API với sheet Summary tổng; export-excel.mjs nên hỗ trợ nhiều file cases.\
+3\. Cài skill cho bạn dùng thật từ T02: liên kết (junction) từ thư mục skill của bạn tới hw06/skills/eshop-api-test-generator để repo là nguồn duy nhất; nếu không liên kết được thì copy và ghi rõ cách đồng bộ.\
+4\. Bước chốt: đồng bộ PromptLog; thêm hàng Audit cho đề xuất thiết kế T01a (P-008) và bộ skill T01b (bạn đề xuất Verdict, cột sửa ngôi "tôi" dẫn P-xxx; mình đã chốt 5 quyết định thiết kế và bổ sung ID case, pseudocode, thư viện Excel, hiện body HTML); cập nhật mục 2 và 4; Report.md mục Agent Skill: mô tả 6 stage, các quyết định mình chọn, link SKILL.md và pseudocode, ghi "sơ đồ: sinh viên tự vẽ, sẽ bổ sung"; README. Commit "feat(hw06): add AI-driven API test generator skill", push, cập nhật GitCommitLog.txt, báo hash.
 ```

@@ -4,6 +4,8 @@
   "private": true,
   "description": "API testing tools for EShop HW06",
   "devDependencies": {
+    "ajv": "6.15.0",
+    "exceljs": "4.4.0",
     "newman": "6.2.3",
     "newman-reporter-htmlextra": "1.23.1"
   }

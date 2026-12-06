@@ -75,11 +75,25 @@ Lượt Newman có **1 request, 2 assertion pass, 0 fail**. Báo cáo xác nhậ
 
 ## 5. Agent Skill
 
-| Hạng mục | Kết quả và minh chứng |
+Tôi thiết kế quy trình G9.5 cho một endpoint mỗi lượt, dựa trên API spec và trích FR/SEC trong `inputs/`. Mỗi stage do tôi gọi bằng một prompt riêng. Codex lưu output nguyên văn vào `ai/raw/<api>/` và chờ tôi duyệt. Quy trình lấy căn cứ từ tài liệu và các kết quả đã duyệt, với quan sát hệ thống qua HTTP. [SKILL.md](skills/eshop-api-test-generator/SKILL.md) · [Giả mã G9.5](skills/eshop-api-test-generator/design/pseudocode.py)
+
+| Stage | Đầu ra để tôi review |
 | --- | --- |
-| Thiết kế trình sinh API test và sơ đồ do sinh viên tự vẽ | Chưa thực hiện |
-| Giả mã | Chưa thực hiện |
-| Hiện thực Agent Skill và demo (tùy chọn) | Chưa thực hiện |
+| 1. Model endpoint | Bảng Markdown về đường dẫn, auth, tham số và phản hồi, kèm OpenAPI fragment YAML. |
+| 2. Domain và BVA | Bảng phân hoạch từng tham số, giá trị biên và nguồn. |
+| 3. Trạng thái | Bảng trạng thái trước, hành động, trạng thái sau và cách quan sát. |
+| 4. Ánh xạ SEC | Bảng SEC-01–07 với phạm vi và bằng chứng HTTP có thể quan sát. |
+| 5. Response schema | Bảng hợp đồng phản hồi và JSON Schema. |
+| 6. Ghép case | Ít nhất 35 ca AI cho API, lưu vào `cases/<api>.json` và chạy validator. |
+
+- Tôi chọn một collection **HW06** chung, có folder riêng cho từng API. Runner gọi Newman riêng từng API, chạy folder request và folder CSV với file dữ liệu tương ứng. Mỗi hàng CSV và tên assertion truy được tới một `caseId`. Mã ca AI dạng `FR02-001`, mã ca tôi viết dạng `FR02-S01`.
+- Expected ghi `oracle` là `SPEC`, `FR` hoặc `CONVENTION`. Tôi duyệt expected tạm với lý do cụ thể khi spec thiếu. Runner lấy bộ case đã audit và bổ sung ca sinh viên để xuất collection, CSV và Excel chính thức. Bước generate chỉ validate JSON.
+- Lượt mặc định và local để `skipKnownBugs=false`. Một lượt CI riêng có thể bật cờ và ghi số assertion skip cùng Issue. Newman xuất HTML và JSON theo API. HTML giữ request/response body và che header `Authorization` cùng giá trị token.
+- Tôi yêu cầu dùng [ExcelJS 4.4.0](package.json) đã ghim phiên bản để sinh sheet Test Cases và Summary. **Cuối bài:** mở rộng `export-excel.mjs` để nhận nhiều file cases và xuất một workbook gộp ba API, có sheet **Summary** tổng.
+
+Fixture tạm ở T01 kiểm được validate, build collection và CSV, chạy Newman, xuất Excel và thống kê assertion skip. Lượt kiểm lại HTML dùng thêm request login và đọc hồ sơ trên local. Kết quả là 3 case đạt, 14 assertion đạt. Body request, response và các header thông thường vẫn hiện. Token và header Authorization đã được che.
+
+**Sơ đồ: sinh viên tự vẽ, sẽ bổ sung**. Video demo chưa thực hiện.
 
 ## 6. Tổng hợp lỗi
 

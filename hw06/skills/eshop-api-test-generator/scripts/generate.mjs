@@ -1,0 +1,309 @@
+import Ajv from 'ajv';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+
+export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+export const fixtureOption = { type: 'boolean', default: false };
+export const segmentName = (apiId, mode) => apiId + '-' + mode;
+export const csvName = (apiId) => apiId + '-partitions.csv';
+
+export function writeJson(file, data) {
+  save(file, JSON.stringify(data, null, 2) + '\n');
+}
+
+function save(file, data) {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, data, 'utf8');
+}
+
+export function requireArgs(positionals, values, required, size = 1) {
+  if (positionals.length !== size || required.some((option) => !values[option])) {
+    throw new Error('Expected ' + size + ' positional argument(s) and options ' + required.join(', '));
+  }
+}
+
+function ensure(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const ajv = new Ajv({ allErrors: true, schemaId: 'auto' });
+const validateCases = ajv.compile(readJson(new URL('../references/cases.schema.json', import.meta.url)));
+
+export function loadCases(file, { fixture = false, ready = false } = {}) {
+  const doc = readJson(file);
+  ensure(validateCases(doc), 'Cases JSON: ' + ajv.errorsText(validateCases.errors));
+  const prefix = doc.apiId.slice(0, 4).toUpperCase() + '-';
+  const ids = new Set();
+  const csvRows = [];
+  validatePath(doc.endpoint.path);
+  for (const [name, schema] of Object.entries(doc.responseSchemas)) {
+    try {
+      new Ajv({ allErrors: true, schemaId: 'auto' }).compile(schema);
+    } catch (error) {
+      throw new Error('Response schema ' + name + ': ' + error.message);
+    }
+  }
+  for (const test of doc.cases) {
+    ensure(test.id.startsWith(prefix) && !ids.has(test.id), 'Duplicate ID or wrong FR prefix: ' + test.id);
+    ids.add(test.id);
+    validateCase(test, doc.responseSchemas, ready);
+    if (test.status === 'APPROVED' && test.execution.mode === 'CSV') csvRows.push(test);
+  }
+  ensure(fixture || doc.cases.filter((test) => test.source === 'AI').length >= 35, 'Expected at least 35 AI cases for this API');
+  if (ready) {
+    ensure(fixture || doc.cases.filter((test) => test.status === 'APPROVED' && test.source === 'STUDENT').length >= 5,
+      'Expected at least five approved student cases');
+    ensure(doc.cases.some((test) => test.status === 'APPROVED'), 'No approved cases to export');
+    ensure(new Set(csvRows.map((test) => Object.hasOwn(test.request, 'body'))).size <= 1,
+      'CSV cases for one API must agree on body presence; use REQUEST for a different shape');
+  }
+  return doc;
+}
+
+function validatePath(path) {
+  ensure(!path.includes('..') && !path.includes('//'), 'Use an unambiguous relative API path: ' + path);
+}
+
+function validateCase(test, schemas, ready) {
+  const steps = stepsOf(test);
+  const stepIds = new Set();
+  const allChecks = new Set();
+  for (const step of steps) {
+    ensure(!stepIds.has(step.id), test.id + ': duplicate step id ' + step.id);
+    stepIds.add(step.id);
+    if (step.request.path) validatePath(step.request.path);
+    for (const name of Object.keys(step.request.headers ?? {})) {
+      ensure(!/^(authorization|x-student-id|host)$/i.test(name), test.id + ': use bearerVariable and the collection header script');
+    }
+    if (step.expected.schemaRef) {
+      ensure(Object.hasOwn(schemas, step.expected.schemaRef), test.id + ': unknown response schema ' + step.expected.schemaRef);
+    }
+    const checks = expectedCheckIds(step);
+    ensure(new Set(checks).size === checks.length, test.id + ': duplicate assertion id in ' + step.id);
+    for (const check of checks) allChecks.add(step.id + ':' + check);
+  }
+  if (test.execution.mode === 'CSV') {
+    ensure(steps.length === 1 && !test.request.delayMsBefore, test.id + ': CSV needs one request without a delay');
+  }
+  if (test.knownBug) {
+    ensure(test.status === 'APPROVED' && test.knownBug.assertionIds.every((id) => allChecks.has(id)),
+      test.id + ': knownBug must refer to existing assertions in an approved case');
+  }
+  if (!ready) return;
+  ensure(test.status !== 'DRAFT', test.id + ': complete review before export');
+  if (test.source === 'AI') {
+    ensure(test.audit.verdict && test.audit.reason?.trim(), test.id + ': AI case needs an audit verdict and reason');
+    if (test.status === 'APPROVED' && test.audit.verdict !== 'VALID') {
+      ensure(test.audit.revision?.trim(), test.id + ': document the student revision before export');
+    }
+  }
+}
+
+export function stepsOf(test) {
+  return [...test.steps.before, { id: 'main', request: test.request, expected: test.expected }, ...test.steps.after];
+}
+
+export function expectedCheckIds(step) {
+  return ['status', ...(step.expected.schemaRef ? ['schema'] : []), ...(step.expected.assertions ?? []).map((check) => check.id)];
+}
+
+export function segmentsOf(doc) {
+  const approved = doc.cases.filter((test) => test.status === 'APPROVED');
+  return [
+    { mode: 'requests', cases: approved.filter((test) => test.execution.mode === 'REQUEST') },
+    { mode: 'csv', cases: approved.filter((test) => test.execution.mode === 'CSV') },
+  ].filter((segment) => segment.cases.length);
+}
+
+export function collectionMarker(doc) {
+  return 'HW06 generated ' + doc.apiId + ' sha256=' + createHash('sha256').update(JSON.stringify(doc)).digest('hex');
+}
+
+export function renderCsv(rows) {
+  const quote = (value) => '"' + value.replaceAll('"', '""') + '"';
+  return ['caseId,requestJson', ...rows.map((test) => [quote(test.id), quote(JSON.stringify(test.request))].join(','))].join('\n') + '\n';
+}
+
+// These functions execute in the Postman sandbox after being embedded in a collection.
+function prepareRequest(config, resetCaptures) {
+  if (resetCaptures) {
+    for (const name of Object.keys(pm.collectionVariables.toObject())) {
+      if (name.startsWith('case_')) pm.collectionVariables.unset(name);
+    }
+  }
+  function requiredVariable(name) {
+    const value = pm.variables.get(name);
+    if (value === undefined || value === null || value === '') {
+      pm.execution.skipRequest();
+      throw new Error('Missing request variable: ' + name);
+    }
+    return value;
+  }
+  for (const match of pm.request.url.toString().matchAll(/\{\{(case_[A-Za-z0-9_]+)\}\}/g)) {
+    requiredVariable(match[1]);
+  }
+  function readValue(value) {
+    if (typeof value === 'string') {
+      const match = /^\{\{([A-Za-z][A-Za-z0-9_]*)\}\}$/.exec(value);
+      return match ? requiredVariable(match[1]) : pm.variables.replaceIn(value);
+    }
+    if (Array.isArray(value)) return value.map(readValue);
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, readValue(item)]));
+    }
+    return value;
+  }
+  if (config.bearerVariable) {
+    const token = requiredVariable(config.bearerVariable);
+    pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + token });
+  }
+  for (const [key, value] of Object.entries(config.headers ?? {})) {
+    pm.request.headers.upsert({ key, value: String(readValue(value)) });
+  }
+  pm.request.url.query.clear();
+  for (const [key, value] of Object.entries(config.query ?? {})) {
+    pm.request.url.query.add({ key, value: value === null ? '' : String(readValue(value)) });
+  }
+  if (Object.prototype.hasOwnProperty.call(config, 'body')) {
+    pm.request.body.update({ mode: 'raw', raw: JSON.stringify(readValue(config.body)) });
+    if (!pm.request.headers.has('Content-Type')) {
+      pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });
+    }
+  }
+  if (config.delayMsBefore) setTimeout(function () {}, config.delayMsBefore);
+}
+
+function checkResponse(test, schema, kind) {
+  const label = '[' + test.id + '] ' + kind + ':';
+  const payload = () => pm.response.json();
+  const lookup = (object, path) => path.reduce((value, key) => value == null ? undefined : value[key], object);
+  const valueOf = (value) => {
+    if (typeof value !== 'string') return value;
+    const match = /^\{\{([A-Za-z][A-Za-z0-9_]*)\}\}$/.exec(value);
+    return match ? pm.variables.get(match[1]) : pm.variables.replaceIn(value);
+  };
+  function check(id, fn) {
+    const key = kind + ':' + id;
+    if (pm.variables.get('skipKnownBugs') === 'true' && test.knownBug?.assertionIds.includes(key)) {
+      pm.test.skip(label + id + ' (Issue ' + test.knownBug.issue + ')');
+    } else {
+      pm.test(label + id, fn);
+    }
+  }
+  const statuses = [].concat(test.expected.status);
+  check('status', () => pm.expect(pm.response.code).to.be.oneOf(statuses));
+  if (schema) check('schema', () => pm.response.to.have.jsonSchema(schema));
+  for (const rule of test.expected.assertions ?? []) {
+    check(rule.id, () => {
+      const actual = lookup(payload(), rule.path);
+      switch (rule.op) {
+        case 'exists': pm.expect(actual).not.to.equal(undefined); break;
+        case 'absent': pm.expect(actual).to.equal(undefined); break;
+        case 'equals': pm.expect(actual).to.eql(valueOf(rule.value)); break;
+        case 'lengthEquals': pm.expect(actual).to.have.lengthOf(rule.value); break;
+        case 'matchingCount':
+          pm.expect(actual).to.be.an('array');
+          pm.expect(actual.filter((item) => item && Object.entries(rule.where).every(
+            ([key, value]) => item[key] === valueOf(value),
+          ))).to.have.lengthOf(rule.value);
+          break;
+      }
+    });
+  }
+  if (statuses.includes(pm.response.code)) {
+    for (const [name, path] of Object.entries(test.capture ?? {})) {
+      const value = lookup(payload(), path);
+      if (value !== undefined && value !== null) pm.collectionVariables.set(name, value);
+    }
+  }
+}
+
+function event(listen, source) {
+  return { listen, script: { type: 'text/javascript', exec: ['(() => {', ...source.split('\n'), '})();'] } };
+}
+
+function requestTemplate(endpoint, hasBody) {
+  const request = { method: endpoint.method, header: [], url: '{{baseUrl}}' + endpoint.path };
+  if (hasBody) request.body = { mode: 'raw', raw: '{}' };
+  return request;
+}
+
+const asCode = JSON.stringify;
+
+function asRequests(doc, test) {
+  const steps = stepsOf(test);
+  return steps.map((step, index) => {
+    const endpoint = step.id === 'main' ? doc.endpoint : step.request;
+    const request = requestTemplate(endpoint, Object.hasOwn(step.request, 'body'));
+    const checks = { id: test.id, expected: step.expected, knownBug: test.knownBug, capture: step.capture };
+    const schema = doc.responseSchemas[step.expected.schemaRef] ?? null;
+    return {
+      name: test.id + ' ' + step.id,
+      request,
+      event: [
+        event('prerequest', prepareRequest.toString() + '\nprepareRequest(' + asCode(step.request) + ', ' + asCode(index === 0) + ');'),
+        event('test', checkResponse.toString() + '\ncheckResponse(' + asCode(checks) + ', ' + asCode(schema) + ', ' + asCode(step.id) + ');'),
+      ],
+    };
+  });
+}
+
+function asCsvRequest(doc, cases) {
+  const table = Object.fromEntries(cases.map((test) => [test.id, { id: test.id, expected: test.expected, knownBug: test.knownBug }]));
+  return {
+    name: doc.apiId + ' CSV partitions',
+    request: requestTemplate(doc.endpoint, Object.hasOwn(cases[0].request, 'body')),
+    event: [
+      event('prerequest', prepareRequest.toString() + "\nprepareRequest(JSON.parse(pm.iterationData.get('requestJson')), true);"),
+      event('test', checkResponse.toString() + '\nconst tests = ' + asCode(table) +
+        ";\nconst test = tests[pm.iterationData.get('caseId')];\nif (!test) throw new Error('Unknown caseId in CSV');\n" +
+        'const schemas = ' + asCode(doc.responseSchemas) + ";\ncheckResponse(test, schemas[test.expected.schemaRef], 'main');"),
+    ],
+  };
+}
+
+function build(doc, options) {
+  const collection = readJson(options.collection);
+  ensure(collection.info?.name === 'HW06' && Array.isArray(collection.item), 'Expected the shared HW06 collection');
+  ensure(collection.event?.some((item) => item.listen === 'prerequest' &&
+    item.script?.exec?.join('\n').includes('X-Student-Id')), 'Missing collection-level X-Student-Id script');
+  const folders = segmentsOf(doc).map(({ mode, cases }) => {
+    if (mode === 'csv') save(join(options['data-dir'], csvName(doc.apiId)), renderCsv(cases));
+    const items = mode === 'csv' ? [asCsvRequest(doc, cases)] : cases.flatMap((test) => asRequests(doc, test));
+    return { name: segmentName(doc.apiId, mode), item: items };
+  });
+  const existing = collection.item.findIndex((item) => item.name === doc.apiId);
+  const generated = { name: doc.apiId, description: collectionMarker(doc), item: folders };
+  if (existing === -1) {
+    collection.item.push(generated);
+  } else {
+    ensure(collection.item[existing].description?.startsWith('HW06 generated ' + doc.apiId + ' sha256='),
+      'A non-generated folder already uses the API id');
+    collection.item[existing] = generated;
+  }
+  writeJson(options.out, collection);
+}
+
+function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { fixture: fixtureOption, collection: { type: 'string' }, out: { type: 'string' }, 'data-dir': { type: 'string' } },
+  });
+  const [command, file] = positionals;
+  ensure(command === 'validate' || command === 'build', 'Use generate.mjs validate|build <cases.json>');
+  const ready = command === 'build';
+  requireArgs(positionals, values, ready ? ['collection', 'out', 'data-dir'] : [], 2);
+  const doc = loadCases(file, { fixture: values.fixture, ready });
+  if (ready) build(doc, values);
+  console.log(command + ': ' + doc.apiId + ', ' + doc.cases.length + ' cases');
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  try { main(); } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

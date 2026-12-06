@@ -32,6 +32,7 @@ Smoke môi trường T00 chạy `GET /api/products`. Postman Desktop và Newman 
 
 - [Báo cáo kiểm thử API](Report.md)
 - [Môi trường kiểm thử](Environment.md)
+- [Agent Skill sinh API test](skills/eshop-api-test-generator/SKILL.md) và [giả mã G9.5](skills/eshop-api-test-generator/design/pseudocode.py)
 - [Collection Postman](collections/HW06.postman_collection.json) và [environment local](collections/HW06.Local.postman_environment.json)
 - [Ảnh Postman Console](evidence/t00/postman-console-20261206-1440-utc-plus-07.png) và [Newman smoke HTML](reports/t00-smoke/newman.html)
 - [Git commit log](GitCommitLog.txt)
