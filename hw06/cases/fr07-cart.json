@@ -197,11 +197,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · ID dương được xác nhận vắng khỏi catalog. Lớp 4xx và cart-error-json đúng CONVENTION cho ID không tồn tại.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -249,11 +249,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · ID âm là lớp dữ liệu riêng. Oracle tạm 4xx đúng CONVENTION và schema lỗi kiểm vắng dữ liệu giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -301,11 +301,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · ID 0 là đại diện tại biên. Oracle tạm 4xx đúng CONVENTION và có schema lỗi giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -353,11 +353,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Chuỗi chữ được gửi ở đúng trường ID, kỳ vọng 4xx theo CONVENTION và có kiểm thân lỗi vắng dữ liệu giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -404,11 +404,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Bỏ đúng key id trong fixture hợp lệ, giữ kỳ vọng 4xx theo CONVENTION và kiểm cart-error-json.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -458,11 +458,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Quantity 0 vi phạm biên dưới 1 của FR-06. Ca giữ oracle FR, kiểm lớp 4xx và thân lỗi vắng dữ liệu giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -511,11 +511,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Quantity nguyên âm nằm ngoài miền FR-06. Ca giữ oracle FR, kiểm 4xx và cart-error-json.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -564,11 +564,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Quantity 1.5 vi phạm ràng buộc số nguyên của FR-06. Ca giữ oracle FR, kiểm 4xx và cart-error-json.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -615,11 +615,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Thiếu quantity là lớp chưa có mã cụ thể trong spec. Oracle CONVENTION dùng 4xx và kiểm dữ liệu giỏ vắng trong lỗi JSON.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -662,11 +662,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Object rỗng tách khỏi payload dài 0 byte. Oracle 4xx theo CONVENTION và gắn cart-error-json.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -712,11 +712,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Raw body dài 0 byte với Content-Type JSON giữ nguyên điểm kiểm trên wire. 4xx theo CONVENTION và có schema lỗi giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -762,11 +762,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Raw body sai cú pháp được gửi ở media type JSON. 4xx theo CONVENTION và có cart-error-json khi response là JSON.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -812,11 +812,11 @@
       ],
       "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Payload văn bản thường đúng lớp text/plain, kiểm 4xx theo CONVENTION và dùng schema lỗi giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -960,6 +960,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -989,7 +995,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -1022,11 +1029,11 @@
       ],
       "oracleReason": "Request sai cần bị từ chối và GET phải giữ đúng dòng đã có.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · POST thiếu body có oracle 4xx và schema lỗi giỏ. So sánh sau từ chối chưa kiểm tên dòng trong snapshot, nên có thể bỏ qua một thay đổi của dữ liệu giỏ.",
+        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1178,7 +1185,7 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "CONVENTION",
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "P-037 · POST và GET cart thành công trả 200.",
@@ -1186,13 +1193,13 @@
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "Body theo SPEC §4.2, xác minh HTTP 200 và đọc lại đúng ID, giá và lượng theo các oracle đã duyệt.",
+      "oracleReason": "Mã 200 và đơn giá hiệu lực bằng giá catalog theo P-037. SPEC §4.2 làm căn cứ cho endpoint và body.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INVALID",
+        "reason": "Bản AI gốc gán SPEC cho mã thành công của POST cart. Mục §4.2 chỉ nêu endpoint và body. Dòng 60 của bản trích api-spec.md nêu 200 OK cho POST /api/login. Mã 200 của cart và đơn giá hiệu lực lấy từ CONVENTION P-037.",
+        "revision": "Đổi nguồn oracle chính thành CONVENTION và giữ SPEC §4.2 làm căn cứ cho request."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1274,7 +1281,17 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "catalog-fixture-200"
+              "schemaRef": "catalog-fixture-200",
+              "assertions": [
+                {
+                  "id": "fixture-id-equals-one",
+                  "op": "equals",
+                  "path": [
+                    "id"
+                  ],
+                  "value": 1
+                }
+              ]
             },
             "capture": {
               "case_fr07_a_id": [
@@ -1377,11 +1394,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · Oracle hai nhánh đúng nhưng body chứa chuỗi 1 trong khi catalog lấy ID từ biến môi trường. Thiếu assertion xác nhận ID trả về từ fixture thực sự bằng 1.",
+        "revision": "Thêm assertion id số 1 trên phản hồi catalog để ràng buộc fixture với chuỗi ID thực gửi."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1570,11 +1587,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Thiếu name có hai nhánh theo CONVENTION. Nhánh 200 kiểm schema, dòng đúng ID, giá và lượng rồi lưu tên quan sát. Nhánh 4xx kiểm schema lỗi và giỏ vẫn rỗng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1764,11 +1781,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Tên rỗng được phân biệt với thiếu key. Ca kiểm schema và dòng hợp lệ nếu thêm thành công, hoặc cart-error-json và giỏ rỗng nếu từ chối.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1958,11 +1975,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Tên kiểu số đúng lớp sai kiểu. Nhánh chấp nhận kiểm schema GET có tên chuỗi và đúng dòng, nhánh từ chối kiểm body lỗi cùng trạng thái rỗng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2147,11 +2164,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giá dương thấp hơn giá catalog của fixture. Nhánh 200 đối chiếu giá hiệu lực, nhánh 4xx kiểm cart-error-json và giỏ rỗng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2336,11 +2353,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giá cao hơn miền giá catalog của fixture. Nhánh 200 yêu cầu giá chuẩn, nhánh 4xx kiểm schema lỗi và giữ giỏ rỗng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2526,11 +2543,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giá dương rất thấp là biến thể đã duyệt trong kiểm toàn vẹn giá. Kỳ vọng hai nhánh và kiểm GET độc lập giá gửi.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2716,11 +2733,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giá âm trái giá catalog dương. Ca kiểm đúng giá trong GET nếu 200 và giỏ rỗng cùng schema lỗi nếu 4xx.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2906,11 +2923,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giá 0 khác giá dương của catalog fixture. Giá hiệu lực hoặc bất biến giỏ rỗng đều được kiểm theo từng nhánh.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3094,11 +3111,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Chuỗi số lệch catalog dùng CONVENTION đã chốt. Nhánh 200 kiểm giá catalog thật, nhánh 4xx kiểm vắng dữ liệu giỏ và không thêm dòng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3282,11 +3299,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Chuỗi không biểu diễn số vẫn dùng oracle xử lý an toàn hoặc từ chối. Ca kiểm schema và trạng thái tương ứng của cả hai nhánh.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3469,11 +3486,11 @@
       ],
       "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Thiếu price không bị quy là sai cứng. Ca chấp nhận dùng giá danh mục hoặc từ chối kèm kiểm đúng giá hiệu lực và giỏ khi đọc lại.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3658,11 +3675,11 @@
       ],
       "oracleReason": "Điểm thăm dò chưa có giới hạn trên đã chốt. Nếu chấp nhận, GET lưu đúng 1000000. Nếu từ chối 4xx, giỏ vẫn rỗng.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Điểm thăm dò lớn không giả định biên trên. Nhánh 200 kiểm đúng quantity đã gửi, nhánh 4xx bảo toàn giỏ rỗng và dùng schema lỗi.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3846,11 +3863,11 @@
       ],
       "oracleReason": "Nếu API xử lý kiểu chuỗi an toàn, GET chỉ có quantity số nguyên 1. Nhánh 4xx giữ giỏ rỗng.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Chuỗi biểu diễn quantity 1 theo CONVENTION P-038. Nhánh 200 kiểm quantity số nguyên 1 và đúng giá, nhánh 4xx dùng schema lỗi và giữ giỏ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4019,11 +4036,11 @@
       ],
       "oracleReason": "Chuỗi không biểu diễn số không được tạo quantity sai. Nhánh 4xx hoặc phản hồi xử lý an toàn đều phải giữ giỏ rỗng theo oracle tạm.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Chuỗi không biểu diễn quantity dùng oracle an toàn: cả hai nhánh không được tạo dòng mới. Mọi phản hồi 200 và 4xx đều gắn schema tương ứng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4148,6 +4165,14 @@
                     "price": "{{case_fr07_a_price}}",
                     "quantity": 1
                   }
+                },
+                {
+                  "id": "extra-note-not-stored",
+                  "op": "absent",
+                  "path": [
+                    0,
+                    "note"
+                  ]
                 }
               ]
             }
@@ -4183,11 +4208,11 @@
       ],
       "oracleReason": "Xác minh trạng thái nghiệp vụ giống baseline không có note.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · POST và GET có schema, đúng ID, lượng và giá. Bản gốc vẫn có thể pass khi GET giữ lại trường note dư, nên chưa kiểm đủ yêu cầu bỏ qua trường.",
+        "revision": "Kiểm dòng cart đọc lại không chứa note để xác minh field dư được bỏ qua."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4499,6 +4524,24 @@
                     "price": "{{case_fr07_b_price}}",
                     "quantity": 1
                   }
+                },
+                {
+                  "id": "one-line-a-by-id",
+                  "op": "matchingCount",
+                  "path": [],
+                  "value": 1,
+                  "where": {
+                    "id": "{{case_fr07_a_id}}"
+                  }
+                },
+                {
+                  "id": "one-line-b-by-id",
+                  "op": "matchingCount",
+                  "path": [],
+                  "value": 1,
+                  "where": {
+                    "id": "{{case_fr07_b_id}}"
+                  }
                 }
               ]
             }
@@ -4533,11 +4576,11 @@
         "P-039 duyệt schema response 200 của stage 5."
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · Lần thêm lại A đã kiểm một dòng và lượng 3. Ở bước thêm B, hai bộ điều kiện ID và lượng có thể khớp hai dòng cùng ID nếu hai fixture alias. Thiếu kiểm số dòng theo từng ID.",
+        "revision": "Thêm đếm đúng một dòng của mỗi ID sau khi thêm B, độc lập với assertion quantity."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4721,6 +4764,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           },
           {
@@ -4768,7 +4817,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -4796,19 +4846,20 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
-        "ST-02 · hai JWT đọc giỏ riêng theo P-037/P-038.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "FR-07 · hành vi giỏ hàng. ST-02 đã duyệt tại P-038 và ánh xạ SEC-02 đã duyệt tại P-039 · hai JWT đọc hai giỏ riêng.",
+        "P-037 · CONVENTION cho GET 200. P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "Hai JWT hợp lệ cho hai User. A thấy dòng của A và B chỉ thấy mảng rỗng của B.",
+      "oracleReason": "Áp dụng SEC-02 cho giỏ hàng FR-07 theo ST-02 đã duyệt. User A thấy dòng của mình còn giỏ User B vẫn rỗng. Mã GET 200 theo CONVENTION P-037.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gốc dùng JWT riêng cho A và B, kiểm giỏ A có dòng đã thêm và giỏ B vẫn rỗng, kèm schema GET 200. Hành vi cô lập có căn cứ SEC-02/FR-07 theo ST-02. Mã GET 200 là chi tiết CONVENTION P-037.",
+        "revision": "Ghi nguồn chính là SEC-02/FR-07 theo ST-02. Lần rà soát trước đã bổ sung so tên dòng A khi đọc lại."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -5008,6 +5059,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -5037,7 +5094,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -5084,19 +5142,21 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "CONVENTION P-037/P-038 · mã 401/403 và body vắng dữ liệu giỏ.",
         "ST-03 · SEC-02",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "JWT thiếu hoặc sai phải bị từ chối, response JSON không có dữ liệu giỏ và hai snapshot được giữ nguyên.",
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ cho cart. Mã 401/403 và body vắng dữ liệu giỏ là chi tiết CONVENTION P-037/P-038.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Ca gốc kiểm GET thiếu Authorization bị từ chối theo SEC-02 và dùng cart-error-json để xác nhận body vắng dữ liệu giỏ. Mã 401/403 là chi tiết CONVENTION P-037/P-038.",
+        "revision": "Ghi nguồn chính là SEC-02 và dẫn riêng CONVENTION cho mã HTTP. Lần rà soát trước đã bổ sung đối chiếu tên dòng giỏ A."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -5296,6 +5356,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -5325,7 +5391,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -5376,19 +5443,21 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "CONVENTION P-037/P-038 · mã 401/403 và body vắng dữ liệu giỏ.",
         "ST-04 · SEC-02",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "JWT thiếu hoặc sai phải bị từ chối, response JSON không có dữ liệu giỏ và hai snapshot được giữ nguyên.",
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ cho cart. Mã 401/403 và body vắng dữ liệu giỏ là chi tiết CONVENTION P-037/P-038.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Ca gốc kiểm POST thiếu Authorization bị từ chối theo SEC-02 và dùng cart-error-json để xác nhận body vắng dữ liệu giỏ. Ca gốc còn kiểm giỏ giữ nguyên sau POST. Mã 401/403 là chi tiết CONVENTION P-037/P-038.",
+        "revision": "Ghi nguồn chính là SEC-02 và dẫn riêng CONVENTION cho mã HTTP. Lần rà soát trước đã bổ sung đối chiếu tên dòng giỏ A."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -5589,6 +5658,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -5618,7 +5693,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -5666,19 +5742,21 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "CONVENTION P-037/P-038 · mã 401/403 và body vắng dữ liệu giỏ.",
         "P-038 · SEC-02, lỗi cấu trúc JWT ở GET.",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "JWT thiếu hoặc sai phải bị từ chối, response JSON không có dữ liệu giỏ và hai snapshot được giữ nguyên.",
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ cho cart. Mã 401/403 và body vắng dữ liệu giỏ là chi tiết CONVENTION P-037/P-038.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Ca gốc kiểm GET với JWT sai cấu trúc bị từ chối theo SEC-02 và dùng cart-error-json để xác nhận body vắng dữ liệu giỏ. Mã 401/403 là chi tiết CONVENTION P-037/P-038.",
+        "revision": "Ghi nguồn chính là SEC-02 và dẫn riêng CONVENTION cho mã HTTP. Lần rà soát trước đã bổ sung đối chiếu tên dòng giỏ A."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -5879,6 +5957,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -5908,7 +5992,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -5960,19 +6045,21 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "CONVENTION P-037/P-038 · mã 401/403 và body vắng dữ liệu giỏ.",
         "P-038 · SEC-02, lỗi cấu trúc JWT ở POST.",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "JWT thiếu hoặc sai phải bị từ chối, response JSON không có dữ liệu giỏ và hai snapshot được giữ nguyên.",
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ cho cart. Mã 401/403 và body vắng dữ liệu giỏ là chi tiết CONVENTION P-037/P-038.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Ca gốc kiểm POST với JWT sai cấu trúc bị từ chối theo SEC-02 và dùng cart-error-json để xác nhận body vắng dữ liệu giỏ. Ca gốc còn kiểm giỏ giữ nguyên sau POST. Mã 401/403 là chi tiết CONVENTION P-037/P-038.",
+        "revision": "Ghi nguồn chính là SEC-02 và dẫn riêng CONVENTION cho mã HTTP. Lần rà soát trước đã bổ sung đối chiếu tên dòng giỏ A."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -6172,6 +6259,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -6201,7 +6294,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -6250,19 +6344,21 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "CONVENTION P-037/P-038 · mã 401/403 và body vắng dữ liệu giỏ.",
         "P-038 · SEC-02, fixture chữ ký không hợp lệ của User A.",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "JWT thiếu hoặc sai phải bị từ chối, response JSON không có dữ liệu giỏ và hai snapshot được giữ nguyên.",
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ cho cart. Mã 401/403 và body vắng dữ liệu giỏ là chi tiết CONVENTION P-037/P-038.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Ca gốc kiểm GET với JWT sai chữ ký bị từ chối theo SEC-02 và dùng cart-error-json để xác nhận body vắng dữ liệu giỏ. Mã 401/403 là chi tiết CONVENTION P-037/P-038.",
+        "revision": "Ghi nguồn chính là SEC-02 và dẫn riêng CONVENTION cho mã HTTP. Lần rà soát trước đã bổ sung đối chiếu tên dòng giỏ A."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -6462,6 +6558,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -6491,7 +6593,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -6544,19 +6647,21 @@
         "P-038",
         "P-039"
       ],
-      "oracle": "SPEC",
+      "oracle": "FR",
       "oracleRefs": [
-        "SEC-02 và SPEC nhóm giỏ · Bearer hợp lệ. P-037/P-038 chốt 401/403 và vắng dữ liệu giỏ.",
+        "SEC-02, README.md tại 85af3ba · API bảo mật yêu cầu JWT hợp lệ.",
+        "API specification 85af3ba, dòng 112 · nhóm cart yêu cầu Authorization: Bearer.",
+        "CONVENTION P-037/P-038 · mã 401/403 và body vắng dữ liệu giỏ.",
         "P-038 · SEC-02, fixture chữ ký không hợp lệ của User A.",
         "P-039 duyệt schema response 200 của stage 5."
       ],
-      "oracleReason": "JWT thiếu hoặc sai phải bị từ chối, response JSON không có dữ liệu giỏ và hai snapshot được giữ nguyên.",
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ cho cart. Mã 401/403 và body vắng dữ liệu giỏ là chi tiết CONVENTION P-037/P-038.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Ca gốc kiểm POST với JWT sai chữ ký bị từ chối theo SEC-02 và dùng cart-error-json để xác nhận body vắng dữ liệu giỏ. Ca gốc còn kiểm giỏ giữ nguyên sau POST. Mã 401/403 là chi tiết CONVENTION P-037/P-038.",
+        "revision": "Ghi nguồn chính là SEC-02 và dẫn riêng CONVENTION cho mã HTTP. Lần rà soát trước đã bổ sung đối chiếu tên dòng giỏ A."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -6699,6 +6804,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -6757,7 +6868,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   },
                   "when": {
                     "statusVariable": "case_fr07_main_status",
@@ -6805,11 +6917,11 @@
       ],
       "oracleReason": "POST 200 phải gộp một dòng quantity 3 và giữ giá catalog; POST 4xx phải giữ dòng quantity 1 với giá catalog.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · Ca đã kiểm giá catalog và quantity cộng ở nhánh 200. Nhánh 4xx chỉ so ID, giá và quantity, nên thiếu tên dòng để chứng minh giỏ nghiệp vụ giữ nguyên.",
+        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -7000,11 +7112,11 @@
       ],
       "oracleReason": "Nếu chấp nhận, kiểm giá và quantity bình thường rồi ghi nhận tên trong GET. Việc quan sát chuỗi trên HTTP để mở đánh giá escape ở UI.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giữ nhãn SECURITY/DOMAIN cho markup HTML trơ. Hai nhánh có schema và kiểm trạng thái. Tên lưu chỉ là quan sát HTTP. Escape khi render là phép kiểm UI riêng.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -7195,11 +7307,11 @@
       ],
       "oracleReason": "Marker chỉ phục vụ so sánh văn bản lưu/đọc qua HTTP. Nếu chấp nhận, kiểm giá và quantity; phản hồi lỗi kiểm không lộ giỏ.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giữ nhãn SECURITY/DOMAIN cho marker script trơ. Ca đọc lại tên qua HTTP khi chấp nhận, chưa kết luận khả năng thực thi hay escape trên UI.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -7390,11 +7502,11 @@
       ],
       "oracleReason": "Dữ liệu trơ dùng quan sát việc từ chối, giữ hoặc chuẩn hóa. Kết quả HTTP không chứng minh cách query được xây dựng.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Codex đề xuất · Giữ nhãn SECURITY/DOMAIN cho văn bản trơ trong name. Ca quan sát status và dữ liệu đọc lại trong cả hai nhánh. HTTP không xác nhận parameterized query hay việc cart truy cập DB.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -7537,6 +7649,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -7566,7 +7684,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -7603,11 +7722,11 @@
       ],
       "oracleReason": "Đề xuất từ chối và kiểm giữ giỏ. Quan sát lỗi không xác nhận DB hay parameterized query.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · Giữ nhãn SECURITY/DOMAIN cho marker trơ trong ID. Ca kiểm 4xx và schema lỗi, nhưng snapshot sau từ chối còn thiếu so tên dòng. HTTP chỉ cho quan sát hành vi, chưa xác nhận query hoặc DB.",
+        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -7751,6 +7870,12 @@
                   }
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_snapshot_name": [
+                0,
+                "name"
+              ]
             }
           }
         ],
@@ -7780,7 +7905,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -7830,7 +7956,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -7880,7 +8007,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -7930,7 +8058,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -7979,7 +8108,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8029,7 +8159,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8079,7 +8210,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8129,7 +8261,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8178,7 +8311,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8223,7 +8357,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8271,7 +8406,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8319,7 +8455,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8367,7 +8504,8 @@
                   "where": {
                     "id": "{{case_fr07_a_id}}",
                     "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
+                    "quantity": 1,
+                    "name": "{{case_fr07_snapshot_name}}"
                   }
                 }
               ]
@@ -8404,11 +8542,11 @@
       ],
       "oracleReason": "Chuỗi kiểm bất biến trên giỏ có dữ liệu sau mỗi request bị từ chối. Các hàng CSV riêng kiểm mã và body lỗi.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Codex đề xuất · Chuỗi kiểm 4xx và schema lỗi sau từng đầu vào bị từ chối, nhưng chưa đối chiếu tên của dòng snapshot ở mỗi GET.",
+        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },

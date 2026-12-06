@@ -1,6 +1,6 @@
 # HW06 · AI Audit Report
 
-*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023). Verdict của artifact extend là đề xuất của Codex.*
+*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023). Verdict của artifact extend là đề xuất của Codex. Tôi đã duyệt phân bố verdict của 45 ca FR-07 ở [P-042](PromptLog.md#p-042). Verdict của artifact audit FR-07 là đề xuất của Codex.*
 
 ## 1. Thông tin sinh viên
 
@@ -31,6 +31,7 @@ I use AI tools for the following tasks,
 - Ghi audit từng ca FR-02 theo review của tôi, rà các oracle còn thiếu, sửa case và cập nhật skill để kiểm các phép đối chiếu response cùng lớp 4xx.
 - Chạy FR-02 bằng Newman, đối chiếu lượt strict và lượt skip theo từng assertion và ghi kết quả curl do tôi thực thi.
 - Dựng GitHub Actions cho FR-02, kiểm hai lượt mẫu và tổng hợp báo cáo CI.
+- Thiết kế bộ FR-07 theo sáu stage từ đầu vào black-box và hỗ trợ audit từng ca theo tiêu chí tôi chốt.
 - Review và soạn prompt với Claude theo quy trình tôi đã nêu ở [P-001](PromptLog.md#p-001).
 
 Công cụ đã dùng đến T00 là **OpenAI Codex** và **Claude**. Công cụ, thời gian, prompt và phản hồi của Codex nằm trong [Prompt Log](PromptLog.md). Tôi sẽ bổ sung transcript Claude khi đóng gói bộ nộp.
@@ -61,6 +62,7 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-02 · Ánh xạ knownBug · OpenAI Codex · [P-030](PromptLog.md#p-030) | [Bộ case](../cases/fr02-login.json) · [JSON strict](../reports/fr02-known-bugs/strict/fr02-login/summary.json) · [JSON skip](../reports/fr02-known-bugs/skip/fr02-login/summary.json) | VALID | Ánh xạ 41 assertion fail ở 19 ca tới đúng 5 Issue. Khi bật skip, đúng 41 assertion đó được bỏ qua và 281 assertion còn lại vẫn pass. | Tôi duyệt ánh xạ knownBug sau khi so sánh hai lượt Newman. [P-031](PromptLog.md#p-031) |
 | FR-02 · Ghi nhận curl thủ công · Sinh viên thực thi, OpenAI Codex ghi biên bản · [P-031](PromptLog.md#p-031) | [Ghi nhận chạy tay FR02-S06 và FR02-S07](../evidence/fr02-sqli-manual-run.txt) | VALID | Biên bản ghi kết quả sinh viên báo cho cả hai ca là HTTP 401, vắng token và pass. Giá trị payload được ẩn trong biên bản. Hai ca dùng chế độ MANUAL. | Tôi tự chạy hai ca bằng curl trên localhost:3000 sau khi Codex từ chối thực thi payload. Tôi báo status và response để ghi vào hồ sơ. [P-031](PromptLog.md#p-031) |
 | FR-02 · Pipeline CI · OpenAI Codex · [P-032](PromptLog.md#p-032) · [P-033](PromptLog.md#p-033) | [Workflow GitHub Actions](../../.github/workflows/api-tests.yml) · [Báo cáo CI](../CI_Report.md) | VALID | Hai run GitHub có kết quả đối chiếu được với cùng bộ 61 ca. Run xanh có 42 pass, 0 fail và 19 skip. Run đỏ có đúng một assertion fail ở FR02-046 và vẫn upload HTML. | Tôi yêu cầu chỉ bỏ skip FR02-046 ở commit mẫu đỏ để chạy theo oracle đã duyệt. Sau khi xem đủ hai run, tôi yêu cầu khôi phục workflow all-pass và sẽ chèn hai ảnh Actions. [P-033](PromptLog.md#p-033) · [P-034](PromptLog.md#p-034) |
+| FR-07 · Audit từng case · OpenAI Codex · [P-040](PromptLog.md#p-040) | [Kết quả audit ban đầu](PromptLog.md#msg-dfa8a4eacd60ac8f49be) · [45 ca AI gốc](https://github.com/tranquocvy/eshop-sut-HW06/blob/21fa50acfafb4a5c85c3eece8d3964c7d58ec237/hw06/cases/fr07-cart.json) · [45 ca đã duyệt](../cases/fr07-cart.json) | INCOMPLETE | Bản audit đầu ghi sai verdict cho bảy ca SEC-02 vì dùng nguồn của mã HTTP để chấm toàn bộ ca. Các ca cô lập và từ chối JWT đã có assertion phù hợp. FR07-015 vẫn sai nguồn vì mã 200 trong ví dụ spec thuộc login. | Tôi dẫn yêu cầu Bearer và SEC-02 để xếp FR07-033–039 là VALID, ghi 401/403 theo CONVENTION và giữ FR07-015 là INVALID. Tôi duyệt phân bố cuối gồm 37 VALID, 7 INCOMPLETE và 1 INVALID. [P-041](PromptLog.md#p-041) · [P-042](PromptLog.md#p-042) |
 
 ## 4. Tổng kết đánh giá
 
@@ -68,12 +70,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 10 | 50% |
+| VALID | 10 | 47,62% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 10 | 50% |
-| **Tổng artifact** | **20** | **100%** |
+| INCOMPLETE | 11 | 52,38% |
+| **Tổng artifact** | **21** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 20 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 21 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 
@@ -93,6 +95,17 @@ Validator kiểm được cả 63 ca trong [bộ case FR-02](../cases/fr02-login
 | **Tổng** | **56** | **100%** |
 
 Verdict đánh giá phiên bản AI gốc ở commit `82ad715`. Tôi đã duyệt phân bố cuối và bộ case đã sửa ở trạng thái `APPROVED`. [P-023](PromptLog.md#p-023) · [Bộ case FR-02](../cases/fr02-login.json)
+
+### 4.3. Thống kê test case FR-07
+
+Tôi duyệt 45 ca AI của FR-07 ở [P-042](PromptLog.md#p-042). Verdict trong bảng đánh giá [bản generate](https://github.com/tranquocvy/eshop-sut-HW06/blob/21fa50acfafb4a5c85c3eece8d3964c7d58ec237/hw06/cases/fr07-cart.json). Các ca sau chỉnh sửa đều ở trạng thái `APPROVED` và đã qua validator. [Bộ case FR-07](../cases/fr07-cart.json)
+
+| Verdict | Số test case AI | Tỷ lệ |
+| --- | ---: | ---: |
+| VALID | 37 | 82,22% |
+| INVALID | 1 | 2,22% |
+| INCOMPLETE | 7 | 15,56% |
+| **Tổng** | **45** | **100%** |
 
 ## 5. Xác nhận
 

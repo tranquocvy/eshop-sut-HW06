@@ -1,5 +1,13 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+21fa50acfafb4a5c85c3eece8d3964c7d58ec237
+2026-12-06T20:11:49+07:00
+test(hw06): generate FR-07 cart cases with AI
+
+310c8e1d660a511c6d6b1ab3307875e067a4e40d
+2026-12-06T19:04:38+07:00
+docs(hw06): embed CI run screenshots in report
+
 59179e9a48ccf04e1fe01a620df7cfd16ebca5e9
 2026-12-06T18:56:57+07:00
 docs(hw06): add CI report and restore passing pipeline

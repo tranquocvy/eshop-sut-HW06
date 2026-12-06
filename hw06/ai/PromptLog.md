@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-034, prompt chốt báo cáo CI và khôi phục lượt all-pass. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Phạm vi bản đồng bộ này kết thúc ở P-042, prompt duyệt và chốt audit FR-07. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ tiếp theo.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -2420,4 +2420,480 @@ Hai run mẫu đã xong (xanh 23a6fba, đỏ 6d4b3dd). Chốt CI:\
 &#x20;  \- Giải thích trung thực: 5 known bug được theo dõi bằng Issue #1–#5 và skip trong lượt CI mặc định; lượt "một fail" chỉ bỏ skip FR02-046 để minh họa pipeline bắt được test fail. Chừa chỗ chèn 2 ảnh Actions (xanh/đỏ).\
 &#x20;  \- Cập nhật README: thêm mục CI (link workflow + 2 run).\
 3\. Đồng bộ PromptLog; thêm hàng Audit cho pipeline CI. Commit "docs(hw06): add CI report and restore passing pipeline", push, cập nhật GitCommitLog.txt, báo hash. Xác nhận run của commit này xanh.
+```
+
+<a id="msg-64bd805e1a38f11eb46f"></a>
+
+### Output
+
+#### Phản hồi 1 — 18:53:52 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ gỡ cấu hình bỏ skip `FR02-046`, ghi lại hai run mẫu trong `CI_Report.md` và chừa chỗ cho hai ảnh Actions. Sau khi đồng bộ hồ sơ và push, mình sẽ xác nhận run mới của `main` xanh.
+```
+
+<a id="msg-573d101333714d687d2c"></a>
+
+#### Phản hồi 2 — 18:56:23 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Repo đã có thêm commit `08898bf` chứa hai ảnh Actions. Mình sẽ đặt commit chốt CI sau commit đó và thêm link tới ảnh dưới hai vị trí chèn trong báo cáo.
+```
+
+<a id="msg-7fb7b07c38eb82e7c364"></a>
+
+#### Phản hồi 3 — 18:57:12 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Commit `59179e9` đã lên `main`. Workflow khôi phục khớp với bản all-pass, PromptLog đã đồng bộ đến `P-034`, và GitHub đã bắt đầu lượt xác nhận. [GitHub Actions run](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47646511557)
+```
+
+<a id="msg-b184fd8f10f9755c60c0"></a>
+
+#### Phản hồi 4 — 18:58:38 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Báo cáo trên GitHub đã khớp với bản local, và hai run mẫu trong đó khớp với log Actions. Lượt xác nhận mới đã qua setup và đang chạy Newman.
+```
+
+<a id="msg-8527791b867583305c8b"></a>
+
+#### Phản hồi 5 — 18:59:37 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push commit [`59179e9`](https://github.com/tranquocvy/eshop-sut-HW06/commit/59179e9a48ccf04e1fe01a620df7cfd16ebca5e9) và xác nhận [run mới của `main`](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47646511557) **xanh**. Newman ghi **42 pass, 0 fail, 19 skip**. Cả 41 assertion đã gắn Issue được skip và artifact HTML đã upload.
+
+Đã gỡ `CI_UNSKIP_CASES` khỏi workflow. [CI_Report.md](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/CI_Report.md) ghi đủ hai run mẫu, chừa hai vị trí chèn ảnh và dẫn tới hai tệp ảnh bạn đã thêm.
+
+README, Report và hàng Audit CI đã cập nhật. PromptLog đồng bộ đến `P-034`, GitCommitLog ghi đến commit cha `08898bf` theo quy ước.
+```
+
+<a id="msg-409960290d4b40b104bf"></a>
+
+## P-035
+
+- Timestamp: 19:04:00 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+CI_Report.md tốt, đổi 2 ảnh từ link sang nhúng inline để render: thay hai block "Chỗ chèn ảnh..." + link bằng:\
+\### Ảnh run all-pass\
+![Run all-pass 47644998378]\(evidence/ci/01-ci-all-passing-green.png)\
+\### Ảnh run một fail\
+![Run một fail 47645664244]\(evidence/ci/02-ci-one-failing-red.png)\
+Commit "docs(hw06): embed CI run screenshots in report", push, cập nhật GitCommitLog.txt, báo hash.
+```
+
+<a id="msg-659996b6bfa1e0279f70"></a>
+
+### Output
+
+#### Phản hồi 1 — 19:04:02 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ nhúng hai ảnh vào đúng mục trong `CI_Report.md`, kiểm tra đường dẫn rồi cập nhật GitCommitLog, commit và push.
+```
+
+<a id="msg-583fc3f29d36f2eed3b9"></a>
+
+#### Phản hồi 2 — 19:04:47 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã nhúng hai ảnh trực tiếp vào [CI_Report.md](https://github.com/tranquocvy/eshop-sut-HW06/blob/310c8e1d660a511c6d6b1ab3307875e067a4e40d/hw06/CI_Report.md) và cập nhật GitCommitLog đến commit cha `59179e9`.
+
+Đã push và xác nhận commit [`310c8e1`](https://github.com/tranquocvy/eshop-sut-HW06/commit/310c8e1d660a511c6d6b1ab3307875e067a4e40d) trên `origin/main`.
+```
+
+<a id="msg-8ce5e30ab7c10fbfae9a"></a>
+
+## P-036
+
+- Timestamp: 19:10:52 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Sang API2 — FR-07 giỏ hàng. Dùng skill eshop-api-test-generator, chạy từng stage như FR-02: mỗi stage một prompt, lưu raw vào hw06/ai/raw/fr07-cart/, dừng chờ mình duyệt sau mỗi stage. apiId: fr07-cart.\
+Chạy stage 1 (model endpoint) cho POST /api/cart, đầu vào hw06/inputs/fr07-cart/. Lập bảng auth, tham số request (body id/name/price/quantity), các endpoint phụ đã duyệt (GET /api/cart đọc giỏ, GET /api/products/:id làm oracle giá, POST /api/login lấy token cho 2 user), và OpenAPI fragment YAML. Đánh dấu rõ chỗ spec chưa nêu (mã lỗi, server lấy giá/tên từ request hay danh mục, response schema của cart, quy tắc khi thêm trùng id) và đề xuất câu hỏi cho mình chốt. Không đọc code backend. Lưu raw, dừng chờ mình duyệt.
+```
+
+<a id="msg-7d454c800f140323df09"></a>
+
+### Output
+
+#### Phản hồi 1 — 19:11:08 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill `eshop-api-test-generator` để đọc hai tệp đầu vào của FR-07 và lập model HTTP cho giỏ hàng. Mình sẽ lưu bảng và OpenAPI YAML vào raw, đánh dấu các điểm cần bạn chốt rồi dừng ở stage 1.
+```
+
+<a id="msg-392993be93b418353d3e"></a>
+
+#### Phản hồi 2 — 19:12:54 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu [raw stage 1 của FR-07 (`P-036`)](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr07-cart/01-endpoint-P-036.md), gồm bảng auth, tham số, phản hồi và OpenAPI YAML cho cả bốn thao tác HTTP. YAML đã được kiểm tra cú pháp. Model dựa trên hai tệp đầu vào black-box.
+
+| Endpoint | Vai trò |
+|---|---|
+| `POST /api/cart` | Thêm vào giỏ bằng Bearer JWT, với body mẫu gồm `id`, `name`, `price`, `quantity`. |
+| `GET /api/cart` | Dùng Bearer JWT để đọc giỏ trước và sau khi thêm, đối chiếu riêng theo từng tài khoản. |
+| `GET /api/products/:id` | Đọc sản phẩm cùng `id` để đối chiếu giá danh mục. Bản trích chưa nêu trường giá trong response. |
+| `POST /api/login` | Lấy hai JWT riêng cho User A và User B. Spec nêu thành công `200` với `token` và `user`. |
+
+**Các điểm cần bạn chốt**
+
+1. **HTTP** — Mã thành công của POST và GET giỏ là mã cụ thể hay `2xx`? Đề xuất lỗi `401/403` cho JWT, `400` cho body sai và `404` hoặc `4xx` cho ID không tồn tại.
+2. **Nguồn giá và tên** — Dùng danh mục làm chuẩn thì khi body gửi khác, API nên từ chối hay thêm bằng giá và tên chuẩn?
+3. **Response** — GET giỏ trả mảng trực tiếp hay object bọc danh sách? POST cần trả dòng giỏ, cả giỏ hay chỉ cần status rồi xác minh bằng GET?
+4. **Gộp dòng** — FR-07 yêu cầu tăng số lượng và giữ một dòng. Đề xuất chốt cùng `id` thì cộng đúng `quantity` gửi lên và áp dụng số nguyên dương tối thiểu 1 của FR-06 cho HTTP.
+5. **Fixture** — Dùng hai tài khoản thử nào cho A/B, với giỏ rỗng hay baseline đã ghi nhận?
+
+Mình dừng ở stage 1, chờ bạn duyệt.
+```
+
+<a id="msg-f8d4b80949b7e44aa514"></a>
+
+## P-037
+
+- Timestamp: 19:16:45 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 1 FR-07 mình duyệt với các quyết định (ghi làm oracle):\
+1\. POST/GET cart thành công → 200; JWT thiếu/sai → 401/403, body không chứa dữ liệu giỏ; body sai và id không tồn tại chốt ở stage 2 theo từng lớp (CONVENTION, không ép 400 cứng).\
+2\. Catalog (GET /api/products/:id) là nguồn giá chuẩn; kiểm tính toàn vẹn: gửi price khác catalog, API không được dùng giá client (từ chối hoặc dùng giá catalog), oracle CONVENTION.\
+3\. GET cart trả mảng item trực tiếp; POST trả status/message, xác minh bằng GET.\
+4\. Thêm cùng id hai lần phải thành một dòng, quantity cộng dồn (FR); quantity nguyên dương ≥1 (FR-06).\
+5\. Fixture: đăng ký mới User A/B mỗi lượt, giỏ rỗng, xác nhận bằng GET.\
+\
+Cập nhật bản duyệt stage 1 (giữ raw), rồi chạy LIỀN stage 2 và stage 3, lưu raw từng stage vào hw06/ai/raw/fr07-cart/, dừng sau stage 3 để mình duyệt:\
+\- Stage 2 (domain + BVA): phân hoạch từng tham số — id (tồn tại/không tồn tại/âm/0/chuỗi/thiếu), name (thiếu/rỗng/sai kiểu), price (khác catalog/âm/0/chuỗi/thiếu), quantity (1, 0, âm, thập phân, rất lớn, chuỗi, thiếu), body (rỗng, không JSON, trường thừa), và quan hệ giá client vs catalog. Lớp input sai mà spec im lặng thì ghi CONVENTION và nêu rõ, chốt mã chính xác sau khi execute.\
+\- Stage 3 (state): giỏ rỗng → thêm A (1 dòng) → thêm A lần nữa (phải gộp, quantity cộng) → thêm B (2 dòng); cô lập giữa hai user (A thêm, B GET phải rỗng); gọi không token. Fixture riêng mỗi chuỗi, giữ cùng tiến trình backend trong một chuỗi.\
+Không đọc code backend. Dừng sau stage 3.
+```
+
+<a id="msg-1c4fb584beda3c78b697"></a>
+
+### Output
+
+#### Phản hồi 1 — 19:17:23 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ lưu các quyết định của bạn vào bản duyệt stage 1, giữ nguyên bản raw. Sau đó mình sẽ làm stage 2 và 3 trong cùng lượt, đánh dấu các mã lỗi còn tạm thời theo `CONVENTION` và tách fixture cho từng chuỗi trạng thái.
+```
+
+<a id="msg-2885ead0b55a9f017c8a"></a>
+
+#### Phản hồi 2 — 19:19:59 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã cập nhật [bản duyệt stage 1](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr07-cart/01-endpoint-approved.md) theo `P-037` và kiểm tra bản raw stage 1 còn nguyên.
+
+| Stage | Kết quả |
+|---|---|
+| [Stage 2 · Domain và BVA](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr07-cart/02-domain-bva-P-037.md) | 31 lớp cho `id`, `name`, `price`, `quantity` và body. Giá lệch catalog có hai kết quả hợp lệ đã duyệt: từ chối với giỏ giữ nguyên, hoặc thêm bằng giá catalog. Mã lỗi chưa có trong spec được ghi theo `CONVENTION` để chốt sau execute. |
+| [Stage 3 · Trạng thái](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr07-cart/03-state-P-037.md) | 4 chuỗi độc lập: thêm và gộp sản phẩm, cô lập giỏ A/B, GET thiếu JWT và POST thiếu JWT. Mỗi chuỗi dùng hai tài khoản mới, xác nhận giỏ rỗng bằng GET và giữ cùng tiến trình backend. |
+
+Chuỗi gộp kiểm `pA → 1`, thêm `pA` với quantity `2` thành **một dòng `pA → 3`**, rồi thêm `pB` để có đúng hai dòng.
+
+Các điểm stage 2 còn cần duyệt là ép kiểu chuỗi, trường thiếu hoặc dư, và cách xử lý quantity rất lớn khi spec chưa quy định giới hạn trên. Mình dừng sau stage 3 để bạn duyệt.
+```
+
+<a id="msg-00ef8895a76c8d6108eb"></a>
+
+## P-038
+
+- Timestamp: 19:34:20 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 2+3 mình duyệt. Chốt các điểm mở stage 2:\
+\- Ép kiểu chuỗi (price/quantity là chuỗi): CONVENTION, kỳ vọng từ chối (400) hoặc xử lý an toàn; chốt mã chính xác sau execute.\
+\- Trường thiếu: thiếu id → CONVENTION (nhiều khả năng cần, chốt sau execute); trường dư → bỏ qua, xử lý đăng nhập/giỏ bình thường (như FR-02).\
+\- quantity rất lớn: giữ là điểm thăm dò như bạn đặt, không chốt biên trên.\
+\
+Chạy LIỀN stage 4 và stage 5, lưu raw vào hw06/ai/raw/fr07-cart/, dừng sau stage 5 để mình duyệt:\
+\- Stage 4 (ánh xạ SEC-01→07 cho cart):\
+&#x20; \* SEC-02: POST và GET cart bắt buộc JWT hợp lệ; thiếu/sai cấu trúc/sửa chữ ký token → 401/403, body không có dữ liệu giỏ.\
+&#x20; \* Tính toàn vẹn giá: giỏ không được tin price từ client; giá hiệu lực phải theo catalog. Gửi price khác catalog (gồm cả giá rất thấp) rồi kiểm giá lưu và đọc lại.\
+&#x20; \* Cô lập giỏ (IDOR): một user không truy cập được giỏ user khác (đã có ở stage 3, map vào SEC-02).\
+&#x20; \* SEC-04: name chứa HTML/script có bị lưu và trả lại nguyên văn không — ghi là quan sát được (dữ liệu đi tới UI).\
+&#x20; \* SEC-05: thử chuỗi dạng SQL trong name/id, quan sát; ghi giới hạn (giỏ có thể không chạm DB).\
+&#x20; \* SEC-01/03/06/07: ngoài phạm vi cart, ghi lý do.\
+\- Stage 5 (response schema): JSON Schema Draft-07 cho GET cart (mảng item: id số, name chuỗi, price số, quantity số nguyên, cho phép trường thêm) và POST cart response (object có message). Để mở các trường không có căn cứ.\
+Không đọc code backend. Dừng sau stage 5.
+```
+
+<a id="msg-004e4ce4264ae2eff903"></a>
+
+### Output
+
+#### Phản hồi 1 — 19:34:52 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ ghi các quyết định mới vào bản duyệt stage 2 và 3, rồi lưu riêng raw stage 4 và 5. Phần SEC-04/05 sẽ dùng dữ liệu trơ để quan sát qua HTTP. Sau stage 5 mình sẽ dừng để bạn duyệt.
+```
+
+<a id="msg-a91406b50a21ff002b64"></a>
+
+#### Phản hồi 2 — 19:36:43 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã cập nhật [bản duyệt stage 2](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr07-cart/02-domain-bva-approved.md) và [stage 3](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr07-cart/03-state-approved.md) theo `P-038`. Hai bản raw cũ được giữ nguyên.
+
+- **Stage 4** ánh xạ SEC-01–SEC-07. POST và GET cart phải trả `401/403` và vắng dữ liệu giỏ khi JWT thiếu, sai cấu trúc hoặc sai chữ ký. Phần kiểm giá lấy catalog làm chuẩn, kể cả khi client gửi giá rất thấp. Phần cô lập giỏ dẫn lại chuỗi hai user ở stage 3. SEC-04/05 dùng dữ liệu trơ để ghi nhận hành vi qua HTTP và giới hạn kết luận. [Raw stage 4](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr07-cart/04-security-P-038.md)
+- **Stage 5** có hai JSON Schema Draft-07. GET trả mảng với item có `id`, `name`, `price`, `quantity` và cho phép trường thêm. POST trả object bắt buộc có `message`, còn kiểu của `message` để mở. Cả hai schema biên dịch được và qua 10 kiểm tra JSON mẫu. [Raw stage 5](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr07-cart/05-response-schema-P-038.md)
+
+Mình dừng sau stage 5 để bạn duyệt.
+```
+
+<a id="msg-67785b2da2cd3d68efe4"></a>
+
+## P-039
+
+- Timestamp: 19:38:22 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 4+5 mình duyệt. Chạy stage 6 (ghép case) cho fr07-cart:\
+\- Ghép từ năm bản đã duyệt thành hw06/cases/fr07-cart.json đúng schema skill, ID FR07-001 trở đi, source AI, sourcePrompts dẫn P-xxx, oracle SPEC/FR/CONVENTION kèm oracleRefs, status DRAFT, audit null, knownBug null.\
+\- Ít nhất 35 case phân biệt được, không tách giả. Case một request đưa vào CSV; chuỗi trạng thái (gộp dòng, cô lập A/B, thiếu token, toàn vẹn giá) dùng REQUEST với before/after và fixture riêng.\
+\- Mỗi case lỗi (4xx) kiểm vắng dữ liệu giỏ; case 200 kiểm schema, và với toàn vẹn giá kiểm đơn giá hiệu lực = catalog.\
+\- Kèm bảng phủ: mỗi lớp stage 2, mỗi chuỗi stage 3, mỗi dòng SEC stage 4, mỗi schema stage 5 trỏ case nào; nêu lớp nào chưa có case và lý do.\
+\- Chạy generate.mjs validate, báo kết quả thật. Chưa build, chưa Newman. Dừng chờ mình audit.
+```
+
+<a id="msg-86f776cda9094f67ffe8"></a>
+
+### Output
+
+#### Phản hồi 1 — 19:38:42 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ ghép các oracle đã duyệt thành bộ ca `DRAFT`, rồi đối chiếu từng ca với bảng phủ. Mình sẽ kiểm kỹ các ca giá lệch vì oracle cho phép hai kết quả hợp lệ: từ chối hoặc thêm bằng giá catalog. Lượt này chỉ validate JSON, chưa build hay chạy Newman.
+```
+
+<a id="msg-12c0ce2e15b07cbd115d"></a>
+
+#### Phản hồi 2 — 19:40:14 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Schema hiện chưa diễn đạt được hai nhánh `200/4xx` trong cùng một ca giá lệch. Mình sẽ bổ sung cách chọn schema theo mã HTTP và kiểm giỏ theo nhánh thực tế, để một ca kiểm đủ cả hai kết quả được duyệt. Các lớp body rỗng và JSON sai cú pháp cũng cần biểu diễn raw body để giữ đúng dữ liệu gửi.
+```
+
+<a id="msg-74872b4da7079b849b96"></a>
+
+#### Phản hồi 3 — 19:44:44 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Bộ nháp đã có 45 ca, gồm 13 ca CSV và 32 ca REQUEST. Validator đã đọc được bộ ca. Mình đang đối chiếu bảng phủ và kiểm tra logic nhánh `200/4xx` bằng response mẫu, chưa gọi API.
+```
+
+<a id="msg-ef94a4c5c0527930646d"></a>
+
+#### Phản hồi 4 — 19:45:31 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã tạo [fr07-cart.json](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr07-cart.json) với **45 ca AI ở trạng thái `DRAFT`**, gồm 13 ca `CSV` và 32 ca `REQUEST`. `generate.mjs validate` trả **exit code 0**.
+
+[Bảng phủ raw stage 6 · P-039](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr07-cart/06-combine-P-039.md) ánh xạ đủ **31 lớp đầu vào**, 4 chuỗi trạng thái, SEC-01–07 và các schema phản hồi. FR07-045 kiểm giỏ giữ nguyên sau từng loại lỗi tương ứng với 13 hàng CSV.
+
+Mỗi phản hồi `200` kỳ vọng đều có schema. Với ca giá lệch, nhánh `200` kiểm giá lưu bằng giá catalog, còn nhánh `4xx` kiểm giỏ giữ nguyên. Schema vắng dữ liệu giỏ chạy với body JSON. Body phi JSON cần đối chiếu qua bằng chứng khi execute.
+
+Chưa build collection/CSV hay chạy Newman. Mình dừng để bạn audit.
+```
+
+<a id="msg-56dc11c51208c0307354"></a>
+
+## P-040
+
+- Timestamp: 19:49:34 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Audit từng case FR-07 theo tiêu chí (như FR-02), gán audit.verdict + reason, sửa case nếu thiếu, giữ ID và source AI:\
+\- VALID: expected hợp lý + nguồn đúng (SPEC/FR/CONVENTION) + đã có assertion cần thiết (200 → schema; 4xx → cart-error-json/vắng dữ liệu giỏ; ca giá → nhánh 200 kiểm đơn giá hiệu lực = catalog, nhánh 4xx kiểm giỏ giữ nguyên; gộp dòng → 1 dòng + quantity cộng; cô lập → giỏ B rỗng).\
+\- INCOMPLETE: expected đúng nhưng thiếu một assertion cần thiết ở trên.\
+\- INVALID: sai nhãn kỹ thuật hoặc sai oracle.\
+Lưu ý: các ca input sai mà spec im lặng (FR07-001..005, 009..013) giữ oracle CONVENTION như hiện tại, KHÔNG hạ verdict vì chưa execute — sẽ chốt mã chính xác sau khi execute (như FR-02). Các ca quantity 0/âm/thập phân (006/007/008) giữ oracle FR (FR-06). Ca SEC-04/05 dùng dữ liệu trơ giữ nhãn, ghi rõ giới hạn HTTP.\
+Chạy validate. Báo mình bảng phân bố verdict (số + tỷ lệ) và danh sách từng nhóm, nêu rõ case nào bạn tự đề xuất verdict để mình xác nhận. Chưa build, chưa commit.
+```
+
+<a id="msg-86a6bc4e2e51d0528786"></a>
+
+### Output
+
+#### Phản hồi 1 — 19:50:05 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ audit từng ca trên bản DRAFT trước khi sửa, để verdict phản ánh chất lượng bản AI ban đầu. Mình sẽ giữ các oracle lỗi đầu vào bạn đã chốt và tập trung vào nguồn oracle cùng các assertion cần thiết cho từng ca.
+```
+
+<a id="msg-dfa8a4eacd60ac8f49be"></a>
+
+#### Phản hồi 2 — 19:53:01 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Mình đã audit 45 ca FR-07 và chạy `generate.mjs validate` thành công. Cả 45 verdict đều do mình đề xuất để bạn xác nhận. Verdict đánh giá bản AI ban đầu, còn các sửa đổi được ghi riêng trong `audit.revision`. [fr07-cart.json](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr07-cart.json)
+
+| Verdict | Số ca | Tỷ lệ | Danh sách |
+|---|---:|---:|---|
+| VALID | 30 | 66,67% | `FR07-001`–`FR07-013`, `FR07-017`–`FR07-030`, `FR07-041`–`FR07-043` |
+| INCOMPLETE | 7 | 15,56% | `FR07-014`, `FR07-016`, `FR07-031`, `FR07-032`, `FR07-040`, `FR07-044`, `FR07-045` |
+| INVALID | 8 | 17,78% | `FR07-015`, `FR07-033`–`FR07-039` |
+
+- **INCOMPLETE** — Mình bổ sung đối chiếu cả `id`, `name`, `price` và `quantity` khi expected yêu cầu giỏ giữ nguyên. Các ca còn lại được bổ sung kiểm tra ID của fixture catalog (`016`), trường dư không được lưu (`031`) và đúng một dòng cho mỗi ID sau khi thêm hai sản phẩm (`032`).
+- **INVALID** — Tám ca gắn nhầm oracle `SPEC` cho expected đã chốt theo `CONVENTION`. Mình sửa nguồn oracle và giữ nguyên expected.
+- **Các điểm đã chốt** — `001`–`005` và `009`–`013` giữ `CONVENTION`, còn `006`–`008` giữ `FR-06`. Các ca SEC-04/05 giữ nhãn và dữ liệu trơ. Reason ghi rõ HTTP chỉ cho thấy API lưu hoặc trả dữ liệu thế nào, chưa xác minh được cách UI hiển thị hay cách truy vấn DB được tham số hóa.
+
+Toàn bộ ID, `source: AI` và trạng thái `DRAFT` được giữ nguyên. Chưa build, chưa commit.
+```
+
+<a id="msg-e1c083ec8b9ba03eab3d"></a>
+
+## P-041
+
+- Timestamp: 20:03:40 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Audit FR-07 gần duyệt, nhưng 8 INVALID quá nặng — soát lại spec:\
+\- Spec dòng 15 ghi cart bắt buộc header Authorization: Bearer; SEC-02 bắt buộc JWT hợp lệ. Nên FR07-033..039 (cô lập giỏ + các ca thiếu/sai token) là test đúng và có căn cứ, KHÔNG phải INVALID. Chuyển 7 ca này sang VALID, chỉ sửa oracle source từ SPEC sang SEC-02/FR; ghi mã 401/403 là chi tiết CONVENTION trong reason.\
+\- FR07-015 giữ INVALID: "200 OK" ở spec dòng 60 là của login, không phải POST cart; mã thành công cart POST không có trong spec nên nhãn SPEC của AI sai thật (như FR02-018).\
+Phân bố cuối kỳ vọng: VALID 37 / INCOMPLETE 7 / INVALID 1. Chạy validate, báo lại bảng + danh sách từng nhóm để mình xác nhận. Chưa commit.
+```
+
+<a id="msg-f55c3496c4e6488ef184"></a>
+
+### Output
+
+#### Phản hồi 1 — 20:03:42 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill `eshop-api-test-generator` để đối chiếu lại căn cứ SEC-02/FR cho bảy ca xác thực và cô lập giỏ, rồi chạy validate để xác nhận phân bố cuối.
+```
+
+<a id="msg-9ce81bf482954c10e501"></a>
+
+#### Phản hồi 2 — 20:04:45 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+`generate.mjs validate` đã chạy thành công cho cả 45 ca FR-07. Phân bố sau khi rà soát là **37 VALID / 7 INCOMPLETE / 1 INVALID**. [fr07-cart.json](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr07-cart.json)
+
+| Verdict | Số ca | Tỷ lệ | Danh sách |
+|---|---:|---:|---|
+| VALID | 37 | 82,22% | `FR07-001`–`FR07-013`, `FR07-017`–`FR07-030`, `FR07-033`–`FR07-039`, `FR07-041`–`FR07-043` |
+| INCOMPLETE | 7 | 15,56% | `FR07-014`, `FR07-016`, `FR07-031`, `FR07-032`, `FR07-040`, `FR07-044`, `FR07-045` |
+| INVALID | 1 | 2,22% | `FR07-015` |
+
+`FR07-033`–`FR07-039` chuyển sang `VALID`, dùng `oracle: FR` theo schema và dẫn SEC-02. Lý do của sáu ca từ chối JWT ghi rõ `401/403` là chi tiết `CONVENTION`. `FR07-015` giữ `INVALID` vì dòng 60 của bản trích nêu `200 OK` cho login, còn mục `POST /api/cart` để mở mã thành công.
+
+Lượt này chỉ sửa thông tin audit và nguồn oracle. Chưa build, chưa commit.
+```
+
+<a id="msg-5c7275e897542b6895b6"></a>
+
+## P-042
+
+- Timestamp: 20:09:00 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Audit FR-07 mình duyệt: 37 VALID / 7 INCOMPLETE / 1 INVALID. Chốt:\
+1\. Chuyển các case đã audit sang APPROVED (giữ audit.verdict bản AI, phần sửa ở revision).\
+2\. Đồng bộ PromptLog; thêm hàng Audit theo artifact cho lượt audit FR-07. Commit "test(hw06): audit FR-07 cart cases", push, cập nhật GitCommitLog.txt, báo hash. Dừng chờ mình giao extend.
+```
+
+<a id="msg-90732cc02b3ee3b68fa1"></a>
+
+### Output
+
+#### Phản hồi 1 — 20:09:03 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill `course-ai-log` để đồng bộ PromptLog từ transcript và ghi hàng Audit cho FR-07. Sau khi chuyển 45 ca sang `APPROVED`, mình sẽ validate rồi chốt commit và push.
+```
+
+<a id="msg-e18d5ea39632f02360af"></a>
+
+#### Phản hồi 2 — 20:10:30 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Bản generate FR-07 vẫn chưa có commit riêng. Mình tìm được đầu ra Stage 6 từ transcript và sẽ lưu bản `DRAFT` vào commit generate trước, để commit audit cho thấy đúng các thay đổi từ bản AI gốc.
 ```
