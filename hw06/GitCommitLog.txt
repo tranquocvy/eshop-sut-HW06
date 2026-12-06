@@ -1,5 +1,21 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+08898bf080fa9af9cf5c6d3fbb993115ee36656b
+2026-12-06T18:54:54+07:00
+docs(hw06): add CI run screenshots (green + red)
+
+6d4b3dd1e681f35adc5260db8ad60b472bf7a744
+2026-12-06T18:47:14+07:00
+ci(hw06): sample run with one failing test (FR02-046)
+
+23a6fba355df4c59bdd6be67fb13c15962e4a70d
+2026-12-06T18:39:38+07:00
+ci(hw06): add API tests pipeline (all passing)
+
+69dbb9e3627e65fa5c3cd7ebf0f27d1d976e8b0a
+2026-12-06T18:27:47+07:00
+test(hw06): link known bugs and record manual SQLi run
+
 d798d188be295c96d0563834ee69fff99905225f
 2026-12-06T18:04:21+07:00
 docs(hw06): add FR-02 info-disclosure bug evidence screenshots

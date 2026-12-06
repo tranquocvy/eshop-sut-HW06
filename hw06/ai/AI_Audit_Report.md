@@ -30,6 +30,7 @@ I use AI tools for the following tasks,
 - Ghép bộ FR-02 gồm 56 ca AI ở trạng thái DRAFT, lập bảng phủ các stage và chạy validator cho bản generate.
 - Ghi audit từng ca FR-02 theo review của tôi, rà các oracle còn thiếu, sửa case và cập nhật skill để kiểm các phép đối chiếu response cùng lớp 4xx.
 - Chạy FR-02 bằng Newman, đối chiếu lượt strict và lượt skip theo từng assertion và ghi kết quả curl do tôi thực thi.
+- Dựng GitHub Actions cho FR-02, kiểm hai lượt mẫu và tổng hợp báo cáo CI.
 - Review và soạn prompt với Claude theo quy trình tôi đã nêu ở [P-001](PromptLog.md#p-001).
 
 Công cụ đã dùng đến T00 là **OpenAI Codex** và **Claude**. Công cụ, thời gian, prompt và phản hồi của Codex nằm trong [Prompt Log](PromptLog.md). Tôi sẽ bổ sung transcript Claude khi đóng gói bộ nộp.
@@ -59,6 +60,7 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-02 · Bộ ca sinh viên · OpenAI Codex · [P-024](PromptLog.md#p-024) · [P-025](PromptLog.md#p-025) | [Năm ca được Codex chuyển sang JSON](PromptLog.md#p-024) · [Bộ case FR-02](../cases/fr02-login.json) | INCOMPLETE | Codex chuyển năm ca do sinh viên thiết kế sang schema và bổ sung hỗ trợ cho hai ca users/me. Hai ca kiểm SEC-05 cần sinh viên tự bổ sung sau khi [Codex từ chối đưa payload vào](PromptLog.md#msg-edcd0e17cf19926249c3). Bộ local sau bổ sung qua validate với 63 ca. | Tôi cung cấp oracle và lý do bổ sung cho bảy ca. Tôi tự thêm FR02-S06 và FR02-S07 vào file cases sau lượt từ chối. [P-025](PromptLog.md#p-025) · [P-027](PromptLog.md#p-027) |
 | FR-02 · Ánh xạ knownBug · OpenAI Codex · [P-030](PromptLog.md#p-030) | [Bộ case](../cases/fr02-login.json) · [JSON strict](../reports/fr02-known-bugs/strict/fr02-login/summary.json) · [JSON skip](../reports/fr02-known-bugs/skip/fr02-login/summary.json) | VALID | Ánh xạ 41 assertion fail ở 19 ca tới đúng 5 Issue. Khi bật skip, đúng 41 assertion đó được bỏ qua và 281 assertion còn lại vẫn pass. | Tôi duyệt ánh xạ knownBug sau khi so sánh hai lượt Newman. [P-031](PromptLog.md#p-031) |
 | FR-02 · Ghi nhận curl thủ công · Sinh viên thực thi, OpenAI Codex ghi biên bản · [P-031](PromptLog.md#p-031) | [Ghi nhận chạy tay FR02-S06 và FR02-S07](../evidence/fr02-sqli-manual-run.txt) | VALID | Biên bản ghi kết quả sinh viên báo cho cả hai ca là HTTP 401, vắng token và pass. Giá trị payload được ẩn trong biên bản. Hai ca dùng chế độ MANUAL. | Tôi tự chạy hai ca bằng curl trên localhost:3000 sau khi Codex từ chối thực thi payload. Tôi báo status và response để ghi vào hồ sơ. [P-031](PromptLog.md#p-031) |
+| FR-02 · Pipeline CI · OpenAI Codex · [P-032](PromptLog.md#p-032) · [P-033](PromptLog.md#p-033) | [Workflow GitHub Actions](../../.github/workflows/api-tests.yml) · [Báo cáo CI](../CI_Report.md) | VALID | Hai run GitHub có kết quả đối chiếu được với cùng bộ 61 ca. Run xanh có 42 pass, 0 fail và 19 skip. Run đỏ có đúng một assertion fail ở FR02-046 và vẫn upload HTML. | Tôi yêu cầu chỉ bỏ skip FR02-046 ở commit mẫu đỏ để chạy theo oracle đã duyệt. Sau khi xem đủ hai run, tôi yêu cầu khôi phục workflow all-pass và sẽ chèn hai ảnh Actions. [P-033](PromptLog.md#p-033) · [P-034](PromptLog.md#p-034) |
 
 ## 4. Tổng kết đánh giá
 
@@ -66,12 +68,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 9 | 47,37% |
+| VALID | 10 | 50% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 10 | 52,63% |
-| **Tổng artifact** | **19** | **100%** |
+| INCOMPLETE | 10 | 50% |
+| **Tổng artifact** | **20** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 19 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 20 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 

@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-031, prompt duyệt knownBug và báo hai kết quả curl do sinh viên tự chạy. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Phạm vi bản đồng bộ này kết thúc ở P-034, prompt chốt báo cáo CI và khôi phục lượt all-pass. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -2207,4 +2207,217 @@ response: {"error":"Invalid email or password"}\
 Đặt status FR02-S06/S07 = APPROVED và ghi chú kết quả chạy tay (executionNote hoặc trường tương đương) = "manual curl, 401, no token, PASS".\
 3\. Đồng bộ PromptLog; thêm hàng Audit cho lượt gắn knownBug và cho lượt chạy tay SQLi. Cập nhật Report (mục bug FR-02: 5 bug + link Issue #1–#5; kết quả thực thi = lượt strict 42 pass / 19 fail qua Newman + 2 case SQLi chạy tay đều pass; lượt skipKnownBugs chỉ dùng cho CI all-pass). Cập nhật README test summary API1: 56 AI + 7 student, executed 63 (61 Newman + 2 curl tay), 44 pass / 19 fail, 5 bug.\
 4\. Commit "test(hw06): link known bugs and record manual SQLi run", push, cập nhật GitCommitLog.txt, báo hash.
+```
+
+<a id="msg-1884ae6f324d008e6fbf"></a>
+
+### Output
+
+#### Phản hồi 1 — 18:22:41 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ ghi hai kết quả curl theo báo cáo của bạn và ẩn giá trị payload trong bản bằng chứng. Hai ca sẽ được đánh dấu `APPROVED` với chế độ chạy tay để generator tiếp tục giữ chúng ngoài Newman. Sau đó mình sẽ cập nhật hồ sơ với 44 pass, 19 fail và 5 Issue.
+```
+
+<a id="msg-598b922afcb8e98179db"></a>
+
+#### Phản hồi 2 — 18:26:10 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+PromptLog đã đồng bộ đến P-031, và README cùng Report đã ghi 44 pass, 19 fail và 5 Issue. Mình đang kiểm tra bản build từ file cases chính để xác nhận hai ca `MANUAL` có ghi chú nhưng không xuất hiện trong collection hoặc CSV.
+```
+
+<a id="msg-948212c2f5b373e3ea38"></a>
+
+#### Phản hồi 3 — 18:28:07 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push commit [`69dbb9e`](https://github.com/tranquocvy/eshop-sut-HW06/commit/69dbb9e3627e65fa5c3cd7ebf0f27d1d976e8b0a) và xác nhận trên `origin/main`.
+
+**FR-02 chốt 63 ca đã chạy, 44 pass, 19 fail và 5 bug.** Newman strict có 42 pass và 19 fail. Hai ca bạn chạy tay đều trả `401` và không có token. Lượt skip được ghi riêng để kiểm chế độ CI. [Report](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/Report.md)
+
+`S06/S07` đã ở trạng thái `APPROVED`, chế độ `MANUAL`, với ghi chú kết quả curl. Payload gốc được giữ nguyên trong cases và ẩn trong bằng chứng cùng PromptLog. Build đã xác nhận collection và CSV chỉ chứa 61 ca tự động. `S04` cũng được chốt `APPROVED` theo kết quả Newman. Toàn bộ `knownBug` được giữ nguyên. [Bằng chứng chạy tay](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/evidence/fr02-sqli-manual-run.txt)
+
+Đã cập nhật README, Audit Report, PromptLog đến `P-031` và GitCommitLog đến commit cha `d798d18` theo quy ước.
+```
+
+<a id="msg-0459ce3d7c8f7aa1992c"></a>
+
+## P-032
+
+- Timestamp: 18:34:16 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Sang bước CI cho FR-02. Tạo pipeline GitHub Actions và commit mẫu "all pass". Dừng sau khi push.\
+1\. Tạo .github/workflows/api-tests.yml:\
+&#x20;  \- Trigger: push và workflow_dispatch.\
+&#x20;  \- ubuntu-latest, Node 20.\
+&#x20;  \- Cài backend: cd backend && npm ci. Khởi động node server.js chạy nền, chờ cổng 3000 sẵn sàng (npx wait-on tcp:127.0.0.1:3000 hoặc vòng lặp curl tới /api/products).\
+&#x20;  \- Cài tool: cd hw06 && npm ci.\
+&#x20;  \- Chạy Newman cho fr02-login bằng run-newman.mjs với skipKnownBugs=true (known bug được skip → pipeline xanh), dùng environment HW06.Local (baseUrl http\://localhost:3000).\
+&#x20;  \- Upload hw06/reports/ (HTML) làm artifact.\
+&#x20;  \- Job xanh khi Newman exit 0.\
+2\. Commit "ci(hw06): add API tests pipeline (all passing)", push. Báo mình hash và link Actions run.\
+3\. Chưa làm commit fail. Dừng để mình xem run xanh trước.
+```
+
+<a id="msg-0fbb4cbbc0678ca39d02"></a>
+
+### Output
+
+#### Phản hồi 1 — 18:34:48 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ tạo workflow FR-02 trên Ubuntu với Node 20. Workflow sẽ dùng `HW06.Local`, cấp fixture riêng cho lượt CI và chạy Newman với `skipKnownBugs=true`. Hai ca `MANUAL` vẫn nằm ngoài lượt chạy tự động.
+```
+
+<a id="msg-3b19e20311bf6498c4bc"></a>
+
+#### Phản hồi 2 — 18:37:15 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Workflow đã có đúng trigger `push` và `workflow_dispatch`, cùng bước upload HTML của lượt CI. Mình đang thử các lệnh workflow trong Ubuntu WSL với Node 20 trước khi tạo commit all-pass.
+```
+
+<a id="msg-af345abcc4bad1b618f5"></a>
+
+#### Phản hồi 3 — 18:38:58 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Lượt thử Ubuntu đã cài được cả hai lockfile và chạy đến các ca khóa tài khoản. Newman đang skip đúng các assertion đã gắn Issue. Mình sẽ đợi kết quả cuối trước khi push workflow.
+```
+
+<a id="msg-169a1ed5f0a71f20c9df"></a>
+
+#### Phản hồi 4 — 18:39:56 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Commit `23a6fba` đã lên `main`. Lượt thử Ubuntu với Node 20 đạt 42 pass, 0 fail và 19 ca có assertion skip. GitHub đã nhận lượt chạy mới, mình đang kiểm tra trạng thái của đúng run này. [GitHub Actions run](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378)
+```
+
+<a id="msg-1cd13509eebc17688d56"></a>
+
+#### Phản hồi 5 — 18:41:10 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+GitHub Actions đã cài xong backend và bộ công cụ trên Ubuntu. Newman đang chạy các chuỗi khóa tài khoản. Mình sẽ xác nhận kết luận của job và artifact HTML khi lượt chạy kết thúc.
+```
+
+<a id="msg-d9fce09fff66216a49b0"></a>
+
+#### Phản hồi 6 — 18:42:18 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã push commit all-pass [`23a6fba`](https://github.com/tranquocvy/eshop-sut-HW06/commit/23a6fba355df4c59bdd6be67fb13c15962e4a70d). [GitHub Actions run](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378) đã hoàn tất **xanh** trên Ubuntu với Node 20.
+
+Newman ghi **42 ca pass, 0 fail, 19 ca có assertion skip**. Tổng cộng 41 assertion được skip theo Issue. Artifact `hw06-fr02-newman-html` đã được upload trong run.
+
+Mình dừng ở commit all-pass để bạn review.
+```
+
+<a id="msg-4fdd178d62915199b4c1"></a>
+
+## P-033
+
+- Timestamp: 18:45:19 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Run all-pass đã xanh (run 47644998378). Làm commit mẫu "một test fail", dừng sau khi push:\
+1\. Làm đúng 1 assertion fail trong CI, giữ các known bug khác vẫn skip: bỏ skip riêng FR02-046 (assertion main:status, Issue #4). Cách gọn và trung thực: thêm cơ chế loại trừ một caseId khỏi skip (ví dụ biến CI_UNSKIP_CASES=FR02-046 mà run-newman/generate đọc) và truyền trong workflow/commit này. KHÔNG sửa expected hay tạo lỗi giả — để FR02-046 chạy thật và fail do SUT trả 500.\
+2\. Kết quả CI phải là đúng 1 test fail (FR02-046 main:status: expected 400/415, got 500), phần còn lại pass/skip như cũ → job đỏ.\
+3\. Commit "ci(hw06): sample run with one failing test (FR02-046)", push. Báo mình hash và link Actions run.
+```
+
+<a id="msg-22d28e8f1b302e0ec4d5"></a>
+
+### Output
+
+#### Phản hồi 1 — 18:45:44 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ thêm `CI_UNSKIP_CASES=FR02-046` cho commit mẫu đỏ. Newman sẽ kiểm thật `main:status` của ca này với expected `400/415`, đồng thời giữ skip cho các assertion đã gắn Issue ở những ca khác.
+```
+
+<a id="msg-1551c1e895ded81f690c"></a>
+
+#### Phản hồi 2 — 18:47:31 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Commit `6d4b3dd` đã lên `main`. Lượt kiểm local với hai ca xác nhận `FR02-046 main:status` fail đúng `400/415 → 500`, còn assertion gắn Issue của ca đối chứng vẫn được skip. Mình chỉ theo dõi lượt GitHub này để xác nhận tổng số fail. [GitHub Actions run](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244)
+```
+
+<a id="msg-e434495f6363e0ee486f"></a>
+
+#### Phản hồi 3 — 18:48:53 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Các bước setup trên GitHub đều đã qua. Job đang ở bước Newman, gồm các khoảng chờ của ca khóa tài khoản. HTML sẽ vẫn được upload nếu bước test trả mã lỗi.
+```
+
+<a id="msg-4bc097efa0f85e590add"></a>
+
+#### Phản hồi 4 — 18:49:57 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã push commit [`6d4b3dd`](https://github.com/tranquocvy/eshop-sut-HW06/commit/6d4b3dd1e681f35adc5260db8ad60b472bf7a744). [GitHub Actions run](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244) đã **đỏ với đúng 1 assertion fail**.
+
+`FR02-046 main:status` (Issue #4) chạy với expected `400/415`, SUT trả `500`. Newman ghi **42 ca pass, 1 fail, 18 skip**. Cả 40 assertion thuộc các known bug còn lại vẫn được skip.
+
+Artifact HTML đã upload. Mình dừng tại commit mẫu này.
+```
+
+<a id="msg-7f601df1b116ed1c7505"></a>
+
+## P-034
+
+- Timestamp: 18:53:36 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Hai run mẫu đã xong (xanh 23a6fba, đỏ 6d4b3dd). Chốt CI:\
+1\. Khôi phục pipeline về all-pass để main kết thúc xanh: bỏ cơ chế un-skip FR02-046 (CI_UNSKIP) khỏi workflow/cấu hình, default lại skipKnownBugs=true.\
+2\. Viết hw06/CI_Report.md:\
+&#x20;  \- Mô tả pipeline: trigger (push/workflow_dispatch), ubuntu + Node 20, các bước (cài backend, khởi động server 3000, cài tool, chạy Newman skipKnownBugs=true, upload HTML artifact).\
+&#x20;  \- Hai lần chạy mẫu, mỗi lần có commit hash + link Actions run + kết quả:\
+&#x20;    \* All pass: commit 23a6fba, run .../actions/runs/47644998378, 42 pass / 0 fail / 19 skip (success).\
+&#x20;    \* Một fail: commit 6d4b3dd, run .../actions/runs/47645664244, 42 pass / 1 fail / 18 skip, FR02-046 main:status expected 400/415 got 500 (failure).\
+&#x20;  \- Giải thích trung thực: 5 known bug được theo dõi bằng Issue #1–#5 và skip trong lượt CI mặc định; lượt "một fail" chỉ bỏ skip FR02-046 để minh họa pipeline bắt được test fail. Chừa chỗ chèn 2 ảnh Actions (xanh/đỏ).\
+&#x20;  \- Cập nhật README: thêm mục CI (link workflow + 2 run).\
+3\. Đồng bộ PromptLog; thêm hàng Audit cho pipeline CI. Commit "docs(hw06): add CI report and restore passing pipeline", push, cập nhật GitCommitLog.txt, báo hash. Xác nhận run của commit này xanh.
 ```

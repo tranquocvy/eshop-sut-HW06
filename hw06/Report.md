@@ -79,9 +79,11 @@ Lượt Newman có **1 request, 2 assertion pass, 0 fail**. Báo cáo xác nhậ
 
 | Hạng mục | Kết quả và minh chứng |
 | --- | --- |
-| Cấu hình pipeline | Chưa thực hiện |
-| Commit mẫu có tất cả test pass, link và ảnh pipeline | Chưa thực hiện |
-| Commit mẫu có một test fail, link và ảnh pipeline | Chưa thực hiện |
+| Cấu hình pipeline FR-02 | GitHub Actions chạy trên Ubuntu và Node 20. Newman chạy với `skipKnownBugs=true` và xuất artifact HTML. [Workflow](../.github/workflows/api-tests.yml) |
+| Commit mẫu all-pass | `23a6fba`, 42 pass, 0 fail, 19 skip. [Run 47644998378](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378) |
+| Commit mẫu có một fail | `6d4b3dd`, 42 pass, 1 fail, 18 skip. Assertion `FR02-046 main:status` nhận HTTP 500 thay vì 400 hoặc 415. [Run 47645664244](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244) |
+
+Quy trình, ánh xạ Issue và chỗ chèn hai ảnh Actions nằm trong [CI_Report.md](CI_Report.md).
 
 ## 5. Agent Skill
 

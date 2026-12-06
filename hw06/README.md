@@ -22,6 +22,13 @@ Kết quả FR-02 tính theo lượt Newman strict và hai ca sinh viên chạy 
 
 Smoke môi trường T00 chạy `GET /api/products`. Postman Desktop và Newman đều ghi 2/2 kiểm tra đạt.
 
+## CI/CD
+
+Pipeline FR-02 chạy Newman trên Ubuntu với Node 20 và lưu HTML làm artifact. [Workflow](../.github/workflows/api-tests.yml) · [Báo cáo CI](CI_Report.md)
+
+- All pass · 42 pass, 0 fail, 19 skip. [Run 47644998378](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378)
+- Một fail · 42 pass, 1 fail, 18 skip. [Run 47645664244](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244)
+
 ## Tự đánh giá
 
 | Tiêu chí | Điểm tối đa | Điểm tự chấm |
