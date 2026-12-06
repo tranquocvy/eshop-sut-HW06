@@ -1,0 +1,43 @@
+[
+  {
+    "caseId": "FR07-006",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 0
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-007",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": -1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-008",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1.5
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-012",
+    "status": 200,
+    "body": []
+  }
+]

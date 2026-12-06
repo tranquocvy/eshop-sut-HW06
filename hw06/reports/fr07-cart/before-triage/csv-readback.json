@@ -1,0 +1,134 @@
+[
+  {
+    "caseId": "FR07-001",
+    "status": 200,
+    "body": [
+      {
+        "id": 2147483647,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-002",
+    "status": 200,
+    "body": [
+      {
+        "id": -1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-003",
+    "status": 200,
+    "body": [
+      {
+        "id": 0,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-004",
+    "status": 200,
+    "body": [
+      {
+        "id": "not-a-product-id",
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-005",
+    "status": 200,
+    "body": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-006",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 0
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-007",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": -1
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-008",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1.5
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-009",
+    "status": 200,
+    "body": [
+      {
+        "id": 1,
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-010",
+    "status": 200,
+    "body": [
+      {}
+    ]
+  },
+  {
+    "caseId": "FR07-011",
+    "status": 200,
+    "body": [
+      {}
+    ]
+  },
+  {
+    "caseId": "FR07-012",
+    "status": 200,
+    "body": []
+  },
+  {
+    "caseId": "FR07-013",
+    "status": 200,
+    "body": [
+      null
+    ]
+  }
+]

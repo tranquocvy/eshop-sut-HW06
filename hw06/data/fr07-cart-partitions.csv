@@ -1,0 +1,5 @@
+caseId,requestJson
+"FR07-006","{""bearerVariable"":""fr07CsvBearer006"",""body"":{""id"":""{{fr07CsvProductId}}"",""name"":""{{fr07CsvProductName}}"",""price"":""{{fr07CsvProductPrice}}"",""quantity"":0}}"
+"FR07-007","{""bearerVariable"":""fr07CsvBearer007"",""body"":{""id"":""{{fr07CsvProductId}}"",""name"":""{{fr07CsvProductName}}"",""price"":""{{fr07CsvProductPrice}}"",""quantity"":-1}}"
+"FR07-008","{""bearerVariable"":""fr07CsvBearer008"",""body"":{""id"":""{{fr07CsvProductId}}"",""name"":""{{fr07CsvProductName}}"",""price"":""{{fr07CsvProductPrice}}"",""quantity"":1.5}}"
+"FR07-012","{""bearerVariable"":""fr07CsvBearer012"",""rawBody"":""{\""id\"":"",""headers"":{""Content-Type"":""application/json""}}"

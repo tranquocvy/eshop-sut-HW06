@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-045, prompt chốt extend FR-07 và báo kết quả chạy tay. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ tiếp theo.
+> Phạm vi bản đồng bộ này kết thúc ở P-047, prompt triage FR-07. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ tiếp theo.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3065,4 +3065,192 @@ Mình sẽ dùng `course-ai-log` để đồng bộ transcript và chốt phần
 
 ```text
 Mình đã kiểm tra và thấy cả hai trường `name` đã được thay khỏi placeholder ở bản local. Mình sẽ giữ nguyên dữ liệu bạn nhập trên máy, cập nhật ghi chú thực thi và dùng placeholder trong bản đưa lên GitHub.
+```
+
+<a id="msg-e6a415cd560bfca9270e"></a>
+
+#### Phản hồi 3 — 20:41:14 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push commit [`e010a60`](https://github.com/tranquocvy/eshop-sut-HW06/commit/e010a6050c171389ab481e295d368962243a7b00) lên `main`. Validator xác nhận **50 ca APPROVED: 45 AI + 5 STUDENT**. PromptLog đã đồng bộ đến `P-045`, Audit Report đã có hàng extend và `GitCommitLog.txt` ở local đã cập nhật đến commit này.
+
+S04 và S05 đều có POST và GET trả **HTTP 200**, với `name` được trả nguyên văn. S04 ghi nhận markup thô qua HTTP, còn việc escape thuộc tầng UI. S05 ghi nhận không có tác động injection quan sát được qua HTTP. Không mở Issue cho hai ca. [Biên bản chạy tay](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/evidence/fr07-cart-manual-run.txt)
+
+Hai giá trị bạn nhập vẫn còn trong JSON local. Bản GitHub dùng placeholder và đã ẩn giá trị payload trong biên bản và PromptLog.
+
+Mình dừng ở đây, chờ bước execute.
+```
+
+<a id="msg-784e5cf7d8dc5e00946e"></a>
+
+## P-046
+
+- Timestamp: 20:46:33 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Execute FR-07. Dừng cuối để mình review, chưa commit, chưa Issue.\
+1\. Build collection + CSV từ cases/fr07-cart.json (48 ca tự động; S04/S05 MANUAL loại khỏi build). skipKnownBugs=false, chưa gắn knownBug.\
+2\. Khởi động backend local sạch, chạy run-newman.mjs cho fr07-cart, xuất HTML/JSON vào reports/fr07-cart/.\
+3\. Báo mình: tổng pass/fail và DANH SÁCH case fail kèm expected vs actual (status + field sai). Mỗi case fail phân loại sơ bộ: (a) bug thật SUT, (b) oracle mình đặt sai (spec im lặng — nhóm input-validation 4xx), (c) môi trường/fixture.\
+4\. Không mở Issue, không gắn knownBug, chưa commit.
+```
+
+<a id="msg-547a9a79fe6c5294d19e"></a>
+
+### Output
+
+#### Phản hồi 1 — 20:46:41 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` và `test-execution-reporting` để build 48 ca tự động, chạy strict trên backend sạch, rồi đối chiếu từng ca fail với oracle và phản hồi thực tế.
+```
+
+<a id="msg-e489b9a7a5925ccde92f"></a>
+
+#### Phản hồi 2 — 20:47:17 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Cổng 3000 đang có một backend chạy. Mình sẽ khởi động bản sạch từ Git trên cổng loopback riêng để giữ phiên hiện tại, rồi tạo tài khoản và token riêng cho 13 ca CSV.
+```
+
+<a id="msg-c4743657b74e57e5e2dc"></a>
+
+#### Phản hồi 3 — 20:50:35 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Lượt strict đã ghi nhận 12 ca pass và 36 ca fail. Mình đang đối chiếu body trong HTML với các assertion, trong đó có hai ca thiếu kết quả ở request chính cần tách khỏi lỗi SUT.
+```
+
+<a id="msg-e4e970308d1ee21f0025"></a>
+
+#### Phản hồi 4 — 20:51:09 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Hai ca `FR07-036/037` thiếu biến `fr07MalformedBearer`, nên Newman chưa gửi request chính. Mình sẽ lưu lượt đầu, bổ sung fixture token sai định dạng trong environment tạm và chạy lại từ backend sạch để lấy kết quả đủ 48 ca.
+```
+
+<a id="msg-ae28273bd9eb99f30f19"></a>
+
+#### Phản hồi 5 — 20:53:59 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+FR-07 strict chạy đủ **48 ca tự động: 14 pass, 34 fail, 0 skip**, với `skipKnownBugs=false`. Newman ghi **735 assertion pass, 84 fail, 0 thiếu**. Hai ca `FR07-S04/S05` ở chế độ `MANUAL` được loại khỏi collection và lượt chạy.
+
+Báo cáo có cả request và response body. [HTML Requests](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/requests.html) · [HTML CSV](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/csv.html) · [JSON tổng hợp](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/summary.json) · [GET đối chiếu 13 giỏ CSV](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/csv-readback.json)
+
+### (a) Nghi lỗi SUT · 24 ca
+
+Các POST chính dưới đây trả `200`. Các GET đối chiếu cũng trả `200`, nhưng trạng thái hoặc dữ liệu giỏ sai kỳ vọng. Nhóm có căn cứ trực tiếp từ FR là **quantity theo FR-06** và **gộp dòng theo FR-07**. Nhóm giá và schema dựa trên oracle đã duyệt.
+
+| Ca FR07 | Expected | Actual |
+|---|---|---|
+| `006`, `007`, `008` | Từ chối quantity ngoài miền FR-06, giỏ rỗng | GET lưu lần lượt `quantity: 0`, `-1`, `1.5`. |
+| `014` | POST thiếu body trả `4xx`, giỏ giữ đúng một dòng | GET có dòng cũ và thêm `{}`. |
+| `016` | Nếu chấp nhận ID dạng chuỗi, GET trả `id: 1` kiểu số | GET lưu `id: "1"` kiểu chuỗi. |
+| `017`, `019` | Nếu chấp nhận, dòng giỏ có `name` kiểu chuỗi | `017` thiếu `name`. `019` lưu `name: 123`. |
+| `020`–`024` | Nếu POST thành công, `price` bằng giá catalog `30.000.000` | GET lưu giá client lần lượt `100`, `1.000.000.000`, `0.01`, `-1`, `0`. |
+| `025`–`027` | Nếu POST thành công, `price` là số và bằng giá catalog | `025` lưu `"1"`, `026` lưu `"not-a-price"`, `027` thiếu `price`. |
+| `029`, `030` | Chuẩn hóa `"1"` thành số nguyên `1` hoặc từ chối. `"many"` không được tạo dòng | `029` lưu `quantity: "1"`. `030` tạo dòng có `quantity: "many"`. |
+| `032` | Thêm A hai lần → một dòng A, `quantity: 3`. Thêm B → hai dòng | A xuất hiện hai lần, quantity `1` và `2`. Sau khi thêm B, giỏ có ba dòng. |
+| `040` | Thêm trùng ID → một dòng, `quantity: 3`, giữ giá catalog | Hai dòng cùng ID. Dòng thứ hai có `quantity: 2`, `price: 0.01`. |
+| `044` | Từ chối ID dạng chuỗi không có trong catalog, giỏ giữ nguyên | GET thêm dòng có `id: "cart-id-SELECT-marker"`, sai kiểu ID theo schema. |
+| `045` | Mỗi đầu vào lỗi bị từ chối, giỏ giữ một dòng đối chứng | JSON sai cú pháp trả `400`. 12 POST còn lại trả `200`. GET cuối có **13 dòng**, gồm ID sai, trường thiếu, quantity ngoài miền, `{}` và `null`. |
+| `S01` | Một dòng A, `quantity: 2`, giữ tên và giá catalog | Hai dòng A đều có `quantity: 1`. Dòng thứ hai lưu tên xung đột và `price: 0.01`. |
+| `S02` | Từ chối Y hoặc lưu Y với `price ≥ 0` | GET lưu Y với `price: -100000`. |
+| `S03` | Mọi dòng còn trong giỏ có `quantity ≥ 1` | GET giữ dòng `quantity: 1` và thêm dòng cùng ID có `quantity: -5`. |
+
+### (b) Oracle cần rà · 10 ca
+
+Với chín ca CSV dưới đây, assertion fail vì kỳ vọng `4xx` trong khi POST trả `200` với `message: "Added to cart"`. Spec để mở mã cho các đầu vào này. GET bổ sung xác nhận dữ liệu vẫn bị lưu, nên nếu đổi oracle status thì vẫn cần xét bất biến của giỏ như ở `045`.
+
+| Ca FR07 | Expected | Actual |
+|---|---|---|
+| `001`, `002`, `003` | POST `4xx` cho ID không hợp lệ | POST `200`. GET lưu lần lượt `id: 2147483647`, `-1`, `0`. |
+| `004`, `005` | POST `4xx` cho ID sai kiểu hoặc thiếu ID | POST `200`. GET lần lượt lưu `id: "not-a-product-id"` và một dòng thiếu `id`. |
+| `009` | POST `4xx` khi thiếu quantity | POST `200`. GET có dòng thiếu `quantity`. |
+| `010`, `011` | POST `4xx` với `{}` hoặc body JSON 0 byte | POST `200`. GET của mỗi ca là `[{}]`. |
+| `013` | POST `4xx` với `text/plain` | POST `200`. GET là `[null]`. |
+| `031` | POST và GET `200`, trường dư `note` bị bỏ qua | Cả hai trả `200`. Dòng giỏ đúng ID, giá và quantity nhưng giữ `note: "ghi chu fixture"`. Schema GET đã duyệt cho phép trường bổ sung. |
+
+### (c) Môi trường và fixture
+
+Lượt cuối có **0 ca fail do fixture**. Lượt đầu thiếu `fr07MalformedBearer` nên `036/037` chưa gửi request chính. Sau khi bổ sung biến trong environment tạm và chạy lại từ seed sạch, cả hai trả `403` và pass. Backend thử chạy ở `127.0.0.1:3037` vì cổng 3000 đang được dùng. Mình chọn catalog ID `1` và `3` vì GET chi tiết trả giá kiểu số cho cả hai fixture.
+
+Chưa sửa oracle, chưa gắn `knownBug`, chưa mở Issue và chưa commit.
+```
+
+<a id="msg-9d125a3aa24bb93c4fd6"></a>
+
+## P-047
+
+- Timestamp: 21:06:05 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Triage FR-07. Dừng cuối để mình review. Chưa mở Issue, chưa gắn knownBug.\
+\
+A. SỬA ORACLE (nới) cho các ca sau trong cases/fr07-cart.json — spec body FR-07 KHÔNG bắt buộc 4xx cho input xấu, nên mình nới:\
+001,002,003,004,005,009,010,011,013,016,017,019,025,026,027,029,031,044,014,045\
+Với mỗi ca:\
+\- Đổi expected status về 200 và expected field khớp hành vi thực (lưu nguyên, không ép kiểu, giữ field dư; id/giá/kiểu như GET trả về; 010/011 => [{}], 013 => [null]).\
+\- audit.verdict = INCOMPLETE (case gốc over-specify 4xx khi spec im lặng).\
+\- audit.revision ghi rõ: "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ."\
+\- KHÔNG đổi gì ở các ca bug thật bên dưới.\
+\
+B. GIỮ STRICT (bug thật, sẽ còn fail, verdict = VALID) — KHÔNG sửa expected:\
+\- Quantity FR-06: 006,007,008,030,S03\
+\- Không gộp dòng FR-07: 032,040,S01\
+\- Tin giá client: 020,021,022,023,024,S02\
+(Các ca này sẽ gắn knownBug + mở Issue ở bước sau. Chưa làm bây giờ.)\
+\
+C. Chạy lại run-newman.mjs cho fr07-cart, skipKnownBugs=false, từ seed sạch. Xác nhận:\
+\- CHỈ còn đúng các ca ở mục B fail; toàn bộ ca mục A đã pass.\
+\- Báo mình tổng pass/fail mới + liệt kê lại từng ca B (expected vs actual) để mình đối chiếu.\
+\
+D. Cập nhật AI_Audit_Report (mục 4 thống kê verdict) + Report.md phần FR-07 (nêu 3 bug thật + nhóm oracle nới).\
+\
+E. Commit + push (tác giả Trần Quốc Vỹ như quy ước), cập nhật GitCommitLog.txt, báo mình hash. Dừng, chưa Issue, chưa knownBug.
+```
+
+<a id="msg-268d9a90c3d7c18b8590"></a>
+
+### Output
+
+#### Phản hồi 1 — 21:06:16 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill `eshop-api-test-generator` và `test-execution-reporting` để chỉnh oracle nhóm A, giữ expected của 14 ca nhóm B, rồi chạy strict từ seed sạch. Mình sẽ chỉ commit sau khi xác nhận đúng tập ca fail bạn chốt.
+```
+
+<a id="msg-3d86f76fcc20e536642b"></a>
+
+#### Phản hồi 2 — 21:08:05 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình đã chỉnh 20 oracle nhóm A và kiểm tra request cùng expected của cả 14 ca nhóm B vẫn giữ nguyên. Chín ca CSV cần GET để kiểm dữ liệu lưu đã chuyển sang request sequence. Bốn ca còn lại vẫn chạy bằng CSV.
 ```

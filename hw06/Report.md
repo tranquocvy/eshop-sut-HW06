@@ -42,11 +42,17 @@ Lượt riêng để kiểm chế độ CI all-pass bật `skipKnownBugs=true` v
 
 | Bước | Kết quả và minh chứng |
 | --- | --- |
-| 1. Sinh test case với AI theo từng bước | Chưa thực hiện |
-| 2. Audit và sửa từng test case AI sinh | Chưa thực hiện |
-| 3. Bổ sung test case do sinh viên viết | Chưa thực hiện |
-| 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Chưa thực hiện |
-| 5. Báo lỗi và gắn minh chứng | Chưa thực hiện |
+| 1. Sinh test case với AI theo từng bước | 45 ca từ sáu stage, bao phủ phân hoạch đầu vào, trạng thái, SEC và schema. [Đầu vào black-box](inputs/fr07-cart/) · [Output sáu stage](ai/raw/fr07-cart/) |
+| 2. Audit và sửa từng test case AI sinh | Sau triage, 24 VALID, 20 INCOMPLETE, 1 INVALID. [AI Audit Report](ai/AI_Audit_Report.md#43-thống-kê-test-case-fr-07) · [Bộ case FR-07](cases/fr07-cart.json) |
+| 3. Bổ sung test case do sinh viên viết | Năm ca FR07-S01–S05 gồm ba ca tự động và hai ca tôi chạy tay. [Biên bản FR07-S04/S05](evidence/fr07-cart-manual-run.txt) |
+| 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Sau triage, Newman strict chạy 48 ca với 34 pass, 14 fail, 0 skip. [JSON](reports/fr07-cart/summary.json) · [HTML Requests](reports/fr07-cart/requests.html) · [HTML CSV](reports/fr07-cart/csv.html) |
+| 5. Báo lỗi và gắn minh chứng | 14 ca fail xác nhận ba nhóm lỗi qua HTTP. [Tổng hợp lỗi FR-07](#fr-07--ba-lỗi-quan-sát-qua-http) |
+
+Tôi rà lượt strict ban đầu có **14 pass / 34 fail** và chốt nới oracle cho 20 ca. [Lượt ban đầu](reports/fr07-cart/before-triage/summary.json) · [P-047](ai/PromptLog.md#p-047)
+
+- **Oracle nới.** FR07-001–005, 009–011, 013–014, 016–017, 019, 025–027, 029, 031 và 044–045 kiểm POST 200 và GET theo hành vi đã quan sát. Các kiểm tra gồm giữ kiểu và giá trị đã gửi, trường vắng hoặc trường dư, và dòng đã có. FR07-045 vẫn kiểm JSON sai cú pháp trả 4xx và giữ nguyên giỏ. Ba ca quantity ngoài miền được kiểm riêng ở FR07-006–008.
+- **Lượt strict sau triage.** Backend xuất sạch từ Git, cài theo lockfile và chạy loopback riêng tại cổng 3037. Seed có 5 sản phẩm, 3 danh mục. Collection dùng 44 ca request và 4 ca CSV, mỗi fixture CSV có tài khoản riêng. Cả 20 ca đã nới oracle pass. [CSV](data/fr07-cart-partitions.csv) · [JSON kết quả](reports/fr07-cart/summary.json)
+- **Hai ca thủ công.** Cả hai POST và GET đều trả 200. FR07-S04 ghi nhận markup thô qua HTTP và để việc escape cho tầng UI. FR07-S05 ghi nhận không có tác động injection quan sát được trong lượt thử. [Biên bản](evidence/fr07-cart-manual-run.txt)
 
 ### 2.3. Pool C · POST /api/categories
 
@@ -118,6 +124,14 @@ Fixture tạm ở T01 kiểm được validate, build collection và CSV, chạy
 | [#3 · Thời gian khóa](https://github.com/tranquocvy/eshop-sut-HW06/issues/3) | Sau 33 giây vẫn trả 403 báo khóa, trong khi FR-02 quy định 30 giây. | FR02-052, FR02-S01 | [Ảnh phản hồi và thời điểm](evidence/bugs/bug03-lock-duration-exceeds-30s/03-response-locked-and-date.png) |
 | [#4 · Content-Type](https://github.com/tranquocvy/eshop-sut-HW06/issues/4) | `text/plain` trả 500 và HTML lỗi thay vì 400 hoặc 415. | FR02-046 | [Ảnh response HTML](evidence/bugs/bug04-500-on-wrong-content-type/04-response-html-typeerror.png) |
 | [#5 · Lộ trạng thái khóa](https://github.com/tranquocvy/eshop-sut-HW06/issues/5) | Email chưa đăng ký trả 401 với thông báo chung, còn tài khoản khóa trả 403 cùng thông báo nêu rõ trạng thái. Mức trung bình. | FR02-S02 | [Ảnh lỗi chung](evidence/bugs/bug05-login-failure-info-disclosure/02-unknown-email-response-generic.png) · [Ảnh lỗi khi khóa](evidence/bugs/bug05-login-failure-info-disclosure/04-locked-account-response-explicit.png) |
+
+### FR-07 · Ba lỗi quan sát qua HTTP
+
+| Lỗi | Expected và actual | Case | Bằng chứng |
+| --- | --- | --- | --- |
+| Quantity ngoài miền FR-06 | Quantity phải là số nguyên dương. POST trả 200 và GET lưu 0, −1, 1.5, chuỗi many hoặc −5 tương ứng với các ca. | FR07-006, 007, 008, 030, S03 | [GET sau các ca CSV](reports/fr07-cart/csv-readback.json) · [HTML Requests](reports/fr07-cart/requests.html) |
+| Không gộp dòng FR-07 | Cùng ID giữ một dòng và cộng quantity. GET có hai dòng cùng ID. FR07-032 có ba dòng sau khi thêm sản phẩm B. | FR07-032, 040, S01 | [HTML Requests](reports/fr07-cart/requests.html) |
+| Tin giá client | Theo oracle toàn vẹn giá đã duyệt, API từ chối giá lệch hoặc lưu đơn giá catalog. POST 200 và GET trả giá client, gồm giá rất thấp, 0 và giá âm. | FR07-020, 021, 022, 023, 024, S02 | [HTML Requests](reports/fr07-cart/requests.html) |
 
 ## 7. Kết luận
 

@@ -1,5 +1,13 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+ea4bc7d1f4202e25cecd140bc0e2b2bd5e6565c3
+2026-12-06T20:45:07+07:00
+test(hw06): use real SEC-04/05 payloads in FR-07 student cases
+
+e010a6050c171389ab481e295d368962243a7b00
+2026-12-06T20:40:57+07:00
+test(hw06): extend FR-07 with student cases
+
 ea41bfa84881587a246706e2fa9d7390e2789c29
 2026-12-06T20:12:29+07:00
 test(hw06): audit FR-07 cart cases

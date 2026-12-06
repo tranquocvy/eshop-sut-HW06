@@ -100,14 +100,16 @@ Verdict đánh giá phiên bản AI gốc ở commit `82ad715`. Tôi đã duyệ
 
 ### 4.3. Thống kê test case FR-07
 
-Tôi duyệt 45 ca AI của FR-07 ở [P-042](PromptLog.md#p-042). Verdict trong bảng đánh giá [bản generate](https://github.com/tranquocvy/eshop-sut-HW06/blob/21fa50acfafb4a5c85c3eece8d3964c7d58ec237/hw06/cases/fr07-cart.json). Các ca sau chỉnh sửa đều ở trạng thái `APPROVED` và đã qua validator. [Bộ case FR-07](../cases/fr07-cart.json)
+Tôi duyệt 45 ca AI của FR-07 ở [P-042](PromptLog.md#p-042). Verdict trong bảng đánh giá [bản generate](https://github.com/tranquocvy/eshop-sut-HW06/blob/21fa50acfafb4a5c85c3eece8d3964c7d58ec237/hw06/cases/fr07-cart.json). Phân bố dưới đây đã được cập nhật sau khi tôi chốt cách triage ở [P-047](PromptLog.md#p-047). [Bộ case FR-07](../cases/fr07-cart.json)
 
 | Verdict | Số test case AI | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 37 | 82,22% |
+| VALID | 24 | 53,33% |
 | INVALID | 1 | 2,22% |
-| INCOMPLETE | 7 | 15,56% |
+| INCOMPLETE | 20 | 44,44% |
 | **Tổng** | **45** | **100%** |
+
+Phân bố trước triage là 37 VALID, 7 INCOMPLETE và 1 INVALID. Sau lượt strict, tôi chốt 20 ca AI có oracle quá chặt cho đầu vào đặc tả để mở là INCOMPLETE. Hai ca AI kiểm gộp dòng FR07-032 và FR07-040 giữ expected strict và được chốt VALID. [Lượt trước triage](../reports/fr07-cart/before-triage/summary.json) · [Lượt sau triage](../reports/fr07-cart/summary.json)
 
 Bộ case sau extend gồm **50 ca APPROVED**, trong đó 45 ca AI và 5 ca sinh viên. Hai ca FR07-S04/S05 ở chế độ MANUAL đã được tôi thực thi. Bảng verdict ở trên chỉ tính 45 ca AI. [P-045](PromptLog.md#p-045) · [Biên bản hai ca chạy tay](../evidence/fr07-cart-manual-run.txt)
 

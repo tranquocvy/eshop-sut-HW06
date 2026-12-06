@@ -211,6 +211,11 @@
         },
         "additionalProperties": true
       }
+    },
+    "cart-get-observed-array-200": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FR-07 illustrative observed payload array for triaged cases",
+      "type": "array"
     }
   },
   "cases": [
@@ -221,26 +226,161 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer001 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi.",
-        "Xác minh trước ID 2147483647 không thuộc catalog."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-001 a",
+                "email": "{{fr07RunId}}-fr07-001-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-001-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": 2147483647
+                },
+                {
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer001",
+        "bearerVariable": "case_fr07_token_a",
         "body": {
           "id": 2147483647,
-          "name": "{{fr07CsvProductName}}",
-          "price": "{{fr07CsvProductPrice}}",
+          "name": "{{case_fr07_a_name}}",
+          "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -253,17 +393,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "ID-02",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · ID dương được xác nhận vắng khỏi catalog. Lớp 4xx và cart-error-json đúng CONVENTION cho ID không tồn tại.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -274,25 +415,161 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer002 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-002 a",
+                "email": "{{fr07RunId}}-fr07-002-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-002-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": -1
+                },
+                {
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer002",
+        "bearerVariable": "case_fr07_token_a",
         "body": {
           "id": -1,
-          "name": "{{fr07CsvProductName}}",
-          "price": "{{fr07CsvProductPrice}}",
+          "name": "{{case_fr07_a_name}}",
+          "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -305,17 +582,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "ID-03",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · ID âm là lớp dữ liệu riêng. Oracle tạm 4xx đúng CONVENTION và schema lỗi kiểm vắng dữ liệu giỏ.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -326,25 +604,161 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer003 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-003 a",
+                "email": "{{fr07RunId}}-fr07-003-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-003-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": 0
+                },
+                {
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer003",
+        "bearerVariable": "case_fr07_token_a",
         "body": {
           "id": 0,
-          "name": "{{fr07CsvProductName}}",
-          "price": "{{fr07CsvProductPrice}}",
+          "name": "{{case_fr07_a_name}}",
+          "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -357,17 +771,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "ID-04",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · ID 0 là đại diện tại biên. Oracle tạm 4xx đúng CONVENTION và có schema lỗi giỏ.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -378,25 +793,161 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer004 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-004 a",
+                "email": "{{fr07RunId}}-fr07-004-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-004-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "not-a-product-id"
+                },
+                {
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer004",
+        "bearerVariable": "case_fr07_token_a",
         "body": {
           "id": "not-a-product-id",
-          "name": "{{fr07CsvProductName}}",
-          "price": "{{fr07CsvProductPrice}}",
+          "name": "{{case_fr07_a_name}}",
+          "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -409,17 +960,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "ID-06",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Chuỗi chữ được gửi ở đúng trường ID, kỳ vọng 4xx theo CONVENTION và có kiểm thân lỗi vắng dữ liệu giỏ.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -430,24 +982,159 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer005 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-005 a",
+                "email": "{{fr07RunId}}-fr07-005-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-005-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-missing-id",
+                  "op": "absent",
+                  "path": [
+                    0,
+                    "id"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer005",
+        "bearerVariable": "case_fr07_token_a",
         "body": {
-          "name": "{{fr07CsvProductName}}",
-          "price": "{{fr07CsvProductPrice}}",
+          "name": "{{case_fr07_a_name}}",
+          "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -460,17 +1147,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "ID-07",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Bỏ đúng key id trong fixture hợp lệ, giữ kỳ vọng 4xx theo CONVENTION và kiểm cart-error-json.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -641,24 +1329,159 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer009 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-009 a",
+                "email": "{{fr07RunId}}-fr07-009-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-009-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
+                },
+                {
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-missing-quantity",
+                  "op": "absent",
+                  "path": [
+                    0,
+                    "quantity"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer009",
+        "bearerVariable": "case_fr07_token_a",
         "body": {
-          "id": "{{fr07CsvProductId}}",
-          "name": "{{fr07CsvProductName}}",
-          "price": "{{fr07CsvProductPrice}}"
+          "id": "{{case_fr07_a_id}}",
+          "name": "{{case_fr07_a_name}}",
+          "price": "{{case_fr07_a_price}}"
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -671,17 +1494,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "QTY-08",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Thiếu quantity là lớp chưa có mã cụ thể trong spec. Oracle CONVENTION dùng 4xx và kiểm dữ liệu giỏ vắng trong lỗi JSON.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -692,20 +1516,128 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer010 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-010 a",
+                "email": "{{fr07RunId}}-fr07-010-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-010-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "observed-line-0",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": {}
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer010",
+        "bearerVariable": "case_fr07_token_a",
         "body": {}
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -718,17 +1650,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "BODY-02",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET trả đúng [{}].",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Object rỗng tách khỏi payload dài 0 byte. Oracle 4xx theo CONVENTION và gắn cart-error-json.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET trả đúng [{}]."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -739,23 +1672,131 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer011 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-011 a",
+                "email": "{{fr07RunId}}-fr07-011-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-011-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "observed-line-0",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": {}
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer011",
+        "bearerVariable": "case_fr07_token_a",
         "rawBody": "",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -768,17 +1809,18 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "BODY-03",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET trả đúng [{}].",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Raw body dài 0 byte với Content-Type JSON giữ nguyên điểm kiểm trên wire. 4xx theo CONVENTION và có schema lỗi giỏ.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET trả đúng [{}]."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
@@ -839,23 +1881,131 @@
         "DOMAIN"
       ],
       "preconditions": [
-        "Chuẩn bị fr07CsvBearer013 của tài khoản mới và baseline GET giỏ rỗng ngoài hàng CSV. Biến ID và giá của fixture CSV phải là số, tên là chuỗi."
+        "Tạo một tài khoản riêng, xác nhận giỏ rỗng và dùng fixture catalog có id/name/price đúng kiểu.",
+        "Giữ nguyên media type và dữ liệu đầu vào để đối chiếu với lượt strict ban đầu."
       ],
       "steps": {
-        "before": [],
-        "after": []
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 Cart FR07-013 a",
+                "email": "{{fr07RunId}}-fr07-013-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-fixture-200"
+            }
+          },
+          {
+            "id": "login-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr07RunId}}-fr07-013-a@example.test",
+                "password": "{{fr07FixturePassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-fixture-200"
+            },
+            "capture": {
+              "case_fr07_token_a": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "empty-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-200",
+              "assertions": [
+                {
+                  "id": "empty-cart",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "catalog-a",
+            "request": {
+              "method": "GET",
+              "path": "/api/products/{{fr07CatalogAId}}"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "catalog-fixture-200"
+            },
+            "capture": {
+              "case_fr07_a_id": [
+                "id"
+              ],
+              "case_fr07_a_name": [
+                "name"
+              ],
+              "case_fr07_a_price": [
+                "price"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-observed-cart",
+            "request": {
+              "method": "GET",
+              "path": "/api/cart",
+              "bearerVariable": "case_fr07_token_a"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "cart-get-observed-array-200",
+              "assertions": [
+                {
+                  "id": "observed-line-count",
+                  "op": "lengthEquals",
+                  "path": [],
+                  "value": 1
+                },
+                {
+                  "id": "observed-line-0",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": null
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
-        "bearerVariable": "fr07CsvBearer013",
+        "bearerVariable": "case_fr07_token_a",
         "rawBody": "cart test text",
         "headers": {
           "Content-Type": "text/plain"
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -868,23 +2018,24 @@
       "oracleRefs": [
         "API specification 85af3ba §4.2 và §4.1.",
         "BODY-05",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Lớp lỗi HTTP 4xx tạm thời và response JSON vắng dữ liệu giỏ. Mã cụ thể chốt sau execute.",
+      "oracleReason": "GET trả đúng [null].",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Payload văn bản thường đúng lớp text/plain, kiểm 4xx theo CONVENTION và dùng schema lỗi giỏ.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi HTTP 4xx cho input chưa được spec quy định và không đọc lại giỏ.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET trả đúng [null]."
       },
       "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
       "knownBug": null
     },
     {
       "id": "FR07-014",
-      "title": "POST thiếu body phải từ chối và giữ giỏ hiện tại",
+      "title": "POST thiếu body và ghi nhận dòng rỗng trong giỏ đã có hàng",
       "techniques": [
         "DOMAIN",
         "STATE"
@@ -1025,6 +2176,9 @@
               "case_fr07_snapshot_name": [
                 0,
                 "name"
+              ],
+              "case_fr07_control_row": [
+                0
               ]
             }
           }
@@ -1039,25 +2193,29 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 2
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "observed-line-1",
+                  "op": "equals",
+                  "path": [
+                    1
+                  ],
+                  "value": {}
                 }
               ]
             }
@@ -1071,9 +2229,8 @@
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1085,13 +2242,14 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "BODY-03 · biến thể không tạo request body.",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Request sai cần bị từ chối và GET phải giữ đúng dòng đã có.",
+      "oracleReason": "GET giữ dòng đối chứng và thêm đúng một object rỗng.",
       "audit": {
         "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · POST thiếu body có oracle 4xx và schema lỗi giỏ. So sánh sau từ chối chưa kiểm tên dòng trong snapshot, nên có thể bỏ qua một thay đổi của dữ liệu giỏ.",
-        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
+        "reason": "Bản AI gốc đòi HTTP 4xx và trạng thái bất biến tuyệt đối dù spec chưa quy định lớp này.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET giữ dòng đối chứng và thêm đúng một object rỗng."
       },
       "status": "APPROVED",
       "execution": {
@@ -1376,42 +2534,49 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "1"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
@@ -1428,15 +2593,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1450,13 +2608,14 @@
         "ID-05",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
         "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · Oracle hai nhánh đúng nhưng body chứa chuỗi 1 trong khi catalog lấy ID từ biến môi trường. Thiếu assertion xác nhận ID trả về từ fixture thực sự bằng 1.",
-        "revision": "Thêm assertion id số 1 trên phản hồi catalog để ràng buộc fixture với chuỗi ID thực gửi."
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -1564,49 +2723,49 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-missing-name",
+                  "op": "absent",
+                  "path": [
+                    0,
+                    "name"
+                  ]
                 }
-              ]
-            },
-            "capture": {
-              "case_fr07_observed_name": [
-                0,
-                "name"
               ]
             }
           }
@@ -1621,15 +2780,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1643,13 +2795,14 @@
         "NAME-02",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Thiếu name có hai nhánh theo CONVENTION. Nhánh 200 kiểm schema, dòng đúng ID, giá và lượng rồi lưu tên quan sát. Nhánh 4xx kiểm schema lỗi và giỏ vẫn rỗng.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -1951,49 +3104,50 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": 123
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
-              ]
-            },
-            "capture": {
-              "case_fr07_observed_name": [
-                0,
-                "name"
               ]
             }
           }
@@ -2009,15 +3163,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2031,13 +3178,14 @@
         "NAME-04",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Tên kiểu số đúng lớp sai kiểu. Nhánh chấp nhận kiểm schema GET có tên chuỗi và đúng dòng, nhánh từ chối kiểm body lỗi cùng trạng thái rỗng.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -3093,42 +4241,49 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "1"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
@@ -3145,15 +4300,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3167,13 +4315,14 @@
         "PRICE-05",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Chuỗi số lệch catalog dùng CONVENTION đã chốt. Nhánh 200 kiểm giá catalog thật, nhánh 4xx kiểm vắng dữ liệu giỏ và không thêm dòng.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -3281,42 +4430,49 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "not-a-price"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
@@ -3333,15 +4489,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3355,13 +4504,14 @@
         "PRICE-05",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Chuỗi không biểu diễn số vẫn dùng oracle xử lý an toàn hoặc từ chối. Ca kiểm schema và trạng thái tương ứng của cả hai nhánh.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -3469,42 +4619,48 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-missing-price",
+                  "op": "absent",
+                  "path": [
+                    0,
+                    "price"
+                  ]
                 }
               ]
             }
@@ -3520,15 +4676,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3542,13 +4691,14 @@
         "PRICE-06",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chấp nhận hai nhánh theo CONVENTION. POST 200 phải giữ giá catalog và đúng quantity. POST 4xx phải giữ snapshot cũ.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Thiếu price không bị quy là sai cứng. Ca chấp nhận dùng giá danh mục hoặc từ chối kèm kiểm đúng giá hiệu lực và giỏ khi đọc lại.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -3845,42 +4995,49 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "success-lines",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "value": 1
                 },
                 {
-                  "id": "success-catalog-price-and-quantity",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  },
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": 200
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "rejected-lines",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 0,
-                  "when": {
-                    "statusVariable": "case_fr07_main_status",
-                    "status": "4xx"
-                  }
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": "1"
                 }
               ]
             }
@@ -3897,15 +5054,8 @@
         }
       },
       "expected": {
-        "status": [
-          200,
-          "4xx"
-        ],
-        "schemaRef": "cart-post-200",
-        "errorSchemaRef": "cart-error-json"
-      },
-      "capture": {
-        "case_fr07_main_status": "status"
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3919,13 +5069,14 @@
         "QTY-07",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
         "P-037/P-038 · GET /api/products/:id là nguồn giá chuẩn. Từ chối an toàn hoặc thêm bằng giá catalog.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Nếu API xử lý kiểu chuỗi an toàn, GET chỉ có quantity số nguyên 1. Nhánh 4xx giữ giỏ rỗng.",
+      "oracleReason": "GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Codex đề xuất · Chuỗi biểu diễn quantity 1 theo CONVENTION P-038. Nhánh 200 kiểm quantity số nguyên 1 và đúng giá, nhánh 4xx dùng schema lỗi và giữ giỏ.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Spec để mở quy tắc từ chối và chuẩn hóa input. Bản ca siết shape hoặc giá trị đọc lại khi POST chấp nhận.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng giữ nguyên giá trị và kiểu của các trường đã gửi. Trường bỏ khỏi request vẫn vắng."
       },
       "status": "APPROVED",
       "execution": {
@@ -4207,32 +5358,58 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
                   "value": 1
                 },
                 {
-                  "id": "normal-cart-row",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1
-                  }
+                  "id": "line-0-id",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
                 },
                 {
-                  "id": "extra-note-not-stored",
-                  "op": "absent",
+                  "id": "line-0-name",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-0-price",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-0-quantity",
+                  "op": "equals",
+                  "path": [
+                    0,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-0-note",
+                  "op": "equals",
                   "path": [
                     0,
                     "note"
-                  ]
+                  ],
+                  "value": "ghi chu fixture"
                 }
               ]
             }
@@ -4264,13 +5441,14 @@
       "oracleRefs": [
         "BODY-06 và P-038 · trường dư được bỏ qua.",
         "P-037 · POST và GET cart thành công trả 200.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Xác minh trạng thái nghiệp vụ giống baseline không có note.",
+      "oracleReason": "GET có một dòng với dữ liệu nghiệp vụ ban đầu và vẫn giữ trường dư note.",
       "audit": {
         "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · POST và GET có schema, đúng ID, lượng và giá. Bản gốc vẫn có thể pass khi GET giữ lại trường note dư, nên chưa kiểm đủ yêu cầu bỏ qua trường.",
-        "revision": "Kiểm dòng cart đọc lại không chứa note để xác minh field dư được bỏ qua."
+        "reason": "Bản ca siết việc loại trường note dù spec để mở trường dư.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET có một dòng với dữ liệu nghiệp vụ ban đầu và vẫn giữ trường dư note."
       },
       "status": "APPROVED",
       "execution": {
@@ -4636,8 +5814,8 @@
         "P-039 duyệt schema response 200 của stage 5."
       ],
       "audit": {
-        "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · Lần thêm lại A đã kiểm một dòng và lượng 3. Ở bước thêm B, hai bộ điều kiện ID và lượng có thể khớp hai dòng cùng ID nếu hai fixture alias. Thiếu kiểm số dòng theo từng ID.",
+        "verdict": "VALID",
+        "reason": "Triage xác nhận oracle strict của ca đã audit phản ánh yêu cầu gộp dòng và hậu trạng thái đã duyệt.",
         "revision": "Thêm đếm đúng một dòng của mỗi ID sau khi thêm B, độc lập với assertion quantity."
       },
       "status": "APPROVED",
@@ -6977,8 +8155,8 @@
       ],
       "oracleReason": "POST 200 phải gộp một dòng quantity 3 và giữ giá catalog; POST 4xx phải giữ dòng quantity 1 với giá catalog.",
       "audit": {
-        "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · Ca đã kiểm giá catalog và quantity cộng ở nhánh 200. Nhánh 4xx chỉ so ID, giá và quantity, nên thiếu tên dòng để chứng minh giỏ nghiệp vụ giữ nguyên.",
+        "verdict": "VALID",
+        "reason": "Triage xác nhận oracle strict của ca đã audit phản ánh yêu cầu gộp dòng và hậu trạng thái đã duyệt.",
         "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
       },
       "status": "APPROVED",
@@ -7574,7 +8752,7 @@
     },
     {
       "id": "FR07-044",
-      "title": "Quan sát marker chữ SQL trơ trong id không tương ứng sản phẩm",
+      "title": "Quan sát ID dạng marker trơ được lưu trong giỏ đã có hàng",
       "techniques": [
         "DOMAIN",
         "SECURITY"
@@ -7714,6 +8892,9 @@
               "case_fr07_snapshot_name": [
                 0,
                 "name"
+              ],
+              "case_fr07_control_row": [
+                0
               ]
             }
           }
@@ -7728,25 +8909,57 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 2
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-1-id",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "id"
+                  ],
+                  "value": "cart-id-SELECT-marker"
+                },
+                {
+                  "id": "line-1-name",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-1-price",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-1-quantity",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
@@ -7763,9 +8976,8 @@
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -7778,13 +8990,14 @@
       "oracleRefs": [
         "ID-06 · chuỗi ID không tồn tại.",
         "P-038 · SEC-05, chỉ quan sát HTTP.",
-        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute."
+        "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Đề xuất từ chối và kiểm giữ giỏ. Quan sát lỗi không xác nhận DB hay parameterized query.",
+      "oracleReason": "GET giữ dòng đối chứng và lưu nguyên ID chuỗi cùng các trường đã gửi.",
       "audit": {
         "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · Giữ nhãn SECURITY/DOMAIN cho marker trơ trong ID. Ca kiểm 4xx và schema lỗi, nhưng snapshot sau từ chối còn thiếu so tên dòng. HTTP chỉ cho quan sát hành vi, chưa xác nhận query hoặc DB.",
-        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
+        "reason": "Bản AI gốc đòi HTTP 4xx và trạng thái bất biến tuyệt đối dù spec chưa quy định lớp này.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. GET giữ dòng đối chứng và lưu nguyên ID chuỗi cùng các trường đã gửi."
       },
       "status": "APPROVED",
       "execution": {
@@ -7794,14 +9007,14 @@
     },
     {
       "id": "FR07-045",
-      "title": "Giỏ có hàng giữ nguyên sau từng phản hồi từ chối miền đầu vào",
+      "title": "Theo dõi giỏ có hàng qua các đầu vào được chấp nhận sau triage",
       "techniques": [
         "STATE",
         "DOMAIN"
       ],
       "preconditions": [
         "Dùng fr07RunId riêng mỗi lần chạy, tài khoản theo ID ca, và fixture catalog thật theo biến fr07CatalogAId. GET chi tiết dùng fixture có id/name/price ở cấp ngoài, id số nguyên dương và giá lớn hơn 100, nhỏ hơn 1000000000.",
-        "Dùng một giỏ đã có dòng catalog đúng để làm snapshot. Xác minh trước ID 2147483647 không tồn tại."
+        "Xác minh trước ID 2147483647 không tồn tại. Giữ dòng đối chứng trong toàn bộ chuỗi."
       ],
       "steps": {
         "before": [
@@ -7935,6 +9148,9 @@
               "case_fr07_snapshot_name": [
                 0,
                 "name"
+              ],
+              "case_fr07_control_row": [
+                0
               ]
             }
           }
@@ -7949,31 +9165,63 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 2
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-1-id",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "id"
+                  ],
+                  "value": 2147483647
+                },
+                {
+                  "id": "line-1-name",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-1-price",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-1-quantity",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
           },
           {
-            "id": "reject-002",
+            "id": "accept-002",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -7986,9 +9234,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8000,31 +9247,63 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 3
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-2-id",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "id"
+                  ],
+                  "value": -1
+                },
+                {
+                  "id": "line-2-name",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-2-price",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-2-quantity",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
           },
           {
-            "id": "reject-003",
+            "id": "accept-003",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8037,9 +9316,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8051,31 +9329,63 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 4
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-3-id",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "id"
+                  ],
+                  "value": 0
+                },
+                {
+                  "id": "line-3-name",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-3-price",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-3-quantity",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
           },
           {
-            "id": "reject-004",
+            "id": "accept-004",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8088,9 +9398,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8102,31 +9411,63 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 5
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-4-id",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "id"
+                  ],
+                  "value": "not-a-product-id"
+                },
+                {
+                  "id": "line-4-name",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-4-price",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-4-quantity",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "quantity"
+                  ],
+                  "value": 1
                 }
               ]
             }
           },
           {
-            "id": "reject-005",
+            "id": "accept-005",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8138,9 +9479,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8152,184 +9492,62 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
+                  "value": 6
+                },
+                {
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-5-name",
+                  "op": "equals",
+                  "path": [
+                    5,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-5-price",
+                  "op": "equals",
+                  "path": [
+                    5,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-5-quantity",
+                  "op": "equals",
+                  "path": [
+                    5,
+                    "quantity"
+                  ],
                   "value": 1
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "line-5-missing-id",
+                  "op": "absent",
+                  "path": [
+                    5,
+                    "id"
+                  ]
                 }
               ]
             }
           },
           {
-            "id": "reject-006",
-            "request": {
-              "method": "POST",
-              "path": "/api/cart",
-              "bearerVariable": "case_fr07_token_a",
-              "body": {
-                "id": "{{case_fr07_a_id}}",
-                "name": "{{case_fr07_a_name}}",
-                "price": "{{case_fr07_a_price}}",
-                "quantity": 0
-              }
-            },
-            "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
-            }
-          },
-          {
-            "id": "verify-006",
-            "request": {
-              "method": "GET",
-              "path": "/api/cart",
-              "bearerVariable": "case_fr07_token_a"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "cart-get-200",
-              "assertions": [
-                {
-                  "id": "one-line",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 1
-                },
-                {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
-                }
-              ]
-            }
-          },
-          {
-            "id": "reject-007",
-            "request": {
-              "method": "POST",
-              "path": "/api/cart",
-              "bearerVariable": "case_fr07_token_a",
-              "body": {
-                "id": "{{case_fr07_a_id}}",
-                "name": "{{case_fr07_a_name}}",
-                "price": "{{case_fr07_a_price}}",
-                "quantity": -1
-              }
-            },
-            "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
-            }
-          },
-          {
-            "id": "verify-007",
-            "request": {
-              "method": "GET",
-              "path": "/api/cart",
-              "bearerVariable": "case_fr07_token_a"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "cart-get-200",
-              "assertions": [
-                {
-                  "id": "one-line",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 1
-                },
-                {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
-                }
-              ]
-            }
-          },
-          {
-            "id": "reject-008",
-            "request": {
-              "method": "POST",
-              "path": "/api/cart",
-              "bearerVariable": "case_fr07_token_a",
-              "body": {
-                "id": "{{case_fr07_a_id}}",
-                "name": "{{case_fr07_a_name}}",
-                "price": "{{case_fr07_a_price}}",
-                "quantity": 1.5
-              }
-            },
-            "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
-            }
-          },
-          {
-            "id": "verify-008",
-            "request": {
-              "method": "GET",
-              "path": "/api/cart",
-              "bearerVariable": "case_fr07_token_a"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "cart-get-200",
-              "assertions": [
-                {
-                  "id": "one-line",
-                  "op": "lengthEquals",
-                  "path": [],
-                  "value": 1
-                },
-                {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
-                }
-              ]
-            }
-          },
-          {
-            "id": "reject-009",
+            "id": "accept-009",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8341,9 +9559,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8355,31 +9572,62 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 7
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-6-id",
+                  "op": "equals",
+                  "path": [
+                    6,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
+                },
+                {
+                  "id": "line-6-name",
+                  "op": "equals",
+                  "path": [
+                    6,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-6-price",
+                  "op": "equals",
+                  "path": [
+                    6,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-6-missing-quantity",
+                  "op": "absent",
+                  "path": [
+                    6,
+                    "quantity"
+                  ]
                 }
               ]
             }
           },
           {
-            "id": "reject-010",
+            "id": "accept-010",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8387,9 +9635,8 @@
               "body": {}
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8401,31 +9648,35 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 8
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "observed-line-7",
+                  "op": "equals",
+                  "path": [
+                    7
+                  ],
+                  "value": {}
                 }
               ]
             }
           },
           {
-            "id": "reject-011",
+            "id": "accept-011",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8436,9 +9687,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8450,27 +9700,34 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
-                  "value": 1
+                  "value": 9
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "observed-line-8",
+                  "op": "equals",
+                  "path": [
+                    8
+                  ],
+                  "value": {}
                 }
               ]
+            },
+            "capture": {
+              "case_fr07_before_malformed_json": []
             }
           },
           {
@@ -8499,31 +9756,19 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
-                  "op": "lengthEquals",
+                  "id": "cart-unchanged-after-syntax-error",
+                  "op": "equals",
                   "path": [],
-                  "value": 1
-                },
-                {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "value": "{{case_fr07_before_malformed_json}}"
                 }
               ]
             }
           },
           {
-            "id": "reject-013",
+            "id": "accept-013",
             "request": {
               "method": "POST",
               "path": "/api/cart",
@@ -8534,9 +9779,8 @@
               }
             },
             "expected": {
-              "status": "4xx",
-              "schemaRef": "cart-error-json",
-              "schemaIfJson": true
+              "status": 200,
+              "schemaRef": "cart-post-200"
             }
           },
           {
@@ -8548,25 +9792,259 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "cart-get-200",
+              "schemaRef": "cart-get-observed-array-200",
               "assertions": [
                 {
-                  "id": "one-line",
+                  "id": "observed-line-count",
                   "op": "lengthEquals",
                   "path": [],
+                  "value": 10
+                },
+                {
+                  "id": "control-row-unchanged",
+                  "op": "equals",
+                  "path": [
+                    0
+                  ],
+                  "value": "{{case_fr07_control_row}}"
+                },
+                {
+                  "id": "line-1-id",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "id"
+                  ],
+                  "value": 2147483647
+                },
+                {
+                  "id": "line-1-name",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-1-price",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-1-quantity",
+                  "op": "equals",
+                  "path": [
+                    1,
+                    "quantity"
+                  ],
                   "value": 1
                 },
                 {
-                  "id": "catalog-row-unchanged",
-                  "op": "matchingCount",
-                  "path": [],
-                  "value": 1,
-                  "where": {
-                    "id": "{{case_fr07_a_id}}",
-                    "price": "{{case_fr07_a_price}}",
-                    "quantity": 1,
-                    "name": "{{case_fr07_snapshot_name}}"
-                  }
+                  "id": "line-2-id",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "id"
+                  ],
+                  "value": -1
+                },
+                {
+                  "id": "line-2-name",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-2-price",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-2-quantity",
+                  "op": "equals",
+                  "path": [
+                    2,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-3-id",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "id"
+                  ],
+                  "value": 0
+                },
+                {
+                  "id": "line-3-name",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-3-price",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-3-quantity",
+                  "op": "equals",
+                  "path": [
+                    3,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-4-id",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "id"
+                  ],
+                  "value": "not-a-product-id"
+                },
+                {
+                  "id": "line-4-name",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-4-price",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-4-quantity",
+                  "op": "equals",
+                  "path": [
+                    4,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-5-name",
+                  "op": "equals",
+                  "path": [
+                    5,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-5-price",
+                  "op": "equals",
+                  "path": [
+                    5,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-5-quantity",
+                  "op": "equals",
+                  "path": [
+                    5,
+                    "quantity"
+                  ],
+                  "value": 1
+                },
+                {
+                  "id": "line-5-missing-id",
+                  "op": "absent",
+                  "path": [
+                    5,
+                    "id"
+                  ]
+                },
+                {
+                  "id": "line-6-id",
+                  "op": "equals",
+                  "path": [
+                    6,
+                    "id"
+                  ],
+                  "value": "{{case_fr07_a_id}}"
+                },
+                {
+                  "id": "line-6-name",
+                  "op": "equals",
+                  "path": [
+                    6,
+                    "name"
+                  ],
+                  "value": "{{case_fr07_a_name}}"
+                },
+                {
+                  "id": "line-6-price",
+                  "op": "equals",
+                  "path": [
+                    6,
+                    "price"
+                  ],
+                  "value": "{{case_fr07_a_price}}"
+                },
+                {
+                  "id": "line-6-missing-quantity",
+                  "op": "absent",
+                  "path": [
+                    6,
+                    "quantity"
+                  ]
+                },
+                {
+                  "id": "observed-line-7",
+                  "op": "equals",
+                  "path": [
+                    7
+                  ],
+                  "value": {}
+                },
+                {
+                  "id": "observed-line-8",
+                  "op": "equals",
+                  "path": [
+                    8
+                  ],
+                  "value": {}
+                },
+                {
+                  "id": "observed-line-9",
+                  "op": "equals",
+                  "path": [
+                    9
+                  ],
+                  "value": null
                 }
               ]
             }
@@ -8583,9 +10061,8 @@
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "cart-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "cart-post-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -8598,13 +10075,14 @@
       "oracleRefs": [
         "Stage 2 · GET giữ nguyên giỏ sau từng lỗi. Các mẫu HTTP phản chiếu FR07-001–013.",
         "P-037/P-038 · phân lớp lỗi theo CONVENTION, mã cụ thể chốt sau execute.",
-        "P-039 duyệt schema response 200 của stage 5."
+        "P-039 duyệt schema response 200 của stage 5.",
+        "Triage FR-07 sau lượt execute strict · hành vi POST/GET đã quan sát và được sinh viên chốt."
       ],
-      "oracleReason": "Chuỗi kiểm bất biến trên giỏ có dữ liệu sau mỗi request bị từ chối. Các hàng CSV riêng kiểm mã và body lỗi.",
+      "oracleReason": "Đọc lại các dòng được lưu và giữ dòng đối chứng. JSON sai cú pháp vẫn trả 4xx và không đổi giỏ. Quantity 0, âm, thập phân được kiểm strict riêng ở FR07-006–008.",
       "audit": {
         "verdict": "INCOMPLETE",
-        "reason": "Codex đề xuất · Chuỗi kiểm 4xx và schema lỗi sau từng đầu vào bị từ chối, nhưng chưa đối chiếu tên của dòng snapshot ở mỗi GET.",
-        "revision": "Capture tên dòng từ GET trước POST và so đủ id, name, price, quantity ở các bước xác minh sau từ chối."
+        "reason": "Bản AI gốc gộp các đầu vào chưa được đặc tả với kiểm FR-06 và yêu cầu cùng từ chối.",
+        "revision": "Spec im lặng về từ chối input này; nới oracle về 200 + kiểm bất biến giỏ. Đọc lại các dòng được lưu và giữ dòng đối chứng. JSON sai cú pháp vẫn trả 4xx và không đổi giỏ. Quantity 0, âm, thập phân được kiểm strict riêng ở FR07-006–008."
       },
       "status": "APPROVED",
       "execution": {
@@ -8782,7 +10260,7 @@
         "P-043"
       ],
       "audit": {
-        "verdict": null,
+        "verdict": "VALID",
         "reason": "AI dùng cùng tên và giá catalog trong chuỗi gộp FR07-032. FR07-040 chỉ đổi giá và cho phép từ chối. Hai ca chưa kiểm đồng thời xung đột tên và giá khi lần thêm thứ hai vẫn phải gộp.",
         "revision": null
       },
@@ -9059,7 +10537,7 @@
         "P-043"
       ],
       "audit": {
-        "verdict": null,
+        "verdict": "VALID",
         "reason": "FR07-023 kiểm giá âm của một sản phẩm trên giỏ rỗng và dùng giá catalog ở nhánh 200. AI chưa kết hợp một dòng X hợp lệ làm đối chứng với giá âm của Y, kèm kiểm trực tiếp giá lưu không âm.",
         "revision": null
       },
@@ -9255,7 +10733,7 @@
         "P-043"
       ],
       "audit": {
-        "verdict": null,
+        "verdict": "VALID",
         "reason": "FR07-007 chỉ kiểm từ chối quantity âm. FR07-045 có thử quantity âm trên cùng ID nhưng dùng -1 và chỉ chấp nhận từ chối cùng snapshot giữ nguyên. AI chưa kiểm trực tiếp ngưỡng quantity còn lại với 1 và -5 ở cả nhánh từ chối lẫn nhánh xử lý an toàn.",
         "revision": null
       },

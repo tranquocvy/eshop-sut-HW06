@@ -1,0 +1,5021 @@
+{
+  "apiId": "fr07-cart",
+  "folder": "fr07-cart-requests",
+  "exitCode": 1,
+  "skipKnownBugs": false,
+  "unskipCases": [],
+  "cases": 35,
+  "passedCases": 13,
+  "failedCases": 22,
+  "skippedCases": 0,
+  "passedAssertions": 721,
+  "failedAssertions": 72,
+  "missingAssertions": 0,
+  "skippedAssertions": 0,
+  "skippedIssues": {},
+  "results": [
+    {
+      "caseId": "FR07-014",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-rejection:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-rejection:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-rejection:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-rejection:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-015",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-add:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-add:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-add:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-add:catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-016",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:fixture-id-equals-one",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-017",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-018",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-019",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-020",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-021",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-022",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-023",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-024",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-025",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-026",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-027",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-028",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-029",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-030",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-031",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-with-unknown-field:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-with-unknown-field:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-with-unknown-field:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-with-unknown-field:normal-cart-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-with-unknown-field:extra-note-not-stored",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-032",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "add-first-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "add-first-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-first-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-first-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-first-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-first-a:first-a-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-merged-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-merged-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-merged-a:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-merged-a:merged-a-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "add-distinct-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "add-distinct-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:two-lines",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:a-quantity-equal-three",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:b-quantity-equal-one",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:one-line-a-by-id",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-distinct-items:one-line-b-by-id",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-033",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-cart:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-cart:owner-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-user-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-user-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-user-cart:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-again:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-again:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-again:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-again:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-034",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-035",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-036",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-037",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-038",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-039",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-b:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-owner-snapshot:owner-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-other-snapshot:other-user-stays-empty",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-040",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-041",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-042",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-043",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:success-catalog-price-and-quantity",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-for-post-outcome:rejected-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-044",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-invalid-id:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-invalid-id:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-invalid-id:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-invalid-id:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-045",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:one-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "snapshot-a:catalog-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-001:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-001:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-001:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-001:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-002:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-002:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-002:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-002:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-002:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-002:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-003:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-003:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-003:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-003:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-003:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-003:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-004:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-004:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-004:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-004:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-004:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-004:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-005:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-005:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-005:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-005:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-005:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-005:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-006:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-006:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-006:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-006:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-006:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-006:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-007:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-007:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-007:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-007:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-007:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-007:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-008:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-008:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-008:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-008:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-008:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-008:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-009:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-009:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-009:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-009:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-009:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-009:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-010:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-010:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-010:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-010:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-010:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-010:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-011:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-011:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-011:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-011:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-011:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-011:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-012:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "reject-012:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "verify-012:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-012:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-012:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-012:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-013:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "reject-013:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-013:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-013:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-013:one-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-013:catalog-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-S01",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-conflicting-merge:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-conflicting-merge:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-conflicting-merge:one-merged-line",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-conflicting-merge:merged-row-with-catalog-name-and-price",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-S02",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-distinct-product-and-seed:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-distinct-product-and-seed:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-distinct-product-and-seed:one-seed-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-distinct-product-and-seed:catalog-seed-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-distinct-product-and-seed:second-product-is-distinct",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-price:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-price:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-price:control-row-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-price:accepted-two-lines",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-price:accepted-second-product",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-price:rejected-only-control-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-S03",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "empty-a:empty-cart",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "catalog-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "seed-cart:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-quantity-before-merge:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-quantity-before-merge:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-quantity-before-merge:one-seed-line",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-quantity-before-merge:catalog-seed-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:response-schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-quantity:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-cart-after-negative-quantity:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    }
+  ]
+}
