@@ -1,0 +1,2393 @@
+{
+  "apiId": "fr02-login",
+  "casesRevision": "HW06 generated fr02-login sha256=6d0f375067943e39d5e57710e86d97277eb0f295b99d0bb79db6799f1730e1b1",
+  "skipKnownBugs": false,
+  "cases": 61,
+  "passedCases": 17,
+  "failedCases": 44,
+  "skippedCases": 0,
+  "passedAssertions": 257,
+  "failedAssertions": 68,
+  "missingAssertions": 0,
+  "skippedAssertions": 0,
+  "skippedIssues": {},
+  "results": [
+    {
+      "caseId": "FR02-001",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-after-login:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-after-login:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-after-login:same-id",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-after-login:same-email",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-017",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-lower-domain:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-lower-domain:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-018",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-plus-address:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-plus-address:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-021",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "unknown-email:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "unknown-email:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:same-error-message",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-029",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-030",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-031",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-032",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-033",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-034",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-035",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-at-length:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-at-length:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-036",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-at-length:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-at-length:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-037",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-038",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-039",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-049",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-050",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-051",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-052",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-053",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "correct-between:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "correct-between:content-type",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "correct-between:schema",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "next-wrong-first:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "next-wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "next-wrong-second:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "next-wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-054",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-a:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-b:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-a:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-a:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-a:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-b:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-b:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-b:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-a-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-a-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-b-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-b-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-a-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-a-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-b-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-b-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-a-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-a-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "valid-b-while-a-locked:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "valid-b-while-a-locked:content-type",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "valid-b-while-a-locked:schema",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-055",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "issue-token:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "issue-token:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "issue-token:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-before-lock:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-before-lock:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-no-bearer:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "profile-no-bearer:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "profile-while-locked:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-while-locked:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-while-locked:same-id",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-while-locked:same-email",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-056",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-malformed-bearer:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "profile-malformed-bearer:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-S01",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "confirm-locked:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "confirm-locked:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-after-unlock:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-after-unlock:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-S02",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "wrong-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "confirm-locked:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "confirm-locked:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "unknown-email:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "unknown-email:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:same-error-message",
+          "result": "FAIL",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-S03",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "baseline-uppercase-domain:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "baseline-uppercase-domain:content-type",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "baseline-uppercase-domain:schema",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-lowercase-domain-first:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-lowercase-domain-first:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-uppercase-domain-second:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-uppercase-domain-second:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-lowercase-domain-third:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "wrong-lowercase-domain-third:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-S04",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-S05",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "register-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "register-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "issue-token:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "issue-token:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "issue-token:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-valid-bearer:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "profile-valid-bearer:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-002",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-003",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-004",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-005",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-006",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-007",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-008",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-009",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-010",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-011",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-012",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-013",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-014",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-015",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-016",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-019",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-020",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-022",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-023",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-024",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-025",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-026",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-027",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-028",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-040",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-041",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-042",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-043",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-044",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-045",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-046",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 500,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 500,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-047",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR02-048",
+      "mode": "csv",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:content-type",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:kept-role",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    }
+  ]
+}

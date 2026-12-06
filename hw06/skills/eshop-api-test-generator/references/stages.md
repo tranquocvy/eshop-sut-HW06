@@ -10,7 +10,8 @@
 - `expected.status` nhận mã HTTP, danh sách mã hoặc lớp `4xx`. `contentType` kiểm media type, bỏ qua tham số như charset. Với `schemaIfJson: true`, bước kiểm mang tên `schema-if-json` và áp schema khi body parse được thành JSON.
 - Với `equals` và `source: "profile"`, kiểm `path` trong hồ sơ ở cấp ngoài hoặc dưới `user`. Một vị trí được coi là hồ sơ khi có cả id lẫn email. Đối chiếu mọi hồ sơ hợp lệ có mặt và yêu cầu ít nhất một hồ sơ. Để so thông báo lỗi, dùng selector `message` trong `capture` và `source: "message"` kèm `path: []` trong assertion. Selector đọc `message`, `error.message`, `error` dạng chuỗi hoặc body là văn bản. Trường hợp không trích được thông báo thì phép so không đạt.
 - CSV dành cho ca một request, không có bước phụ hoặc chờ. Các hàng trong cùng dataset có cùng việc gửi hay bỏ hẳn body. Ô `requestJson` giữ kiểu JSON, phân biệt trường thiếu, `null`, chuỗi rỗng và số. Với case cần setup/teardown, dùng `REQUEST`.
-- `knownBug` mặc định `null`. Sau xác minh có thể ghi `issue` và `assertionIds` dạng `main:status`, `main:schema` hoặc `<stepId>:<assertionId>`. Skip chỉ áp dụng cho assertion được ghi tên, với lý do và Issue trong JSON kết quả. Các assertion khác vẫn chạy.
+- Dùng `MANUAL` cho ca do sinh viên thực thi thủ công. Ghi quan sát trong `execution.note` và dẫn bằng chứng trong Report. Ca này nằm ngoài collection, CSV, Newman và thống kê assertion tự động. Excel hiển thị ghi chú chạy tay cùng method/path, và đếm riêng các ca có ghi nhận thủ công.
+ - `knownBug` mặc định `null`. Sau xác minh, ghi một object gồm `issue`, `assertionIds` và `reason`, hoặc một mảng các object này khi cùng ca có nhiều Issue. Dùng ID dạng `main:status`, `main:schema` hoặc `<stepId>:<assertionId>` và chỉ gán mỗi assertion cho một Issue. Chế độ skip chỉ bỏ qua assertion đã gắn Issue. Mọi request và các assertion còn lại vẫn chạy.
 
 ## Sinh và chạy artifact
 

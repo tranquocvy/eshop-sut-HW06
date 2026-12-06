@@ -1,5 +1,29 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+d798d188be295c96d0563834ee69fff99905225f
+2026-12-06T18:04:21+07:00
+docs(hw06): add FR-02 info-disclosure bug evidence screenshots
+
+17a0e9f01068b56359158806323964151ab17f7e
+2026-12-06T18:00:16+07:00
+docs(hw06): add FR-02 content-type 500 bug evidence screenshots
+
+8898fd20425afb8b049e098e77489466f5bb9731
+2026-12-06T17:55:44+07:00
+docs(hw06): add FR-02 lock-duration bug evidence screenshots
+
+5f2202ebea90658f4f517bc44c9e7b7d77f12d1d
+2026-12-06T17:52:49+07:00
+docs(hw06): add FR-02 lockout bug evidence screenshots
+
+299656106abea23ffe2463bbaa5806e5fcb45fa8
+2026-12-06T17:50:15+07:00
+docs(hw06): add FR-02 SEC-01 bug evidence screenshots
+
+b4636082aa9ff2b41eff2fc3227a8f122f011402
+2026-12-06T17:08:12+07:00
+test(hw06): extend FR-02 with student cases
+
 ab98156f74b16d7c731c048330c9b2a2ae3ecbe1
 2026-12-06T16:28:23+07:00
 test(hw06): audit FR-02 login cases

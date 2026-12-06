@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
-  collectionMarker, fixtureOption, loadCases, readJson, requireArgs,
+  collectionMarker, fixtureOption, knownBugsOf, loadCases, readJson, requireArgs,
 } from './generate.mjs';
 
 function style(sheet, wrap = false) {
@@ -31,14 +31,17 @@ function addTests(workbook, doc, results) {
   ].map(([header, width]) => ({ header, width }));
   for (const test of doc.cases) {
     const actual = results.get(test.id);
+    const manual = test.execution.mode === 'MANUAL';
+    const request = { ...doc.endpoint, ...test.request };
     sheet.addRow([
-      test.id, test.title, test.techniques.join(', '), test.preconditions.join('\n'), text(test.steps),
-      text({ ...doc.endpoint, ...test.request }), text(test.expected), test.oracle,
+      test.id, test.title, test.techniques.join(', '), test.preconditions.join('\n'), manual ? '' : text(test.steps),
+      manual ? request.method + ' ' + request.path : text(request), text(test.expected), test.oracle,
       [...test.oracleRefs, test.oracleReason].filter(Boolean).join('\n'), test.source,
       test.sourcePrompts.join(', '), test.status, test.audit.verdict ?? '', test.audit.reason ?? '',
-      test.audit.revision ?? '', test.knownBug?.issue ?? '', test.execution.mode,
+      test.audit.revision ?? '', knownBugsOf(test).map(({ issue }) => issue).join(', '), test.execution.mode,
       actual?.assertions.map((check) => check.id + ': ' + check.result + ' (HTTP ' +
-        (check.httpStatus ?? '—') + ')').join('\n') ?? '', actual?.result ?? 'NOT RUN',
+        (check.httpStatus ?? '—') + ')').join('\n') ?? test.execution.note ?? '',
+      actual?.result ?? (manual && test.execution.note ? 'MANUAL' : 'NOT RUN'),
     ]);
   }
   sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: sheet.columns.length } };
@@ -49,17 +52,19 @@ function addSummary(workbook, doc, run) {
   const sheet = workbook.addWorksheet('Summary');
   sheet.columns = [{ header: 'Metric', width: 44 }, { header: 'Value', width: 86 }];
   const approved = doc.cases.filter((test) => test.status === 'APPROVED');
+  const recordedManual = approved.filter((test) => test.execution.mode === 'MANUAL' && test.execution.note).length;
   sheet.addRows([
     ['API', doc.apiId],
     ['AI cases generated', doc.cases.filter((test) => test.source === 'AI').length],
     ['Student cases', doc.cases.filter((test) => test.source === 'STUDENT').length],
     ['Approved cases', approved.length],
     ['Excluded cases', doc.cases.filter((test) => test.status === 'EXCLUDED').length],
-    ['Executed cases', run?.cases ?? 0],
+    ['Newman executed cases', run?.cases ?? 0],
+    ['Manual cases with recorded results', recordedManual],
     ['Pass', run?.passedCases ?? 0],
     ['Fail', run?.failedCases ?? 0],
     ['Skipped cases', run?.skippedCases ?? 0],
-    ['Not run (approved cases)', approved.length - (run?.cases ?? 0)],
+    ['Not run (approved cases)', approved.length - (run?.cases ?? 0) - recordedManual],
     ['Passed assertions', run?.passedAssertions ?? 0],
     ['Failed assertions', run?.failedAssertions ?? 0],
     ['Missing assertions', run?.missingAssertions ?? 0],
@@ -85,7 +90,8 @@ async function main() {
     throw new Error('Newman results do not refer to the current revision of these cases');
   }
   const results = new Map((run?.results ?? []).map((test) => [test.caseId, test]));
-  const approved = new Set(doc.cases.filter((test) => test.status === 'APPROVED').map((test) => test.id));
+  const approved = new Set(doc.cases.filter((test) => test.status === 'APPROVED' && test.execution.mode !== 'MANUAL')
+    .map((test) => test.id));
   if (run && (results.size !== run.cases || results.size !== run.results.length ||
       [...results.keys()].some((id) => !approved.has(id)))) {
     throw new Error('Newman results have unexpected case IDs or counts');

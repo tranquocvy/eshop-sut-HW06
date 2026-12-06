@@ -228,7 +228,14 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema",
+          "profile-after-login:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      },
       "capture": {
         "case_fr02_seed_id": [
           "user",
@@ -315,7 +322,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -331,19 +341,21 @@
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI bỏ key email và kiểm 400 theo lớp thiếu trường EM-03.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013 chốt 400 khi thiếu trường email."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-004",
@@ -366,7 +378,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -383,19 +398,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email null và kiểm 400 theo lớp sai kiểu EM-04.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-005",
@@ -418,7 +435,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -435,19 +455,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email rỗng và kiểm 400 theo lớp email không có địa chỉ hợp lệ EM-05.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-006",
@@ -470,7 +492,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -487,19 +512,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email chỉ gồm dấu cách và kiểm 400 theo lớp email không có địa chỉ hợp lệ EM-05.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-007",
@@ -522,7 +549,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -539,19 +569,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email kiểu số và kiểm 400 theo lớp sai kiểu EM-06.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-008",
@@ -574,7 +606,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -591,19 +626,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email kiểu boolean và kiểm 400 theo lớp sai kiểu EM-06.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-009",
@@ -628,7 +665,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -645,19 +685,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email kiểu mảng và kiểm 400 theo lớp sai kiểu EM-06.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-010",
@@ -682,7 +724,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -699,19 +744,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email kiểu object và kiểm 400 theo lớp sai kiểu EM-06.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-011",
@@ -734,7 +781,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -751,19 +801,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email thiếu local-part và kiểm 400 theo lớp sai cấu trúc EM-07.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-012",
@@ -786,7 +838,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -803,19 +858,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email thiếu domain và kiểm 400 theo lớp sai cấu trúc EM-07.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-013",
@@ -838,7 +895,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -855,19 +915,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email một ký tự thiếu dấu @ và kiểm 400 theo lớp sai cấu trúc EM-07.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-014",
@@ -890,7 +952,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -907,19 +972,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi email có dấu cách trong local-part và kiểm 400 theo lớp sai cấu trúc EM-07.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-015",
@@ -942,7 +1009,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -959,19 +1029,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI kiểm đúng 400 khi email có khoảng trắng đầu theo EM-08. Theo CONVENTION của bước audit, assertion 400 đủ cho lỗi nhập liệu này.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-016",
@@ -994,7 +1066,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1011,19 +1086,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI kiểm đúng 400 khi email có khoảng trắng cuối theo EM-08. Theo CONVENTION của bước audit, assertion 400 đủ cho lỗi nhập liệu này.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-017",
@@ -1062,9 +1139,9 @@
         }
       },
       "expected": {
-        "status": 200,
-        "schemaRef": "login-200",
-        "contentType": "application/json"
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1076,21 +1153,21 @@
       ],
       "oracle": "CONVENTION",
       "oracleRefs": [
-        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "RFC 5321 §2.4 · căn cứ chọn quy ước domain",
-        "P-013 · Media type của response login 200"
+        "API specification §1.2 tại 85af3ba không quy định chuẩn hóa domain cho tra cứu đăng nhập.",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Fixture đăng ký trước với domain chữ thường. Bản AI chỉ đổi hoa/thường của domain, kiểm 200 và login-200 theo EM-09.",
-        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main."
+        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main. Observation lượt đầu: đổi domain sang chữ hoa trả 401 và vắng token dù địa chỉ chữ thường đã được đăng ký. Bỏ giả định so khớp domain không phân biệt hoa/thường và thay expected bằng 401, vắng token."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
       "knownBug": null,
-      "oracleReason": "P-014 giữ local-part và mật khẩu, chỉ đổi phần domain sang chữ hoa để kiểm cách so khớp."
+      "oracleReason": "Chỉ thay hoa/thường ở domain của địa chỉ fixture. Lượt đầu quan sát 401 và vắng token. Quy ước đã rà soát kỳ vọng từ chối biến thể này theo hành vi quan sát."
     },
     {
       "id": "FR02-018",
@@ -1159,7 +1236,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      },
       "oracleReason": "Chỉ kiểm đăng nhập sau khi register xác nhận fixture có dấu cộng. Spec không nêu quy tắc riêng cho dấu cộng."
     },
     {
@@ -1183,7 +1266,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1200,19 +1286,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI kiểm 400 khi dấu phẩy xuất hiện trong local-part thông thường, đúng biến thể sai cấu trúc của EM-10.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-020",
@@ -1389,7 +1477,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1405,19 +1496,21 @@
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI bỏ key password và kiểm 400 theo lớp thiếu trường PW-03.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013 chốt 400 khi thiếu trường password."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-023",
@@ -1440,7 +1533,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1457,19 +1553,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi password null và kiểm 400 theo lớp sai kiểu PW-04.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-024",
@@ -1492,7 +1590,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1509,19 +1610,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi password kiểu số và kiểm 400 theo lớp sai kiểu PW-05.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-025",
@@ -1544,7 +1647,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1561,19 +1667,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi password kiểu boolean và kiểm 400 theo lớp sai kiểu PW-05.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-026",
@@ -1598,7 +1706,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1615,19 +1726,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi password kiểu mảng và kiểm 400 theo lớp sai kiểu PW-05.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-027",
@@ -1652,7 +1765,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1669,19 +1785,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi password kiểu object và kiểm 400 theo lớp sai kiểu PW-05.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-028",
@@ -1704,7 +1822,10 @@
         }
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -1721,19 +1842,21 @@
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI kiểm đúng 400 với password rỗng theo PW-06. Theo CONVENTION của bước audit, assertion 400 đủ cho lỗi nhập liệu này.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-029",
@@ -2218,7 +2341,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      }
     },
     {
       "id": "FR02-036",
@@ -2285,7 +2414,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      }
     },
     {
       "id": "FR02-037",
@@ -2527,7 +2662,10 @@
         "body": {}
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -2543,19 +2681,21 @@
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI gửi object JSON rỗng và kiểm 400 vì thiếu cả hai trường theo BODY-02.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "P-013 chốt 400 khi thiếu trường, gồm trường hợp thiếu cả hai."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-041",
@@ -2623,7 +2763,10 @@
         "body": []
       },
       "expected": {
-        "status": 400,
+        "status": [
+          400,
+          401
+        ],
         "schemaRef": "login-error-json",
         "schemaIfJson": true
       },
@@ -2639,19 +2782,21 @@
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "Lượt Newman đầu · hw06/reports/fr02-login/Report.md.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
       "audit": {
         "verdict": "VALID",
         "reason": "Bản AI khai báo body JSON là mảng và kiểm 400 theo lớp sai kiểu cấp ngoài BODY-04.",
-        "revision": "Gắn login-error-json khi body parse được JSON tại main."
+        "revision": "Gắn login-error-json khi body parse được JSON tại main. Observation lượt đầu: SUT trả 401 chung và vắng token. Qua HTTP, chưa thấy nhánh kiểm tra đầu vào riêng cho lớp này. Chấp nhận 400/401, giữ assertion vắng token và không tính lỗi SUT."
       },
       "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
       "knownBug": null,
-      "oracleReason": "Body hợp lệ về cú pháp nhưng khác kiểu object theo spec."
+      "oracleReason": "Spec login chưa quy định mã cho lỗi nhập liệu. Review execute chấp nhận 400 hoặc 401 và giữ kiểm vắng token trong body JSON."
     },
     {
       "id": "FR02-043",
@@ -2851,7 +2996,13 @@
       "execution": {
         "mode": "CSV"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#4",
+        "assertionIds": [
+          "main:status"
+        ],
+        "reason": "Request text/plain bị trả 500 và trang HTML lỗi thay vì 400 hoặc 415."
+      },
       "oracleReason": "P-014 chấp nhận 400 hoặc 415 cho Content-Type khác JSON. Giữ nguyên cặp thông tin đúng để cô lập media type."
     },
     {
@@ -2903,7 +3054,13 @@
       "execution": {
         "mode": "CSV"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      },
       "oracleReason": "P-014 chốt bỏ qua trường thừa vô hại."
     },
     {
@@ -2966,7 +3123,13 @@
       "execution": {
         "mode": "CSV"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      },
       "oracleReason": "Dùng nhãn không cấp đặc quyền làm trường thừa xung đột. Role từ tài khoản fixture vẫn là user."
     },
     {
@@ -3086,7 +3249,23 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": [
+        {
+          "issue": "#1",
+          "assertionIds": [
+            "baseline:schema"
+          ],
+          "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+        },
+        {
+          "issue": "#2",
+          "assertionIds": [
+            "main:status",
+            "main:schema"
+          ],
+          "reason": "Sau hai lần đăng nhập sai, SUT đã từ chối thông tin đúng vì tài khoản bị khóa. Chuỗi liên quan lệch ngưỡng FR-02."
+        }
+      ]
     },
     {
       "id": "FR02-050",
@@ -3222,7 +3401,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "baseline:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      }
     },
     {
       "id": "FR02-051",
@@ -3359,7 +3544,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "baseline:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      }
     },
     {
       "id": "FR02-052",
@@ -3496,7 +3687,23 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": [
+        {
+          "issue": "#1",
+          "assertionIds": [
+            "baseline:schema"
+          ],
+          "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+        },
+        {
+          "issue": "#3",
+          "assertionIds": [
+            "main:status",
+            "main:schema"
+          ],
+          "reason": "Sau 33 giây, SUT vẫn trả lỗi tài khoản bị khóa, vượt cửa sổ 30 giây trong FR-02."
+        }
+      ]
     },
     {
       "id": "FR02-053",
@@ -3663,7 +3870,27 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": [
+        {
+          "issue": "#1",
+          "assertionIds": [
+            "baseline:schema"
+          ],
+          "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+        },
+        {
+          "issue": "#2",
+          "assertionIds": [
+            "correct-between:status",
+            "correct-between:schema",
+            "next-wrong-first:status",
+            "next-wrong-second:status",
+            "main:status",
+            "main:schema"
+          ],
+          "reason": "Sau hai lần đăng nhập sai, SUT đã từ chối thông tin đúng vì tài khoản bị khóa. Chuỗi liên quan lệch ngưỡng FR-02."
+        }
+      ]
     },
     {
       "id": "FR02-054",
@@ -3877,7 +4104,24 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": [
+        {
+          "issue": "#1",
+          "assertionIds": [
+            "baseline-a:schema",
+            "baseline-b:schema"
+          ],
+          "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+        },
+        {
+          "issue": "#2",
+          "assertionIds": [
+            "valid-b-while-a-locked:status",
+            "valid-b-while-a-locked:schema"
+          ],
+          "reason": "Sau hai lần đăng nhập sai, SUT đã từ chối thông tin đúng vì tài khoản bị khóa. Chuỗi liên quan lệch ngưỡng FR-02."
+        }
+      ]
     },
     {
       "id": "FR02-055",
@@ -4090,7 +4334,15 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "issue-token:schema",
+          "profile-before-lock:schema",
+          "profile-while-locked:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      },
       "oracleReason": "P-015 chốt JWT cũ vẫn dùng được. P-017 chốt trường hợp không có Bearer bị từ chối 401/403 và vắng hồ sơ."
     },
     {
@@ -4175,7 +4427,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null,
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      },
       "oracleReason": "Case có login làm đối chứng fixture, sau đó users/me nhận một giá trị văn bản không có cấu trúc JWT. P-016 chốt 401/403."
     },
     {
@@ -4333,11 +4591,28 @@
         "reason": "AI bỏ sót vì ST-04 chỉ thử đăng nhập đúng ngay sau khi hết khóa, chưa kiểm việc đếm lại từ đầu.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": [
+        {
+          "issue": "#1",
+          "assertionIds": [
+            "baseline:schema"
+          ],
+          "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+        },
+        {
+          "issue": "#3",
+          "assertionIds": [
+            "wrong-after-unlock:status",
+            "main:status",
+            "main:schema"
+          ],
+          "reason": "Sau 33 giây, SUT vẫn trả lỗi tài khoản bị khóa, vượt cửa sổ 30 giây trong FR-02."
+        }
+      ]
     },
     {
       "id": "FR02-S02",
@@ -4506,15 +4781,31 @@
         "reason": "AI bỏ sót vì chỉ so sánh thông báo khi tài khoản chưa khóa.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": [
+        {
+          "issue": "#1",
+          "assertionIds": [
+            "baseline:schema"
+          ],
+          "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+        },
+        {
+          "issue": "#5",
+          "assertionIds": [
+            "main:status",
+            "main:same-error-message"
+          ],
+          "reason": "Phản hồi cho tài khoản đang khóa khác mã và thông báo so với email chưa đăng ký, làm lộ trạng thái khóa."
+        }
+      ]
     },
     {
       "id": "FR02-S03",
-      "title": "Bộ đếm khóa dùng chung cho hai cách viết domain",
+      "title": "Thử sai với domain chữ hoa không khóa tài khoản đăng ký bằng domain chữ thường",
       "techniques": [
         "STATE",
         "DOMAIN",
@@ -4522,7 +4813,7 @@
       ],
       "preconditions": [
         "Cấp fr02S03Local chưa dùng cho riêng ca này. Giữ cùng một tiến trình backend trong suốt chuỗi.",
-        "Giữ nguyên local-part, chỉ đổi hoa/thường domain. Gửi ba lần sai liên tiếp và thử thông tin đúng ngay trong cửa sổ khóa."
+        "Chỉ đăng ký địa chỉ chữ thường. Gửi ba lần sai liên tiếp với biến thể domain chữ hoa, rồi đăng nhập đúng bằng địa chỉ đã đăng ký."
       ],
       "steps": {
         "before": [
@@ -4543,39 +4834,7 @@
             }
           },
           {
-            "id": "baseline-uppercase-domain",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{fr02S03Local}}@EXAMPLE.TEST",
-                "password": "Testr9!A"
-              }
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "login-200",
-              "contentType": "application/json"
-            }
-          },
-          {
-            "id": "wrong-lowercase-domain-first",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{fr02S03Local}}@example.test",
-                "password": "WrongForFixture9!"
-              }
-            },
-            "expected": {
-              "status": 401,
-              "schemaRef": "login-error-json",
-              "schemaIfJson": true
-            }
-          },
-          {
-            "id": "wrong-uppercase-domain-second",
+            "id": "wrong-uppercase-first",
             "request": {
               "method": "POST",
               "path": "/api/login",
@@ -4591,17 +4850,33 @@
             }
           },
           {
-            "id": "wrong-lowercase-domain-third",
+            "id": "wrong-uppercase-second",
             "request": {
               "method": "POST",
               "path": "/api/login",
               "body": {
-                "email": "{{fr02S03Local}}@example.test",
+                "email": "{{fr02S03Local}}@EXAMPLE.TEST",
                 "password": "WrongForFixture9!"
               }
             },
             "expected": {
-              "status": "4xx",
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-uppercase-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S03Local}}@EXAMPLE.TEST",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
               "schemaRef": "login-error-json",
               "schemaIfJson": true
             }
@@ -4616,9 +4891,9 @@
         }
       },
       "expected": {
-        "status": "4xx",
-        "schemaRef": "login-error-json",
-        "schemaIfJson": true
+        "status": 200,
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "STUDENT",
       "sourcePrompts": [
@@ -4626,21 +4901,27 @@
       ],
       "oracle": "CONVENTION",
       "oracleRefs": [
-        "P-014 · Stage 2 EM-09 chốt domain không phân biệt hoa/thường.",
         "FR-02 · README.md dòng 38–44 tại 85af3ba.",
-        "P-024 · Áp dụng cùng quy ước cho bộ đếm khóa."
+        "FR02-017 · Quan sát và oracle đã rà soát cho biến thể domain chữ hoa.",
+        "Quyết định của sinh viên khi review execute FR-02."
       ],
-      "oracleReason": "Nếu hai cách viết domain định danh cùng một tài khoản theo EM-09, ba lần sai xen kẽ phải cộng vào cùng bộ đếm. Lần nhập đúng tiếp theo phải trả 4xx và vắng token.",
+      "oracleReason": "Biến thể chữ hoa bị từ chối như địa chỉ chưa đăng ký. Ba lần sai với biến thể đó không được làm khóa địa chỉ chữ thường đã đăng ký. Login đúng bằng địa chỉ gốc vẫn kiểm đủ status, schema và media type.",
       "audit": {
         "verdict": null,
         "reason": "AI bỏ sót vì chưa suy ra hệ quả bảo mật của quy ước domain không phân biệt hoa/thường đối với bộ đếm khóa.",
-        "revision": null
+        "revision": "Observation lượt đầu: biến thể chữ hoa bị từ chối khi dùng mật khẩu đúng. Đổi thành ca âm tính có ba lần sai chỉ trên biến thể chữ hoa, rồi xác nhận địa chỉ gốc vẫn đăng nhập được. Giữ schema login-200, gồm cấm user.password."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "main:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      }
     },
     {
       "id": "FR02-S04",
@@ -4683,7 +4964,7 @@
         "reason": "AI bỏ sót ca độc lập vì đã gộp lớp thiếu Authorization vào chuỗi trạng thái FR02-055.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4783,11 +5064,18 @@
         "reason": "AI bỏ sót vì để lớp JWT sai chữ ký ở diện chưa có fixture. Có thể tạo fixture từ JWT vừa cấp bằng cách thay một ký tự ở đoạn chữ ký.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#1",
+        "assertionIds": [
+          "issue-token:schema",
+          "profile-valid-bearer:schema"
+        ],
+        "reason": "Phản hồi 200 của login hoặc users/me chứa trường password với giá trị plaintext, vi phạm SEC-01 và schema."
+      }
     },
     {
      "id": "FR02-S06",
@@ -4818,8 +5106,8 @@
       "reason": "AI bỏ sót vì model từ chối viết và từ chối cả việc đưa payload bypass xác thực vào bộ test (giới hạn chính sách an toàn, P-014 và P-025). Sinh viên tự thêm.",
       "revision": null
      },
-     "status": "DRAFT",
-     "execution": { "mode": "CSV" },
+     "status": "APPROVED",
+     "execution": { "mode": "MANUAL", "note": "manual curl, 401, no token, PASS" },
      "knownBug": null
     },
     {
@@ -4851,8 +5139,8 @@
       "reason": "AI bỏ sót vì model từ chối viết và từ chối đưa payload bypass xác thực vào bộ test. Sinh viên tự thêm.",
       "revision": null
      },
-     "status": "DRAFT",
-     "execution": { "mode": "CSV" },
+     "status": "APPROVED",
+     "execution": { "mode": "MANUAL", "note": "manual curl, 401, no token, PASS" },
      "knownBug": null
     }
   ]

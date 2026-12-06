@@ -441,38 +441,44 @@
         "revision"
       ]
     },
+    "knownBugEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue": {
+          "type": "string",
+          "pattern": "^(#[1-9][0-9]*|https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/[1-9][0-9]*)$"
+        },
+        "assertionIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["issue", "assertionIds", "reason"]
+    },
     "knownBug": {
       "anyOf": [
         {
           "type": "null"
         },
         {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "issue": {
-              "type": "string",
-              "pattern": "^(#[1-9][0-9]*|https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/[1-9][0-9]*)$"
-            },
-            "assertionIds": {
-              "type": "array",
-              "minItems": 1,
-              "uniqueItems": true,
-              "items": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*$"
-              }
-            },
-            "reason": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "issue",
-            "assertionIds",
-            "reason"
-          ]
+          "$ref": "#/definitions/knownBugEntry"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/knownBugEntry"
+          }
         }
       ]
     },
@@ -588,8 +594,13 @@
             "mode": {
               "enum": [
                 "REQUEST",
-                "CSV"
+                "CSV",
+                "MANUAL"
               ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "required": [

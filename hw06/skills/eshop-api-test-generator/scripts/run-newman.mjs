@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
-  collectionMarker, csvName, expectedCheckIds, fixtureOption, loadCases,
+  collectionMarker, csvName, expectedCheckIds, fixtureOption, knownBugIssues, loadCases,
   readJson, renderCsv, requireArgs, segmentName, segmentsOf, stepsOf, writeJson,
 } from './generate.mjs';
 
@@ -43,26 +43,29 @@ function summarizeSegment(raw, segment, skip, reportName) {
   const actual = new Map();
   for (const execution of raw.run.executions) {
     for (const assertion of execution.assertions ?? []) {
-      const match = /^\[([A-Z0-9-]+)\] ([a-z0-9-]+:[a-z0-9-]+)(?: \(Issue .+\))?$/.exec(assertion.assertion);
+      const match = /^\[([A-Z0-9-]+)\] ([a-z0-9-]+:[a-z0-9-]+)(?: \(Issue (.+)\))?$/.exec(assertion.assertion);
       if (!match) throw new Error('Unexpected assertion name in ' + reportName);
-      const [, caseId, checkId] = match;
+      const [, caseId, checkId, reportedIssue] = match;
       const mapKey = caseId + ' ' + checkId;
       if (actual.has(mapKey)) throw new Error('Duplicate assertion in run: ' + mapKey);
       actual.set(mapKey, {
         result: assertion.skipped ? 'SKIPPED' : assertion.error ? 'FAIL' : 'PASS',
         httpStatus: execution.response?.code ?? null,
+        reportedIssue,
       });
     }
   }
   const results = segment.cases.map((test) => {
+    const issues = knownBugIssues(test);
     const assertions = stepsOf(test).flatMap((step) => expectedCheckIds(step).map((id) => {
       const checkId = step.id + ':' + id;
       const mapKey = test.id + ' ' + checkId;
-      const observation = actual.get(mapKey) ?? { result: 'MISSING', httpStatus: null };
+      const { reportedIssue, ...observation } = actual.get(mapKey) ?? { result: 'MISSING', httpStatus: null };
       actual.delete(mapKey);
-      const issue = observation.result === 'SKIPPED' && skip && test.knownBug?.assertionIds.includes(checkId)
-        ? test.knownBug.issue : null;
-      if (observation.result === 'SKIPPED' && !issue) throw new Error('Unapproved skip: ' + mapKey);
+      const issue = ['FAIL', 'SKIPPED'].includes(observation.result) ? issues[checkId] ?? null : null;
+      if (observation.result === 'SKIPPED' && (!skip || !issue || reportedIssue !== issue)) {
+        throw new Error('Unapproved skip: ' + mapKey);
+      }
       return { id: checkId, ...observation, issue };
     }));
     const result = assertions.some(({ result }) => result === 'FAIL' || result === 'MISSING') ? 'FAIL'

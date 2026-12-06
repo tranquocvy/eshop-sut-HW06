@@ -12,11 +12,15 @@ Căn cứ kiểm thử là [API specification](../api_specification.md) và [yê
 
 ## Tóm tắt kiểm thử
 
-| Số API | Ca AI sinh | Ca bổ sung | Ca đã chạy | Pass | Fail | Lỗi |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 3 | | | | | | |
+| API | Ca AI sinh | Ca sinh viên | Ca đã chạy | Pass | Fail | Lỗi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| API 1 · FR-02 | 56 | 7 | 63 (61 Newman, 2 curl tay) | 44 | 19 | 5 |
+| API 2 · FR-07 | — | — | — | — | — | — |
+| API 3 · FR-14 | — | — | — | — | — | — |
 
-Smoke môi trường T00 chạy `GET /api/products`. Postman Desktop và Newman đều ghi 2/2 kiểm tra đạt. Bảng trên dành cho ba API được chọn.
+Kết quả FR-02 tính theo lượt Newman strict và hai ca sinh viên chạy tay. [Kết quả chi tiết và 5 Issue](Report.md#21-pool-a--post-apilogin) · [Bằng chứng curl](evidence/fr02-sqli-manual-run.txt)
+
+Smoke môi trường T00 chạy `GET /api/products`. Postman Desktop và Newman đều ghi 2/2 kiểm tra đạt.
 
 ## Tự đánh giá
 

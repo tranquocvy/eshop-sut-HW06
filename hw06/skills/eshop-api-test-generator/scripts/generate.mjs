@@ -89,9 +89,15 @@ function validateCase(test, schemas, ready) {
     ensure(steps.length === 1 && !test.request.path && !test.request.delayMsBefore && !test.capture,
       test.id + ': CSV needs one request on the API endpoint without a delay or capture');
   }
-  if (test.knownBug) {
-    ensure(test.status === 'APPROVED' && test.knownBug.assertionIds.every((id) => allChecks.has(id)),
-      test.id + ': knownBug must refer to existing assertions in an approved case');
+  const assigned = new Set();
+  for (const { assertionIds } of knownBugsOf(test)) {
+    ensure(test.status === 'APPROVED' && test.execution.mode !== 'MANUAL',
+      test.id + ': knownBug needs an approved automated case');
+    for (const id of assertionIds) {
+      ensure(allChecks.has(id), test.id + ': knownBug refers to an unknown assertion: ' + id);
+      ensure(!assigned.has(id), test.id + ': assertion has more than one knownBug entry: ' + id);
+      assigned.add(id);
+    }
   }
   if (!ready) return;
   ensure(test.status !== 'DRAFT', test.id + ': complete review before export');
@@ -101,6 +107,16 @@ function validateCase(test, schemas, ready) {
       ensure(test.audit.revision?.trim(), test.id + ': document the student revision before export');
     }
   }
+}
+
+export function knownBugsOf(test) {
+  if (!test.knownBug) return [];
+  return Array.isArray(test.knownBug) ? test.knownBug : [test.knownBug];
+}
+
+export function knownBugIssues(test) {
+  return Object.fromEntries(knownBugsOf(test).flatMap(({ issue, assertionIds }) =>
+    assertionIds.map((id) => [id, issue])));
 }
 
 export function stepsOf(test) {
@@ -125,7 +141,9 @@ export function segmentsOf(doc) {
 }
 
 export function collectionMarker(doc) {
-  return 'HW06 generated ' + doc.apiId + ' sha256=' + createHash('sha256').update(JSON.stringify(doc)).digest('hex');
+  const cases = doc.cases.filter((test) => test.execution.mode !== 'MANUAL');
+  return 'HW06 generated ' + doc.apiId + ' sha256=' +
+    createHash('sha256').update(JSON.stringify({ ...doc, cases })).digest('hex');
 }
 
 export function renderCsv(rows) {
@@ -231,8 +249,9 @@ function checkResponse(test, schema, kind) {
   };
   function check(id, fn) {
     const key = kind + ':' + id;
-    if (pm.variables.get('skipKnownBugs') === 'true' && test.knownBug?.assertionIds.includes(key)) {
-      pm.test.skip(label + id + ' (Issue ' + test.knownBug.issue + ')');
+    const issue = test.knownBugIssues[key];
+    if (pm.variables.get('skipKnownBugs') === 'true' && issue) {
+      pm.test.skip(label + id + ' (Issue ' + issue + ')');
     } else {
       pm.test(label + id, fn);
     }
@@ -302,10 +321,11 @@ const asCode = JSON.stringify;
 
 function asRequests(doc, test) {
   const steps = stepsOf(test);
+  const issues = knownBugIssues(test);
   return steps.map((step, index) => {
     const endpoint = step.id === 'main' && !step.request.path ? doc.endpoint : step.request;
     const request = requestTemplate(endpoint, Object.hasOwn(step.request, 'body'));
-    const checks = { id: test.id, expected: step.expected, knownBug: test.knownBug, capture: step.capture };
+    const checks = { id: test.id, expected: step.expected, knownBugIssues: issues, capture: step.capture };
     const schema = doc.responseSchemas[step.expected.schemaRef] ?? null;
     return {
       name: test.id + ' ' + step.id,
@@ -319,7 +339,9 @@ function asRequests(doc, test) {
 }
 
 function asCsvRequest(doc, cases) {
-  const table = Object.fromEntries(cases.map((test) => [test.id, { id: test.id, expected: test.expected, knownBug: test.knownBug }]));
+  const table = Object.fromEntries(cases.map((test) => [
+    test.id, { id: test.id, expected: test.expected, knownBugIssues: knownBugIssues(test) },
+  ]));
   return {
     name: doc.apiId + ' CSV partitions',
     request: requestTemplate(doc.endpoint, Object.hasOwn(cases[0].request, 'body')),
@@ -337,7 +359,8 @@ function build(doc, options) {
   ensure(collection.info?.name === 'HW06' && Array.isArray(collection.item), 'Expected the shared HW06 collection');
   ensure(collection.event?.some((item) => item.listen === 'prerequest' &&
     item.script?.exec?.join('\n').includes('X-Student-Id')), 'Missing collection-level X-Student-Id script');
-  const folders = segmentsOf(doc).map(({ mode, cases }) => {
+  const segments = segmentsOf(doc);
+  const folders = segments.map(({ mode, cases }) => {
     if (mode === 'csv') save(join(options['data-dir'], csvName(doc.apiId)), renderCsv(cases));
     const items = mode === 'csv' ? [asCsvRequest(doc, cases)] : cases.flatMap((test) => asRequests(doc, test));
     return { name: segmentName(doc.apiId, mode), item: items };
@@ -352,6 +375,7 @@ function build(doc, options) {
     collection.item[existing] = generated;
   }
   writeJson(options.out, collection);
+  return segments.reduce((count, segment) => count + segment.cases.length, 0);
 }
 
 function main() {
@@ -364,8 +388,8 @@ function main() {
   const ready = command === 'build';
   requireArgs(positionals, values, ready ? ['collection', 'out', 'data-dir'] : [], 2);
   const doc = loadCases(file, { fixture: values.fixture, ready });
-  if (ready) build(doc, values);
-  console.log(command + ': ' + doc.apiId + ', ' + doc.cases.length + ' cases');
+  const count = ready ? build(doc, values) : doc.cases.length;
+  console.log(command + ': ' + doc.apiId + ', ' + count + (ready ? ' automated cases' : ' cases'));
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

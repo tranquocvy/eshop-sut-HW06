@@ -22,11 +22,21 @@ Backend chạy từ bản xuất sạch của SUT HW06 tại `http://localhost:3
 
 | Bước | Kết quả và minh chứng |
 | --- | --- |
-| 1. Sinh test case với AI theo từng bước | Chưa thực hiện |
-| 2. Audit và sửa từng test case AI sinh | Chưa thực hiện |
-| 3. Bổ sung test case do sinh viên viết | Chưa thực hiện |
-| 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Chưa thực hiện |
-| 5. Báo lỗi và gắn minh chứng | Chưa thực hiện |
+| 1. Sinh test case với AI theo từng bước | 56 ca từ sáu stage đã duyệt. [Output AI thô](ai/raw/fr02-login/) · [Tổng hợp stage 6](ai/raw/fr02-login/06-combine-P-017.md) |
+| 2. Audit và sửa từng test case AI sinh | Verdict bản AI gốc gồm 32 VALID, 3 INVALID và 21 INCOMPLETE. Ghi lý do và bản sửa theo ca. [AI Audit Report](ai/AI_Audit_Report.md#42-thống-kê-test-case-fr-02) · [Test cases](cases/fr02-login.json) |
+| 3. Bổ sung test case do sinh viên viết | Tôi bổ sung 7 ca, gồm 5 ca chạy Newman và 2 ca SEC-05 chạy tay. [Test cases](cases/fr02-login.json) · [Ghi nhận curl](evidence/fr02-sqli-manual-run.txt) |
+| 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Tổng cộng **63 ca đã chạy, 44 pass, 19 fail** theo bảng dưới. [Lượt đầu](reports/fr02-login/Report.md) · [Lượt rà oracle](reports/fr02-oracle-review/fr02-login/Report.md) |
+| 5. Báo lỗi và gắn minh chứng | 5 Issue. `knownBug` ánh xạ từng assertion fail tới Issue tương ứng. [Danh mục lỗi và ảnh](#6-tổng-hợp-lỗi) |
+
+| Lượt kiểm dùng cho kết quả chính | Số ca | Pass | Fail | Bằng chứng |
+| --- | ---: | ---: | ---: | --- |
+| Newman strict, `skipKnownBugs=false` | 61 | 42 | 19 | [JSON](reports/fr02-known-bugs/strict/fr02-login/summary.json) · [HTML REQUEST](reports/fr02-known-bugs/strict/fr02-login/requests.html) · [HTML CSV](reports/fr02-known-bugs/strict/fr02-login/csv.html) |
+| Curl chạy tay, FR02-S06 và FR02-S07 | 2 | 2 | 0 | [Ghi nhận sinh viên](evidence/fr02-sqli-manual-run.txt) |
+| **Tổng theo case ID** | **63** | **44** | **19** | |
+
+Tôi chạy FR02-S06 và FR02-S07 bằng curl trên `localhost:3000` vì Codex từ chối thực thi payload vượt xác thực. Cả hai trả `401` và vắng token. Đây là kết quả pass đối với hai đầu vào SEC-05 đã thử qua HTTP. [Ghi nhận chạy tay](evidence/fr02-sqli-manual-run.txt) · [P-031](ai/PromptLog.md#p-031)
+
+Lượt riêng để kiểm chế độ CI all-pass bật `skipKnownBugs=true` với biến môi trường `CI=true`. Lượt này chạy 61 ca, có **42 pass, 0 fail và 19 ca có assertion skip**. Đúng 41 assertion đã gắn Issue được skip. Kết quả chính lấy từ lượt strict và curl. [JSON lượt skip](reports/fr02-known-bugs/skip/fr02-login/summary.json)
 
 ### 2.2. Pool B · POST /api/cart
 
@@ -97,7 +107,15 @@ Fixture tạm ở T01 kiểm được validate, build collection và CSV, chạy
 
 ## 6. Tổng hợp lỗi
 
-GitHub Issues, báo cáo lỗi và ảnh minh chứng. Chưa thực hiện.
+### FR-02 · Năm lỗi đã ghi nhận
+
+| Issue | Sai lệch quan sát qua HTTP | Ca minh họa | Bằng chứng |
+| --- | --- | --- | --- |
+| [#1 · SEC-01](https://github.com/tranquocvy/eshop-sut-HW06/issues/1) | Phản hồi login và `users/me` chứa trường mật khẩu plaintext dù schema cấm. | FR02-001, FR02-055, FR02-S05 | [Ảnh trường mật khẩu](evidence/bugs/bug01-sec01-password-leak/03-response-password-leak.png) |
+| [#2 · Ngưỡng khóa](https://github.com/tranquocvy/eshop-sut-HW06/issues/2) | Đăng nhập đúng sau hai lần sai trả 403 với thông báo khóa. FR-02 quy định ngưỡng ba lần sai liên tiếp. | FR02-049, FR02-053, FR02-054 | [Ảnh phản hồi 403](evidence/bugs/bug02-lockout-after-2-attempts/01-main-403-after-2-wrong.png) |
+| [#3 · Thời gian khóa](https://github.com/tranquocvy/eshop-sut-HW06/issues/3) | Sau 33 giây vẫn trả 403 báo khóa, trong khi FR-02 quy định 30 giây. | FR02-052, FR02-S01 | [Ảnh phản hồi và thời điểm](evidence/bugs/bug03-lock-duration-exceeds-30s/03-response-locked-and-date.png) |
+| [#4 · Content-Type](https://github.com/tranquocvy/eshop-sut-HW06/issues/4) | `text/plain` trả 500 và HTML lỗi thay vì 400 hoặc 415. | FR02-046 | [Ảnh response HTML](evidence/bugs/bug04-500-on-wrong-content-type/04-response-html-typeerror.png) |
+| [#5 · Lộ trạng thái khóa](https://github.com/tranquocvy/eshop-sut-HW06/issues/5) | Email chưa đăng ký trả 401 với thông báo chung, còn tài khoản khóa trả 403 cùng thông báo nêu rõ trạng thái. Mức trung bình. | FR02-S02 | [Ảnh lỗi chung](evidence/bugs/bug05-login-failure-info-disclosure/02-unknown-email-response-generic.png) · [Ảnh lỗi khi khóa](evidence/bugs/bug05-login-failure-info-disclosure/04-locked-account-response-explicit.png) |
 
 ## 7. Kết luận
 

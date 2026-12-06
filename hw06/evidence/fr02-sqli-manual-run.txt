@@ -1,0 +1,19 @@
+FR-02 · Kết quả kiểm SEC-05 do sinh viên thực thi
+
+Môi trường: localhost:3000, header X-Student-Id: 23120410.
+Sinh viên chạy tay bằng curl (Git Bash) vì Codex từ chối thực thi payload vượt xác thực.
+Nguồn kết quả: ai/PromptLog.md, P-031. Giá trị payload được ẩn trong bản ghi này.
+
+=== FR02-S06 (SQLi email) ===
+request: đầu vào kiểm SEC-05 ở trường email [payload đã ẩn]
+HTTP 401
+response: {"error":"Invalid email or password"}
+=> PASS: API từ chối và không trả token.
+
+=== FR02-S07 (SQLi password) ===
+request: đầu vào kiểm SEC-05 ở trường password [payload đã ẩn]
+HTTP 401
+response: {"error":"Invalid email or password"}
+=> PASS: API từ chối và không trả token.
+
+Hai kết quả cho thấy API từ chối hai đầu vào đã thử. Việc dùng parameterized query nằm ngoài phạm vi quan sát qua HTTP.
