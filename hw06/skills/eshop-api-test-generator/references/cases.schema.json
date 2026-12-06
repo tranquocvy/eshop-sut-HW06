@@ -100,6 +100,7 @@
           }
         },
         "body": {},
+        "rawBody": { "type": "string" },
         "bearerVariable": {
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
@@ -117,7 +118,8 @@
         "method": ["path"],
         "path": ["method"],
         "invalidateBearerSignature": ["bearerVariable"]
-      }
+      },
+      "not": { "required": ["body", "rawBody"] }
     },
     "stepRequest": {
       "type": "object",
@@ -157,6 +159,7 @@
           }
         },
         "body": {},
+        "rawBody": { "type": "string" },
         "bearerVariable": {
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
@@ -176,7 +179,8 @@
       ],
       "dependencies": {
         "invalidateBearerSignature": ["bearerVariable"]
-      }
+      },
+      "not": { "required": ["body", "rawBody"] }
     },
     "assertion": {
       "type": "object",
@@ -213,6 +217,23 @@
         "where": {
           "type": "object",
           "minProperties": 1
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "statusVariable": {
+              "type": "string",
+              "pattern": "^case_[A-Za-z0-9_]+$"
+            },
+            "status": {
+              "anyOf": [
+                { "type": "integer", "minimum": 100, "maximum": 599 },
+                { "const": "4xx" }
+              ]
+            }
+          },
+          "required": ["statusVariable", "status"]
         },
         "source": {
           "enum": [
@@ -352,14 +373,19 @@
               "minItems": 1,
               "uniqueItems": true,
               "items": {
-                "type": "integer",
-                "minimum": 100,
-                "maximum": 599
+                "anyOf": [
+                  { "type": "integer", "minimum": 100, "maximum": 599 },
+                  { "const": "4xx" }
+                ]
               }
             }
           ]
         },
         "schemaRef": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "errorSchemaRef": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*$"
         },
@@ -381,9 +407,8 @@
         "status"
       ],
       "dependencies": {
-        "schemaIfJson": [
-          "schemaRef"
-        ]
+        "schemaIfJson": ["schemaRef"],
+        "errorSchemaRef": ["schemaRef"]
       }
     },
     "step": {
@@ -694,7 +719,7 @@
             }
           },
           {
-            "const": "message"
+            "enum": ["message", "status"]
           }
         ]
       }

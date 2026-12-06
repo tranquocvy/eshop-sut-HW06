@@ -57,7 +57,7 @@ export function loadCases(file, { fixture = false, ready = false } = {}) {
     ensure(fixture || doc.cases.filter((test) => test.status === 'APPROVED' && test.source === 'STUDENT').length >= 5,
       'Expected at least five approved student cases');
     ensure(doc.cases.some((test) => test.status === 'APPROVED'), 'No approved cases to export');
-    ensure(new Set(csvRows.map((test) => Object.hasOwn(test.request, 'body'))).size <= 1,
+    ensure(new Set(csvRows.map((test) => hasRequestBody(test.request))).size <= 1,
       'CSV cases for one API must agree on body presence; use REQUEST for a different shape');
   }
   return doc;
@@ -67,10 +67,15 @@ function validatePath(path) {
   ensure(!path.includes('..') && !path.includes('//'), 'Use an unambiguous relative API path: ' + path);
 }
 
+function hasRequestBody(request) {
+  return Object.hasOwn(request, 'body') || Object.hasOwn(request, 'rawBody');
+}
+
 function validateCase(test, schemas, ready) {
   const steps = stepsOf(test);
   const stepIds = new Set();
   const allChecks = new Set();
+  const capturedStatuses = new Set();
   for (const step of steps) {
     ensure(!stepIds.has(step.id), test.id + ': duplicate step id ' + step.id);
     stepIds.add(step.id);
@@ -78,8 +83,23 @@ function validateCase(test, schemas, ready) {
     for (const name of Object.keys(step.request.headers ?? {})) {
       ensure(!/^(authorization|x-student-id|host)$/i.test(name), test.id + ': use bearerVariable and the collection header script');
     }
-    if (step.expected.schemaRef) {
-      ensure(Object.hasOwn(schemas, step.expected.schemaRef), test.id + ': unknown response schema ' + step.expected.schemaRef);
+    for (const ref of [step.expected.schemaRef, step.expected.errorSchemaRef].filter(Boolean)) {
+      ensure(Object.hasOwn(schemas, ref), test.id + ': unknown response schema ' + ref);
+    }
+    if (step.expected.errorSchemaRef) {
+      const statuses = [].concat(step.expected.status);
+      ensure(statuses.some((status) => status >= 200 && status < 300) &&
+        statuses.some((status) => status === '4xx' || (status >= 400 && status < 500)),
+      test.id + ': errorSchemaRef requires a success and a 4xx status');
+    }
+    for (const rule of step.expected.assertions ?? []) {
+      if (rule.when) {
+        ensure(capturedStatuses.has(rule.when.statusVariable),
+          test.id + ': assertion needs HTTP status captured by an earlier step: ' + rule.when.statusVariable);
+      }
+    }
+    for (const [name, selector] of Object.entries(step.capture ?? {})) {
+      if (selector === 'status') capturedStatuses.add(name);
     }
     const checks = expectedCheckIds(step);
     ensure(new Set(checks).size === checks.length, test.id + ': duplicate assertion id in ' + step.id);
@@ -128,7 +148,8 @@ export function expectedCheckIds(step) {
   const { expected } = step;
   const checks = ['status'];
   if (expected.contentType) checks.push('content-type');
-  if (expected.schemaRef) checks.push(expected.schemaIfJson ? 'schema-if-json' : 'schema');
+  if (expected.errorSchemaRef) checks.push('response-schema');
+  else if (expected.schemaRef) checks.push(expected.schemaIfJson ? 'schema-if-json' : 'schema');
   return [...checks, ...(expected.assertions ?? []).map((check) => check.id)];
 }
 
@@ -200,8 +221,10 @@ function prepareRequest(config, resetCaptures) {
   for (const [key, value] of Object.entries(config.query ?? {})) {
     pm.request.url.query.add({ key, value: value === null ? '' : String(readValue(value)) });
   }
-  if (Object.prototype.hasOwnProperty.call(config, 'body')) {
-    pm.request.body.update({ mode: 'raw', raw: JSON.stringify(readValue(config.body)) });
+  const rawBody = Object.prototype.hasOwnProperty.call(config, 'rawBody');
+  if (rawBody || Object.prototype.hasOwnProperty.call(config, 'body')) {
+    const raw = rawBody ? config.rawBody : JSON.stringify(readValue(config.body));
+    pm.request.body.update({ mode: 'raw', raw });
     if (!pm.request.headers.has('Content-Type')) {
       pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });
     }
@@ -209,7 +232,7 @@ function prepareRequest(config, resetCaptures) {
   if (config.delayMsBefore) setTimeout(function () {}, config.delayMsBefore);
 }
 
-function checkResponse(test, schema, kind) {
+function checkResponse(test, schema, kind, errorSchema) {
   const label = '[' + test.id + '] ' + kind + ':';
   let body;
   let jsonError;
@@ -260,7 +283,8 @@ function checkResponse(test, schema, kind) {
   }
   const statuses = [].concat(test.expected.status);
   const code = pm.response.code;
-  const statusMatches = statuses.some((status) => status === code || (status === '4xx' && code >= 400 && code < 500));
+  const matchesStatus = (actual, target) => target === actual || (target === '4xx' && actual >= 400 && actual < 500);
+  const statusMatches = statuses.some((status) => matchesStatus(code, status));
   check('status', () => pm.expect(statusMatches, 'Expected HTTP ' + statuses.join('/') + ', got ' + code).to.equal(true));
   if (test.expected.contentType) {
     check('content-type', () => {
@@ -268,7 +292,16 @@ function checkResponse(test, schema, kind) {
       pm.expect(actual).to.equal(test.expected.contentType);
     });
   }
-  if (schema) {
+  if (errorSchema) {
+    check('response-schema', () => {
+      pm.expect(statusMatches, 'Response status must select a planned schema').to.equal(true);
+      if (!matchesStatus(code, '4xx')) {
+        pm.response.to.have.jsonSchema(schema);
+      } else if (!jsonError) {
+        pm.response.to.have.jsonSchema(errorSchema);
+      }
+    });
+  } else if (schema) {
     if (test.expected.schemaIfJson) {
       check('schema-if-json', () => {
         if (!jsonError) pm.response.to.have.jsonSchema(schema);
@@ -279,6 +312,12 @@ function checkResponse(test, schema, kind) {
   }
   for (const rule of test.expected.assertions ?? []) {
     check(rule.id, () => {
+      if (rule.when) {
+        const priorStatus = Number(pm.variables.get(rule.when.statusVariable));
+        pm.expect(Number.isInteger(priorStatus) && priorStatus >= 100 && priorStatus < 600,
+          'Missing captured HTTP status: ' + rule.when.statusVariable).to.equal(true);
+        if (!matchesStatus(priorStatus, rule.when.status)) return;
+      }
       if (rule.op === 'equals') {
         const expected = valueOf(rule.value);
         pm.expect(expected, 'Missing expected comparison value').not.to.equal(undefined);
@@ -292,18 +331,20 @@ function checkResponse(test, schema, kind) {
         case 'exists': pm.expect(actual).not.to.equal(undefined); break;
         case 'absent': pm.expect(actual).to.equal(undefined); break;
         case 'lengthEquals': pm.expect(actual).to.have.lengthOf(rule.value); break;
-        case 'matchingCount':
+        case 'matchingCount': {
           pm.expect(actual).to.be.an('array');
-          pm.expect(actual.filter((item) => item && Object.entries(rule.where).every(
-            ([key, value]) => item[key] === valueOf(value),
-          ))).to.have.lengthOf(rule.value);
+          const entries = Object.entries(rule.where).map(([key, value]) => [key, valueOf(value)]);
+          for (const [key, value] of entries) pm.expect(value, 'Missing expected ' + key).not.to.equal(undefined);
+          pm.expect(actual.filter((item) => item && entries.every(([key, value]) => item[key] === value)))
+            .to.have.lengthOf(rule.value);
           break;
+        }
       }
     });
   }
   if (statusMatches) {
     for (const [name, selector] of Object.entries(test.capture ?? {})) {
-      const value = selector === 'message' ? message() : lookup(payload(), selector);
+      const value = selector === 'status' ? code : selector === 'message' ? message() : lookup(payload(), selector);
       if (value !== undefined) pm.collectionVariables.set(name, value);
     }
   }
@@ -326,15 +367,17 @@ function asRequests(doc, test) {
   const issues = knownBugIssues(test);
   return steps.map((step, index) => {
     const endpoint = step.id === 'main' && !step.request.path ? doc.endpoint : step.request;
-    const request = requestTemplate(endpoint, Object.hasOwn(step.request, 'body'));
+    const request = requestTemplate(endpoint, hasRequestBody(step.request));
     const checks = { id: test.id, expected: step.expected, knownBugIssues: issues, capture: step.capture };
     const schema = doc.responseSchemas[step.expected.schemaRef] ?? null;
+    const errorSchema = doc.responseSchemas[step.expected.errorSchemaRef] ?? null;
     return {
       name: test.id + ' ' + step.id,
       request,
       event: [
         event('prerequest', prepareRequest.toString() + '\nprepareRequest(' + asCode(step.request) + ', ' + asCode(index === 0) + ');'),
-        event('test', checkResponse.toString() + '\ncheckResponse(' + asCode(checks) + ', ' + asCode(schema) + ', ' + asCode(step.id) + ');'),
+        event('test', checkResponse.toString() + '\ncheckResponse(' + asCode(checks) + ', ' + asCode(schema) +
+          ', ' + asCode(step.id) + ', ' + asCode(errorSchema) + ');'),
       ],
     };
   });
@@ -346,12 +389,13 @@ function asCsvRequest(doc, cases) {
   ]));
   return {
     name: doc.apiId + ' CSV partitions',
-    request: requestTemplate(doc.endpoint, Object.hasOwn(cases[0].request, 'body')),
+    request: requestTemplate(doc.endpoint, hasRequestBody(cases[0].request)),
     event: [
       event('prerequest', prepareRequest.toString() + "\nprepareRequest(JSON.parse(pm.iterationData.get('requestJson')), true);"),
       event('test', checkResponse.toString() + '\nconst tests = ' + asCode(table) +
         ";\nconst test = tests[pm.iterationData.get('caseId')];\nif (!test) throw new Error('Unknown caseId in CSV');\n" +
-        'const schemas = ' + asCode(doc.responseSchemas) + ";\ncheckResponse(test, schemas[test.expected.schemaRef], 'main');"),
+        'const schemas = ' + asCode(doc.responseSchemas) +
+        ";\ncheckResponse(test, schemas[test.expected.schemaRef], 'main', schemas[test.expected.errorSchemaRef]);"),
     ],
   };
 }
