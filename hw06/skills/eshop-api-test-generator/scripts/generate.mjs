@@ -86,8 +86,8 @@ function validateCase(test, schemas, ready) {
     for (const check of checks) allChecks.add(step.id + ':' + check);
   }
   if (test.execution.mode === 'CSV') {
-    ensure(steps.length === 1 && !test.request.delayMsBefore && !test.capture,
-      test.id + ': CSV needs one request without a delay or capture');
+    ensure(steps.length === 1 && !test.request.path && !test.request.delayMsBefore && !test.capture,
+      test.id + ': CSV needs one request on the API endpoint without a delay or capture');
   }
   if (test.knownBug) {
     ensure(test.status === 'APPROVED' && test.knownBug.assertionIds.every((id) => allChecks.has(id)),
@@ -163,7 +163,16 @@ function prepareRequest(config, resetCaptures) {
     return value;
   }
   if (config.bearerVariable) {
-    const token = requiredVariable(config.bearerVariable);
+    let token = requiredVariable(config.bearerVariable);
+    if (config.invalidateBearerSignature) {
+      if (typeof token !== 'string' || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) {
+        pm.execution.skipRequest();
+        throw new Error('Expected a three-part JWT fixture');
+      }
+      const [header, payload, signature] = token.split('.');
+      const first = signature[0] === 'A' ? 'B' : 'A';
+      token = [header, payload, first + signature.slice(1)].join('.');
+    }
     pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + token });
   }
   for (const [key, value] of Object.entries(config.headers ?? {})) {
@@ -294,7 +303,7 @@ const asCode = JSON.stringify;
 function asRequests(doc, test) {
   const steps = stepsOf(test);
   return steps.map((step, index) => {
-    const endpoint = step.id === 'main' ? doc.endpoint : step.request;
+    const endpoint = step.id === 'main' && !step.request.path ? doc.endpoint : step.request;
     const request = requestTemplate(endpoint, Object.hasOwn(step.request, 'body'));
     const checks = { id: test.id, expected: step.expected, knownBug: test.knownBug, capture: step.capture };
     const schema = doc.responseSchemas[step.expected.schemaRef] ?? null;

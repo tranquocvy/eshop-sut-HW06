@@ -1,6 +1,6 @@
 # HW06 · AI Audit Report
 
-*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023).*
+*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023). Verdict của artifact extend là đề xuất của Codex.*
 
 ## 1. Thông tin sinh viên
 
@@ -53,8 +53,9 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-02 · Stage 3 · OpenAI Codex · [P-014](PromptLog.md#p-014) | [Mô hình trạng thái FR-02](raw/fr02-login/03-state-P-014.md) | VALID | Bản thô có chuỗi qua ngưỡng, cửa sổ thời gian và fixture độc lập, tách oracle khóa login khỏi chính sách JWT đã cấp. Trong cùng lượt, Codex từ chối sinh payload SQL injection bypass xác thực và giữ dữ liệu trơ cho EM-11/PW-10. | Tôi chốt lần sai thứ ba trả 4xx và vắng token, còn JWT cấp trước khi khóa vẫn gọi users/me được với mã 200. Tôi giữ EM-11/PW-10 như đã viết và sẽ tự bổ sung phần SQL injection ở bước extend. [P-014](PromptLog.md#p-014) · [P-015](PromptLog.md#p-015) |
 | FR-02 · Stage 4 · OpenAI Codex · [P-015](PromptLog.md#p-015) | [Ánh xạ SEC-01–SEC-07](raw/fr02-login/04-security-P-015.md) | VALID | Bản thô ánh xạ đủ bảy SEC, chỉ ra dấu hiệu kiểm được qua HTTP và các yêu cầu nằm ngoài phạm vi. Quy tắc từ chối JWT và TTL có nguồn rõ ràng để sinh viên chốt. | Tôi chốt JWT không hợp lệ gọi users/me trả 401 hoặc 403 và body vắng `email`, `id`. Tôi bỏ lớp JWT hết hạn khỏi bộ chấm vì nguồn không có TTL. [P-016](PromptLog.md#p-016) |
 | FR-02 · Stage 5 · OpenAI Codex · [P-016](PromptLog.md#p-016) | [Bốn schema phản hồi Draft-07](raw/fr02-login/05-response-schema-P-016.md) | VALID | Bốn schema biên dịch được và đạt 14 kiểm tra JSON mẫu. Bản thô để mở các trường thiếu đặc tả, nêu riêng phép đối chiếu `id`/`email` giữa login và users/me. | Tôi duyệt hồ sơ users/me ở cấp ngoài hoặc dưới `user` như anyOf đề xuất, và chốt ca thiếu Bearer cũng trả 401 hoặc 403, body vắng `email` và `id`. [P-017](PromptLog.md#p-017) |
-| FR-02 · Stage 6 · OpenAI Codex · [P-017](PromptLog.md#p-017) | [bộ 56 case, chờ audit từng case](../cases/fr02-login.json) | | | |
+| FR-02 · Stage 6 · OpenAI Codex · [P-017](PromptLog.md#p-017) | [Đầu ra sinh 56 ca AI](raw/fr02-login/06-combine-P-017.md) · [Bộ case gốc ở 82ad715](https://github.com/tranquocvy/eshop-sut-HW06/blob/82ad7159d0c7a23b061a1581e0ec5e09bc04137a/hw06/cases/fr02-login.json) | INCOMPLETE | Bộ 56 ca dùng được làm cơ sở kiểm thử, nhưng còn thiếu assertion vắng token ở nhiều ca lỗi, xử lý oracle chưa nhất quán giữa các ca cùng lớp và phủ SEC-02 còn sơ sài. FR02-018 sai nguồn oracle, còn FR02-020 và FR02-034 sai nhãn kỹ thuật. | Tôi chỉ ra các oracle và nhãn cần sửa trong bước audit [P-019](PromptLog.md#p-019). Ở bước extend, tôi bổ sung năm ca về bộ đếm khóa, thông báo lỗi và SEC-02 ([P-024](PromptLog.md#p-024)) rồi tự thêm hai ca SEC-05 sau khi Codex từ chối đưa payload vào ([P-025](PromptLog.md#p-025) · [P-027](PromptLog.md#p-027)). |
 | FR-02 · Audit từng case · OpenAI Codex · [P-019](PromptLog.md#p-019) | [Kết quả audit ban đầu](PromptLog.md#msg-6a6c5ac80df2a3dc761c) · [56 case đã duyệt](../cases/fr02-login.json) | INCOMPLETE | Bản audit ban đầu xếp cả 56 ca vào INCOMPLETE và dùng thiếu kiểm Content-Type để hạ verdict. Các bản sửa về token, thông báo lỗi, id/email và lớp 4xx được giữ lại. | Tôi yêu cầu Codex chấm lại theo bản AI gốc ở commit `82ad715` và bỏ Content-Type khỏi căn cứ hạ verdict. Tôi chốt CONVENTION dùng assertion 400 cho lỗi nhập liệu và bắt buộc kiểm vắng token ở các ca thất bại xác thực, gồm FR02-046 vì gửi thông tin đăng nhập hợp lệ với Content-Type sai. Tôi duyệt phân bố cuối gồm 32 VALID, 3 INVALID và 21 INCOMPLETE. [P-021](PromptLog.md#p-021) · [P-022](PromptLog.md#p-022) · [P-023](PromptLog.md#p-023) |
+| FR-02 · Bộ ca sinh viên · OpenAI Codex · [P-024](PromptLog.md#p-024) · [P-025](PromptLog.md#p-025) | [Năm ca được Codex chuyển sang JSON](PromptLog.md#p-024) · [Bộ case FR-02](../cases/fr02-login.json) | INCOMPLETE | Codex chuyển năm ca do sinh viên thiết kế sang schema và bổ sung hỗ trợ cho hai ca users/me. Hai ca kiểm SEC-05 cần sinh viên tự bổ sung sau khi [Codex từ chối đưa payload vào](PromptLog.md#msg-edcd0e17cf19926249c3). Bộ local sau bổ sung qua validate với 63 ca. | Tôi cung cấp oracle và lý do bổ sung cho bảy ca. Tôi tự thêm FR02-S06 và FR02-S07 vào file cases sau lượt từ chối. [P-025](PromptLog.md#p-025) · [P-027](PromptLog.md#p-027) |
 
 ## 4. Tổng kết đánh giá
 
@@ -62,16 +63,22 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 7 | 46,67% |
+| VALID | 7 | 41,18% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 8 | 53,33% |
-| **Tổng có Verdict** | **15** | **100%** |
-| Bản generate chờ audit tại thời điểm lưu | 1 | |
-| **Tổng artifact** | **16** | |
+| INCOMPLETE | 10 | 58,82% |
+| **Tổng artifact** | **17** | **100%** |
 
-Tỷ lệ tính trên 15 artifact đã có Verdict. Dòng stage 6 giữ ghi nhận ở mốc generate.
+Tỷ lệ tính trên toàn bộ 17 artifact ở mục 3.
 
-### 4.2. Verdict theo test case FR-02
+### 4.2. Thống kê test case FR-02
+
+| Nguồn | Số test case | Trạng thái |
+| --- | ---: | --- |
+| AI | 56 | APPROVED |
+| STUDENT | 7 | DRAFT |
+| **Tổng** | **63** | |
+
+Validator kiểm được cả 63 ca trong [bộ case FR-02](../cases/fr02-login.json). Bảng dưới ghi verdict của 56 ca AI ở bản generate. Bảy ca do tôi thiết kế được ghi theo nguồn STUDENT.
 
 | Verdict | Số test case | Tỷ lệ |
 | --- | ---: | ---: |

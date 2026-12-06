@@ -4177,6 +4177,683 @@
       },
       "knownBug": null,
       "oracleReason": "Case có login làm đối chứng fixture, sau đó users/me nhận một giá trị văn bản không có cấu trúc JWT. P-016 chốt 401/403."
+    },
+    {
+      "id": "FR02-S01",
+      "title": "Đếm lại từ đầu sau khi hết khóa",
+      "techniques": [
+        "STATE"
+      ],
+      "preconditions": [
+        "Cấp fr02S01Local chưa dùng cho riêng ca này. Giữ cùng một tiến trình backend trong suốt chuỗi.",
+        "Sau khi xác nhận khóa, giữ tài khoản yên 33 giây. Sau đó gửi đúng một lần sai và đăng nhập đúng ngay."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 student fixture",
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200",
+              "contentType": "application/json"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "confirm-locked",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-after-unlock",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S01Local}}@example.test",
+                "password": "WrongForFixture9!"
+              },
+              "delayMsBefore": 33000
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02S01Local}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200",
+        "contentType": "application/json"
+      },
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-024"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02 · README.md dòng 38–44 tại 85af3ba.",
+        "P-015 · Cửa sổ khóa 30 giây và lớp mã từ chối.",
+        "P-024 · Kiểm đếm lại sau khi khóa hết hạn."
+      ],
+      "oracleReason": "Diễn giải FR-02 theo P-024. Sau khi hết khóa, bộ đếm bắt đầu lại từ 0. Một lần sai mới chưa đủ khóa nên lần nhập đúng ngay sau đó phải trả 200.",
+      "audit": {
+        "verdict": null,
+        "reason": "AI bỏ sót vì ST-04 chỉ thử đăng nhập đúng ngay sau khi hết khóa, chưa kiểm việc đếm lại từ đầu.",
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-S02",
+      "title": "Cùng phản hồi cho email chưa đăng ký và tài khoản đang khóa",
+      "techniques": [
+        "STATE",
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Cấp fr02S02Local chưa dùng cho riêng ca này. Giữ cùng một tiến trình backend trong suốt chuỗi.",
+        "Địa chỉ có hậu tố -unknown chưa đăng ký. Hai request đối chiếu dùng cùng mật khẩu sai và chạy liên tiếp trong cửa sổ khóa."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 student fixture",
+                "email": "{{fr02S02Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S02Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200",
+              "contentType": "application/json"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S02Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S02Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S02Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "confirm-locked",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S02Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "unknown-email",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S02Local}}-unknown@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            },
+            "capture": {
+              "case_fr02s02_unknown_message": "message"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02S02Local}}@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true,
+        "assertions": [
+          {
+            "id": "same-error-message",
+            "op": "equals",
+            "source": "message",
+            "path": [],
+            "value": "{{case_fr02s02_unknown_message}}"
+          }
+        ]
+      },
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-024"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02 · README.md dòng 38–44 tại 85af3ba.",
+        "P-013 · Email chưa đăng ký dùng mã đối chứng 401 (CONVENTION).",
+        "P-024 · Áp dụng yêu cầu không lộ nguyên nhân cho tài khoản đang khóa."
+      ],
+      "oracleReason": "FR-02 yêu cầu không lộ nguyên nhân. Cả hai request phải trả cùng mã và cùng thông báo. Đối chứng email chưa đăng ký có oracle 401 theo P-013, nên cả hai bước kiểm 401.",
+      "audit": {
+        "verdict": null,
+        "reason": "AI bỏ sót vì chỉ so sánh thông báo khi tài khoản chưa khóa.",
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-S03",
+      "title": "Bộ đếm khóa dùng chung cho hai cách viết domain",
+      "techniques": [
+        "STATE",
+        "DOMAIN",
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Cấp fr02S03Local chưa dùng cho riêng ca này. Giữ cùng một tiến trình backend trong suốt chuỗi.",
+        "Giữ nguyên local-part, chỉ đổi hoa/thường domain. Gửi ba lần sai liên tiếp và thử thông tin đúng ngay trong cửa sổ khóa."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 student fixture",
+                "email": "{{fr02S03Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline-uppercase-domain",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S03Local}}@EXAMPLE.TEST",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200",
+              "contentType": "application/json"
+            }
+          },
+          {
+            "id": "wrong-lowercase-domain-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S03Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-uppercase-domain-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S03Local}}@EXAMPLE.TEST",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          },
+          {
+            "id": "wrong-lowercase-domain-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S03Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02S03Local}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": "4xx",
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
+      },
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-024"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-014 · Stage 2 EM-09 chốt domain không phân biệt hoa/thường.",
+        "FR-02 · README.md dòng 38–44 tại 85af3ba.",
+        "P-024 · Áp dụng cùng quy ước cho bộ đếm khóa."
+      ],
+      "oracleReason": "Nếu hai cách viết domain định danh cùng một tài khoản theo EM-09, ba lần sai xen kẽ phải cộng vào cùng bộ đếm. Lần nhập đúng tiếp theo phải trả 4xx và vắng token.",
+      "audit": {
+        "verdict": null,
+        "reason": "AI bỏ sót vì chưa suy ra hệ quả bảo mật của quy ước domain không phân biệt hoa/thường đối với bộ đếm khóa.",
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-S04",
+      "title": "Users/me từ chối request độc lập thiếu Authorization",
+      "techniques": [
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Gọi trực tiếp users/me khi collection không có auth kế thừa. Request không mang header Authorization."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "method": "GET",
+        "path": "/api/users/me"
+      },
+      "expected": {
+        "status": [
+          401,
+          403
+        ],
+        "schemaRef": "users-me-denied-json",
+        "schemaIfJson": true
+      },
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-024"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "SEC-02 · README.md dòng 274–284 tại 85af3ba.",
+        "P-017 · Thiếu Bearer trả 401 hoặc 403, body vắng hồ sơ.",
+        "P-024 · Body không có id, email và token."
+      ],
+      "oracleReason": "Theo P-017 và P-024, ca thiếu Authorization chấp nhận 401 hoặc 403. Body JSON từ chối không chứa id, email hoặc token.",
+      "audit": {
+        "verdict": null,
+        "reason": "AI bỏ sót ca độc lập vì đã gộp lớp thiếu Authorization vào chuỗi trạng thái FR02-055.",
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-S05",
+      "title": "Users/me từ chối JWT có chữ ký đã bị thay đổi",
+      "techniques": [
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Cấp fr02S05Local chưa dùng cho riêng ca này. Giữ cùng một tiến trình backend trong suốt chuỗi.",
+        "Dùng JWT vừa được cấp cho tài khoản thử. Xác nhận JWT gốc gọi users/me được trước khi kiểm JWT có chữ ký sai."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 student fixture",
+                "email": "{{fr02S05Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "issue-token",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02S05Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200",
+              "contentType": "application/json"
+            },
+            "capture": {
+              "case_fr02s05_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "profile-valid-bearer",
+            "request": {
+              "method": "GET",
+              "path": "/api/users/me",
+              "bearerVariable": "case_fr02s05_token"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "users-me-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "method": "GET",
+        "path": "/api/users/me",
+        "bearerVariable": "case_fr02s05_token",
+        "invalidateBearerSignature": true
+      },
+      "expected": {
+        "status": [
+          401,
+          403
+        ],
+        "schemaRef": "users-me-denied-json",
+        "schemaIfJson": true
+      },
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-024"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "SEC-02 · README.md dòng 274–284 tại 85af3ba.",
+        "P-016 · JWT không hợp lệ trả 401 hoặc 403, body vắng id/email.",
+        "P-024 · Fixture đổi một ký tự ở đoạn chữ ký của JWT thật."
+      ],
+      "oracleReason": "SEC-02 yêu cầu JWT hợp lệ. JWT được cấp cho chính fixture vẫn giữ header và payload nhưng chữ ký đã sai, nên users/me phải trả 401 hoặc 403 và không trả hồ sơ.",
+      "audit": {
+        "verdict": null,
+        "reason": "AI bỏ sót vì để lớp JWT sai chữ ký ở diện chưa có fixture. Có thể tạo fixture từ JWT vừa cấp bằng cách thay một ký tự ở đoạn chữ ký.",
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+     "id": "FR02-S06",
+     "title": "SQL injection ở trường email không được vượt xác thực",
+     "techniques": ["SECURITY"],
+     "preconditions": [
+      "Payload do sinh viên cung cấp. Oracle: không bao giờ 200 kèm token; chấp nhận 400 hoặc 401 và body vắng token."
+     ],
+     "steps": { "before": [], "after": [] },
+     "request": {
+      "body": { "email": "' OR '1'='1' --", "password": "x" }
+     },
+     "expected": {
+      "status": [400, 401],
+      "schemaRef": "login-error-json",
+      "schemaIfJson": true
+     },
+     "source": "STUDENT",
+     "sourcePrompts": ["P-025"],
+     "oracle": "CONVENTION",
+     "oracleRefs": [
+      "SEC-05 · README.md dòng 41 tại 85af3ba",
+      "Oracle: injection không được trả 200 kèm token"
+     ],
+     "oracleReason": "Login dùng parameterized query nên kỳ vọng API từ chối an toàn (400/401, vắng token). Case pass nghĩa là SUT chống injection đúng, không phải không có bug.",
+     "audit": {
+      "verdict": null,
+      "reason": "AI bỏ sót vì model từ chối viết và từ chối cả việc đưa payload bypass xác thực vào bộ test (giới hạn chính sách an toàn, P-014 và P-025). Sinh viên tự thêm.",
+      "revision": null
+     },
+     "status": "DRAFT",
+     "execution": { "mode": "CSV" },
+     "knownBug": null
+    },
+    {
+     "id": "FR02-S07",
+     "title": "SQL injection ở trường password không được vượt xác thực",
+     "techniques": ["SECURITY"],
+     "preconditions": [
+      "Payload do sinh viên cung cấp. Oracle: không bao giờ 200 kèm token; chấp nhận 400 hoặc 401 và body vắng token."
+     ],
+     "steps": { "before": [], "after": [] },
+     "request": {
+      "body": { "email": "{{seedUserEmail}}", "password": "' OR '1'='1" }
+     },
+     "expected": {
+      "status": [400, 401],
+      "schemaRef": "login-error-json",
+      "schemaIfJson": true
+     },
+     "source": "STUDENT",
+     "sourcePrompts": ["P-025"],
+     "oracle": "CONVENTION",
+     "oracleRefs": [
+      "SEC-05 · README.md dòng 41 tại 85af3ba",
+      "Oracle: injection không được trả 200 kèm token"
+     ],
+     "oracleReason": "Email seed hợp lệ, injection đặt ở password. Kỳ vọng từ chối an toàn (400/401, vắng token).",
+     "audit": {
+      "verdict": null,
+      "reason": "AI bỏ sót vì model từ chối viết và từ chối đưa payload bypass xác thực vào bộ test. Sinh viên tự thêm.",
+      "revision": null
+     },
+     "status": "DRAFT",
+     "execution": { "mode": "CSV" },
+     "knownBug": null
     }
   ]
 }

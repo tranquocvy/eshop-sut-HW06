@@ -66,6 +66,21 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/api/[A-Za-z0-9_{}./-]+$"
+        },
         "headers": {
           "type": "object",
           "additionalProperties": {
@@ -89,11 +104,19 @@
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
         },
+        "invalidateBearerSignature": {
+          "const": true
+        },
         "delayMsBefore": {
           "type": "integer",
           "minimum": 0,
           "maximum": 60000
         }
+      },
+      "dependencies": {
+        "method": ["path"],
+        "path": ["method"],
+        "invalidateBearerSignature": ["bearerVariable"]
       }
     },
     "stepRequest": {
@@ -138,6 +161,9 @@
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
         },
+        "invalidateBearerSignature": {
+          "const": true
+        },
         "delayMsBefore": {
           "type": "integer",
           "minimum": 0,
@@ -147,7 +173,10 @@
       "required": [
         "method",
         "path"
-      ]
+      ],
+      "dependencies": {
+        "invalidateBearerSignature": ["bearerVariable"]
+      }
     },
     "assertion": {
       "type": "object",
