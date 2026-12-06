@@ -29,6 +29,8 @@ jobs:
 
       - name: Run FR-02 with Newman
         shell: bash
+        env:
+          CI_UNSKIP_CASES: FR02-046
         run: |
           backend_log="$RUNNER_TEMP/eshop-backend.log"
           (cd backend && exec node server.js) > "$backend_log" 2>&1 &

@@ -247,10 +247,12 @@ function checkResponse(test, schema, kind) {
     const match = /^\{\{([A-Za-z][A-Za-z0-9_]*)\}\}$/.exec(value);
     return match ? pm.variables.get(match[1]) : pm.variables.replaceIn(value);
   };
+  const unskipCases = (pm.variables.get('CI_UNSKIP_CASES') ?? '').split(',');
+  const skipKnownBugs = pm.variables.get('skipKnownBugs') === 'true' && !unskipCases.includes(test.id);
   function check(id, fn) {
     const key = kind + ':' + id;
     const issue = test.knownBugIssues[key];
-    if (pm.variables.get('skipKnownBugs') === 'true' && issue) {
+    if (skipKnownBugs && issue) {
       pm.test.skip(label + id + ' (Issue ' + issue + ')');
     } else {
       pm.test(label + id, fn);

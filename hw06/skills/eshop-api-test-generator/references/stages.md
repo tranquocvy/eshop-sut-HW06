@@ -31,4 +31,6 @@ Nếu chưa thực thi, xuất Excel bằng cách bỏ `--results`. Mỗi lượ
 
 Lượt local và lượt mặc định đặt `skipKnownBugs=false`. Lượt CI riêng có thể dùng `--skip-known-bugs` khi `CI=true`. Báo cáo ghi riêng số assertion skip và Issue. Runner trả mã lỗi khi có kiểm tra fail hoặc kết quả không đủ. Chỉ dùng base URL loopback của EShop HW06.
 
+ Trong lượt CI dùng `--skip-known-bugs`, `CI_UNSKIP_CASES` nhận danh sách case ID cách nhau bằng dấu phẩy. Assertion đã gắn Issue của các ca này chạy theo oracle gốc. Rebuild collection trước lượt chạy.
+
 Để kiểm plumbing bằng fixture nhỏ, thêm `--fixture` vào các lệnh và dùng input/output dưới thư mục tạm. Chế độ này bỏ ngưỡng số ca, song vẫn kiểm schema, ID, audit khi build và luồng báo cáo.

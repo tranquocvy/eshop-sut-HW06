@@ -39,7 +39,7 @@ function checkArtifacts(doc, options, segments) {
   }
 }
 
-function summarizeSegment(raw, segment, skip, reportName) {
+function summarizeSegment(raw, segment, skip, unskipCases, reportName) {
   const actual = new Map();
   for (const execution of raw.run.executions) {
     for (const assertion of execution.assertions ?? []) {
@@ -63,7 +63,7 @@ function summarizeSegment(raw, segment, skip, reportName) {
       const { reportedIssue, ...observation } = actual.get(mapKey) ?? { result: 'MISSING', httpStatus: null };
       actual.delete(mapKey);
       const issue = ['FAIL', 'SKIPPED'].includes(observation.result) ? issues[checkId] ?? null : null;
-      if (observation.result === 'SKIPPED' && (!skip || !issue || reportedIssue !== issue)) {
+      if (observation.result === 'SKIPPED' && (!skip || unskipCases.has(test.id) || !issue || reportedIssue !== issue)) {
         throw new Error('Unapproved skip: ' + mapKey);
       }
       return { id: checkId, ...observation, issue };
@@ -171,7 +171,7 @@ function publishableHtml(html, raw) {
   return output.replace(jwt, redacted);
 }
 
-function runSegment(doc, segment, options, output) {
+function runSegment(doc, segment, options, output, unskipCases) {
   const skip = options['skip-known-bugs'];
   const kind = segmentName(doc.apiId, segment.mode);
   const scratch = mkdtempSync(join(tmpdir(), 'hw06-newman-'));
@@ -181,6 +181,7 @@ function runSegment(doc, segment, options, output) {
   const args = [
     newman, 'run', resolve(options.collection), '--environment', resolve(options.environment),
     '--folder', kind, '--env-var', 'skipKnownBugs=' + skip,
+    '--env-var', 'CI_UNSKIP_CASES=' + [...unskipCases].join(','),
     '--ignore-redirects', '--timeout-script', '65000',
     '--reporters', 'cli,htmlextra,json',
     '--reporter-json-export', rawReport,
@@ -194,10 +195,11 @@ function runSegment(doc, segment, options, output) {
     if (!existsSync(rawReport) || !existsSync(rawHtml)) throw new Error('Newman did not write both reports for ' + kind);
     const raw = readJson(rawReport);
     writeFileSync(html, publishableHtml(readFileSync(rawHtml, 'utf8'), raw), 'utf8');
-    const result = summarizeSegment(raw, segment, skip, kind);
+    const result = summarizeSegment(raw, segment, skip, unskipCases, kind);
     const exitCode = processResult.status ?? 1;
     writeJson(join(output, segment.mode + '.json'), {
-      apiId: doc.apiId, folder: kind, exitCode, skipKnownBugs: skip, ...stats(result), results: result,
+      apiId: doc.apiId, folder: kind, exitCode, skipKnownBugs: skip,
+      unskipCases: [...unskipCases], ...stats(result), results: result,
     });
     return { exitCode, result };
   } finally {
@@ -220,22 +222,32 @@ function main() {
     },
   });
   requireArgs(positionals, values, ['collection', 'environment', 'data-dir', 'reports-dir']);
-  if (values['skip-known-bugs'] && process.env.CI !== 'true') {
+  const skip = values['skip-known-bugs'];
+  if (skip && process.env.CI !== 'true') {
     throw new Error('Skip mode is available only for a separate CI run with CI=true');
+  }
+  const unskipCases = new Set((process.env.CI_UNSKIP_CASES ?? '').split(',').map((id) => id.trim()).filter(Boolean));
+  if (unskipCases.size && !skip) {
+    throw new Error('CI_UNSKIP_CASES requires --skip-known-bugs');
   }
   validateEnvironment(values.environment);
   const doc = loadCases(positionals[0], { fixture: values.fixture, ready: true });
   const segments = segmentsOf(doc);
+  const casesWithKnownBugs = new Set(segments.flatMap(({ cases }) => cases
+    .filter((test) => test.knownBug).map((test) => test.id)));
+  for (const id of unskipCases) {
+    if (!casesWithKnownBugs.has(id)) throw new Error('CI_UNSKIP_CASES has no runnable case with a known bug: ' + id);
+  }
   checkArtifacts(doc, values, segments);
   const output = join(values['reports-dir'], doc.apiId);
   mkdirSync(output, { recursive: true });
-  const runs = segments.map((segment) => runSegment(doc, segment, values, output));
+  const runs = segments.map((segment) => runSegment(doc, segment, values, output, unskipCases));
   const cases = runs.flatMap(({ result }) => result);
   if (new Set(cases.map((test) => test.caseId)).size !== cases.length) {
     throw new Error('One or more cases ran more than once');
   }
   const summary = {
-    apiId: doc.apiId, casesRevision: collectionMarker(doc), skipKnownBugs: values['skip-known-bugs'],
+    apiId: doc.apiId, casesRevision: collectionMarker(doc), skipKnownBugs: skip, unskipCases: [...unskipCases],
     ...stats(cases), results: cases,
   };
   writeJson(join(output, 'summary.json'), summary);
