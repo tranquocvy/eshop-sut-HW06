@@ -21,15 +21,11 @@ Các cột Pass, Fail và Skip đếm theo case ID. Một ca được ghi Skip k
 
 ### Ảnh run all-pass
 
-> Chỗ chèn ảnh GitHub Actions của run 47644998378 (success).
-
-[Tệp ảnh run xanh](evidence/ci/01-ci-all-passing-green.png)
+![Run all-pass 47644998378](evidence/ci/01-ci-all-passing-green.png)
 
 ### Ảnh run một fail
 
-> Chỗ chèn ảnh GitHub Actions của run 47645664244 (failure).
-
-[Tệp ảnh run đỏ](evidence/ci/02-ci-one-failing-red.png)
+![Run một fail 47645664244](evidence/ci/02-ci-one-failing-red.png)
 
 ## Known bugs và cách tạo run một fail
 
