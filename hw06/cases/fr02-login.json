@@ -1,0 +1,3973 @@
+{
+  "schemaVersion": 1,
+  "apiId": "fr02-login",
+  "endpoint": {
+    "method": "POST",
+    "path": "/api/login"
+  },
+  "responseSchemas": {
+    "login-200": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "required": [
+        "token",
+        "user"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+        },
+        "user": {
+          "type": "object",
+          "required": [
+            "id",
+            "email"
+          ],
+          "not": {
+            "required": [
+              "password"
+            ]
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "login-error-json": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "not": {
+        "type": "object",
+        "required": [
+          "token"
+        ]
+      }
+    },
+    "register-200": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "required": [
+        "message",
+        "id"
+      ],
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "users-me-200": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "not": {
+        "required": [
+          "password"
+        ]
+      },
+      "properties": {
+        "user": {
+          "if": {
+            "type": "object"
+          },
+          "then": {
+            "not": {
+              "required": [
+                "password"
+              ]
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "id",
+            "email"
+          ]
+        },
+        {
+          "required": [
+            "user"
+          ],
+          "properties": {
+            "user": {
+              "type": "object",
+              "required": [
+                "id",
+                "email"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    }
+  },
+  "cases": [
+    {
+      "id": "FR02-001",
+      "title": "Đăng nhập hợp lệ bằng tài khoản User seed",
+      "techniques": [
+        "DOMAIN",
+        "SCHEMA",
+        "SECURITY"
+      ],
+      "preconditions": [
+        "User seed hoạt động và chưa khóa. Các biến seed lấy từ environment HW06 Local."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{seedUserEmail}}",
+          "password": "{{seedUserPassword}}"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "SPEC",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "SEC-01 · response vắng user.password"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-002",
+      "title": "Địa chỉ đúng định dạng chưa đăng ký",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử chưa đăng ký. Giữ nguyên mật khẩu thử để so với ca REL-02.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "REL-03 · cùng thông báo với ca sai mật khẩu trên tài khoản đang hoạt động",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013 chốt 401. Dùng cùng mật khẩu thử với ca sai mật khẩu đối chứng."
+    },
+    {
+      "id": "FR02-003",
+      "title": "Thiếu trường email",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013 chốt 400 khi thiếu trường email."
+    },
+    {
+      "id": "FR02-004",
+      "title": "Email null",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": null,
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-005",
+      "title": "Email rỗng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-006",
+      "title": "Email chỉ gồm dấu cách",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": " ",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-007",
+      "title": "Email là số",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": 123,
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-008",
+      "title": "Email là boolean",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": true,
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-009",
+      "title": "Email là mảng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": [
+            "hw06-fr02-unregistered@example.test"
+          ],
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-010",
+      "title": "Email là object",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": {
+            "value": "hw06-fr02-unregistered@example.test"
+          },
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-011",
+      "title": "Email thiếu local-part",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-012",
+      "title": "Email thiếu domain",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06@",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-013",
+      "title": "Email một ký tự, thiếu dấu @",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "a",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-014",
+      "title": "Email có khoảng trắng bên trong local-part",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw 06@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-015",
+      "title": "Email có khoảng trắng đầu",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": " hw06-fr02-unregistered@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-016",
+      "title": "Email có khoảng trắng cuối",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test ",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-017",
+      "title": "Chỉ đổi hoa/thường domain của email đã đăng ký",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp fr02DomainCaseLocal chưa dùng với local-part đơn giản, giữ nguyên local-part ở cả hai request."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-lower-domain",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02DomainCaseLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02DomainCaseLocal}}@EXAMPLE.TEST",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "RFC 5321 §2.4 · căn cứ chọn quy ước domain"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "P-014 giữ local-part và mật khẩu, chỉ đổi phần domain sang chữ hoa để kiểm cách so khớp."
+    },
+    {
+      "id": "FR02-018",
+      "title": "Đăng nhập với địa chỉ có dấu cộng đã đăng ký",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp fr02PlusLocal chưa dùng. Chỉ kết luận về login khi register xác nhận địa chỉ dấu cộng cho fixture."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-plus-address",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02PlusLocal}}+tag@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02PlusLocal}}+tag@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "SPEC",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "FR-01 · fixture phải đăng ký thành công trước khi xét login"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-019",
+      "title": "Email có dấu phẩy trong local-part thông thường",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "draft,note@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013/P-014 chốt 400 cho lớp email sai định dạng hoặc sai kiểu này."
+    },
+    {
+      "id": "FR02-020",
+      "title": "Email có dấu nháy trong văn bản tên người",
+      "techniques": [
+        "DOMAIN",
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "o'connor@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          401
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "SEC-05 · dữ liệu trơ EM-11",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-014 chấp nhận 400/401 với dữ liệu văn bản trơ ở lớp EM-11."
+    },
+    {
+      "id": "FR02-021",
+      "title": "Sai mật khẩu của tài khoản thử đang hoạt động",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02WrongLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02WrongLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02WrongLocal}}@example.test",
+          "password": "WrongForFixture9!"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-022",
+      "title": "Thiếu trường password",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và chưa đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test"
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013 chốt 400 khi thiếu trường password."
+    },
+    {
+      "id": "FR02-023",
+      "title": "Password null",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và không được đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": null
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+    },
+    {
+      "id": "FR02-024",
+      "title": "Password là số",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và không được đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": 1234
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+    },
+    {
+      "id": "FR02-025",
+      "title": "Password là boolean",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và không được đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": true
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+    },
+    {
+      "id": "FR02-026",
+      "title": "Password là mảng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và không được đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": [
+            "WrongForFixture9!"
+          ]
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+    },
+    {
+      "id": "FR02-027",
+      "title": "Password là object",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và không được đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": {
+            "value": "WrongForFixture9!"
+          }
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+    },
+    {
+      "id": "FR02-028",
+      "title": "Password là chuỗi rỗng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Email thử đúng định dạng và không được đăng ký trong batch này.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "hw06-fr02-unregistered@example.test",
+          "password": ""
+        }
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Quy ước kiểm cấu trúc phải trả 400 trước khi xét thông tin đăng nhập cho dạng dữ liệu này."
+    },
+    {
+      "id": "FR02-029",
+      "title": "Password chỉ gồm khoảng trắng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02SpacesLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02SpacesLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02SpacesLocal}}@example.test",
+          "password": " "
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-030",
+      "title": "Thêm dấu cách vào đầu mật khẩu đúng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02PwLeadLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02PwLeadLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02PwLeadLocal}}@example.test",
+          "password": " Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-031",
+      "title": "Thêm dấu cách vào cuối mật khẩu đúng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02PwTrailLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02PwTrailLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02PwTrailLocal}}@example.test",
+          "password": "Testr9!A "
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-032",
+      "title": "Đổi hoa/thường một ký tự của mật khẩu đúng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02PwCaseLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02PwCaseLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02PwCaseLocal}}@example.test",
+          "password": "testr9!A"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-033",
+      "title": "Đổi ký tự đặc biệt, giữ nguyên độ dài password",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02PwSpecialLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02PwSpecialLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02PwSpecialLocal}}@example.test",
+          "password": "Testr9?A"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-034",
+      "title": "Password là văn bản trơ có dấu nháy",
+      "techniques": [
+        "DOMAIN",
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02PwLiteralLocal. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02PwLiteralLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02PwLiteralLocal}}@example.test",
+          "password": "O'Connor notes"
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          401
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "SEC-05 · dữ liệu trơ PW-10",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-035",
+      "title": "Đăng nhập bằng mật khẩu fixture đã đăng ký dài 8 ký tự",
+      "techniques": [
+        "BVA",
+        "SCHEMA"
+      ],
+      "preconditions": [
+        "Cấp fr02Len8Local chưa dùng. Độ dài setup này không đặt minLength cho login."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-at-length",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02Len8Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02Len8Local}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "SPEC",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "FR-01 · ngưỡng 8 ký tự thuộc bước register"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-036",
+      "title": "Đăng nhập bằng mật khẩu fixture đã đăng ký dài 9 ký tự",
+      "techniques": [
+        "BVA",
+        "SCHEMA"
+      ],
+      "preconditions": [
+        "Cấp fr02Len9Local chưa dùng. Độ dài setup này không đặt minLength cho login."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-at-length",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02Len9Local}}@example.test",
+                "password": "Testr9!Ax"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02Len9Local}}@example.test",
+          "password": "Testr9!Ax"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "SPEC",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "FR-01 · ngưỡng 8 ký tự thuộc bước register"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-037",
+      "title": "Mật khẩu fixture tám ký tự bị cắt còn bảy",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02Len7Local. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02Len7Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02Len7Local}}@example.test",
+          "password": "Testr9!"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-038",
+      "title": "Mật khẩu một ký tự không khớp fixture",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp một local-part chưa dùng cho biến fr02Len1Local. Giữ nguyên tiến trình backend.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02Len1Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02Len1Local}}@example.test",
+          "password": "A"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Chỉ dùng mật khẩu không khớp trên tài khoản thử riêng. Mã lỗi theo oracle của lớp đã duyệt."
+    },
+    {
+      "id": "FR02-039",
+      "title": "Email A đi với mật khẩu đúng của tài khoản B",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Cấp fr02CrossALocal và fr02CrossBLocal khác nhau, chưa từng dùng.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02CrossALocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "register-b",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02CrossBLocal}}@example.test",
+                "password": "RegTest3!"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02CrossALocal}}@example.test",
+          "password": "RegTest3!"
+        }
+      },
+      "expected": {
+        "status": 401
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Hai mật khẩu đăng ký khác nhau. Xác thực phải dựa trên đúng cặp thông tin của mỗi tài khoản."
+    },
+    {
+      "id": "FR02-040",
+      "title": "Body là object rỗng, thiếu cả hai trường",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {}
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-013 chốt 400 khi thiếu trường, gồm trường hợp thiếu cả hai."
+    },
+    {
+      "id": "FR02-041",
+      "title": "Body JSON cấp ngoài là null",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": null
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Body hợp lệ về cú pháp nhưng khác kiểu object theo spec."
+    },
+    {
+      "id": "FR02-042",
+      "title": "Body JSON cấp ngoài là mảng",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": []
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Body hợp lệ về cú pháp nhưng khác kiểu object theo spec."
+    },
+    {
+      "id": "FR02-043",
+      "title": "Body JSON cấp ngoài là chuỗi",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": "fixture"
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Body hợp lệ về cú pháp nhưng khác kiểu object theo spec."
+    },
+    {
+      "id": "FR02-044",
+      "title": "Body JSON cấp ngoài là số",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": 5
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Body hợp lệ về cú pháp nhưng khác kiểu object theo spec."
+    },
+    {
+      "id": "FR02-045",
+      "title": "Body JSON cấp ngoài là boolean",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": true
+      },
+      "expected": {
+        "status": 400
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Body hợp lệ về cú pháp nhưng khác kiểu object theo spec."
+    },
+    {
+      "id": "FR02-046",
+      "title": "Gửi body JSON với Content-Type text/plain",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "User seed hoạt động. Request gửi thông tin đúng, chỉ thay Content-Type.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "body": {
+          "email": "{{seedUserEmail}}",
+          "password": "{{seedUserPassword}}"
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          415
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-014 chấp nhận 400 hoặc 415 cho Content-Type khác JSON. Giữ nguyên cặp thông tin đúng để cô lập media type."
+    },
+    {
+      "id": "FR02-047",
+      "title": "Body login hợp lệ có trường note thừa",
+      "techniques": [
+        "DOMAIN",
+        "SCHEMA"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{seedUserEmail}}",
+          "password": "{{seedUserPassword}}",
+          "note": "HW06 harmless fixture"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "API specification §1.2, commit 85af3ba",
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "P-014 chốt bỏ qua trường thừa vô hại."
+    },
+    {
+      "id": "FR02-048",
+      "title": "Vai trò User bất biến khi có trường role thừa",
+      "techniques": [
+        "SECURITY",
+        "SCHEMA"
+      ],
+      "preconditions": [
+        "Backend HW06 sạch. Giữ nguyên cấu hình và dùng môi trường thử cô lập."
+      ],
+      "steps": {
+        "before": [],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{seedUserEmail}}",
+          "password": "{{seedUserPassword}}",
+          "role": "guest"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200",
+        "assertions": [
+          {
+            "id": "kept-role",
+            "op": "equals",
+            "path": [
+              "user",
+              "role"
+            ],
+            "value": "user"
+          }
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "SEC-03 và SEC-06 · bất biến quyền trả về"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "CSV"
+      },
+      "knownBug": null,
+      "oracleReason": "Dùng nhãn không cấp đặc quyền làm trường thừa xung đột. Role từ tài khoản fixture vẫn là user."
+    },
+    {
+      "id": "FR02-049",
+      "title": "Hai lần sai rồi đăng nhập đúng",
+      "techniques": [
+        "STATE"
+      ],
+      "preconditions": [
+        "Cấp fr02St01Local duy nhất cho fixture. Không restart backend giữa các request.",
+        "Chạy request tuần tự và giữ nguyên thông tin fixture.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St01Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St01Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St01Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St01Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St01Local}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-050",
+      "title": "Sai lần thứ ba kích hoạt khóa, sau đó thử đúng",
+      "techniques": [
+        "STATE"
+      ],
+      "preconditions": [
+        "Cấp fr02St02Local duy nhất cho fixture. Không restart backend giữa các request.",
+        "Đo từ response sai lần 3, gửi sau 2–5 giây và hoàn tất trước t3-send + 27 giây.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St02Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St02Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St02Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St02Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St02Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": [
+                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+              ]
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St02Local}}@example.test",
+          "password": "Testr9!A"
+        },
+        "delayMsBefore": 2000
+      },
+      "expected": {
+        "status": [
+          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-051",
+      "title": "Đăng nhập đúng ở phía trước mốc hết khóa",
+      "techniques": [
+        "STATE",
+        "BVA"
+      ],
+      "preconditions": [
+        "Cấp fr02St03Local duy nhất cho fixture. Không restart backend giữa các request.",
+        "Gửi đúng sau 24–25 giây từ response sai lần 3 và hoàn tất trước t3-send + 27 giây. Nếu lỡ cửa sổ, ghi chưa kết luận.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St03Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St03Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St03Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St03Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St03Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": [
+                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+              ]
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St03Local}}@example.test",
+          "password": "Testr9!A"
+        },
+        "delayMsBefore": 24000
+      },
+      "expected": {
+        "status": [
+          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-052",
+      "title": "Đăng nhập đúng sau khi hết cửa sổ khóa",
+      "techniques": [
+        "STATE",
+        "BVA"
+      ],
+      "preconditions": [
+        "Cấp fr02St04Local duy nhất cho fixture. Không restart backend giữa các request.",
+        "Giữ yên tài khoản rồi gửi request ở mốc 33–35 giây sau response sai lần 3. Ghi khoảng thời gian đo được.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St04Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St04Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St04Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St04Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St04Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": [
+                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+              ]
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St04Local}}@example.test",
+          "password": "Testr9!A"
+        },
+        "delayMsBefore": 33000
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-053",
+      "title": "Đăng nhập đúng xen giữa hai chuỗi sai",
+      "techniques": [
+        "STATE"
+      ],
+      "preconditions": [
+        "Cấp fr02St05Local duy nhất cho fixture. Không restart backend giữa các request.",
+        "Chạy request tuần tự và giữ nguyên thông tin fixture.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "correct-between",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "next-wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "next-wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St05Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St05Local}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-054",
+      "title": "B đăng nhập được trong khi A đang khóa",
+      "techniques": [
+        "STATE"
+      ],
+      "preconditions": [
+        "Cấp fr02St06ALocal và fr02St06BLocal mới, khác nhau. Hoàn tất lượt đúng của A và B trong cửa sổ khóa của A.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St06ALocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "register-b",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St06BLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "baseline-a",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06ALocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "baseline-b",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06BLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          },
+          {
+            "id": "wrong-a-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06ALocal}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-b-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06BLocal}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-a-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06ALocal}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-b-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06BLocal}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-a-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06ALocal}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": [
+                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+              ]
+            }
+          },
+          {
+            "id": "valid-b-while-a-locked",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St06BLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            }
+          }
+        ],
+        "after": []
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St06ALocal}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": [
+          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-013 · Oracle login đã duyệt",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR02-055",
+      "title": "JWT đã cấp vẫn dùng được khi tài khoản bị khóa",
+      "techniques": [
+        "STATE",
+        "SECURITY",
+        "SCHEMA"
+      ],
+      "preconditions": [
+        "Cấp fr02St07Local duy nhất. Xác nhận lần login đúng trả 4xx và vắng token trước khi kết luận về JWT cũ.",
+        "Dùng đúng JWT đã cấp trước khóa. Kiểm profile trước và trong khóa có id/email trùng user của login, ở cấp ngoài hoặc dưới user.",
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json.",
+        "Điểm kiểm response khi chạy: body từ chối của users/me vắng hồ sơ, kiểm không có email và id."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02St07Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          },
+          {
+            "id": "issue-token",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St07Local}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "login-200"
+            },
+            "capture": {
+              "case_fr02_token": [
+                "token"
+              ],
+              "case_fr02_id": [
+                "user",
+                "id"
+              ],
+              "case_fr02_email": [
+                "user",
+                "email"
+              ]
+            }
+          },
+          {
+            "id": "profile-before-lock",
+            "request": {
+              "method": "GET",
+              "path": "/api/users/me",
+              "bearerVariable": "case_fr02_token"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "users-me-200"
+            }
+          },
+          {
+            "id": "profile-no-bearer",
+            "request": {
+              "method": "GET",
+              "path": "/api/users/me"
+            },
+            "expected": {
+              "status": [
+                401,
+                403
+              ]
+            }
+          },
+          {
+            "id": "wrong-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St07Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-second",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St07Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401
+            }
+          },
+          {
+            "id": "wrong-third",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{fr02St07Local}}@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": [
+                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "profile-while-locked",
+            "request": {
+              "method": "GET",
+              "path": "/api/users/me",
+              "bearerVariable": "case_fr02_token"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "users-me-200"
+            }
+          }
+        ]
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02St07Local}}@example.test",
+          "password": "Testr9!A"
+        },
+        "delayMsBefore": 2000
+      },
+      "expected": {
+        "status": [
+          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
+          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
+          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
+          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
+          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
+          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
+          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
+          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
+          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-014",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "FR-02, README.md dòng 38–44, commit 85af3ba",
+        "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
+        "P-017 · Users/me chấp nhận hồ sơ cấp ngoài hoặc dưới user, và thiếu Bearer: 401/403, vắng hồ sơ",
+        "SPEC §2.1, SEC-02 và P-017 · Users/me là endpoint quan sát",
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "P-015 chốt JWT cũ vẫn dùng được. P-017 chốt trường hợp không có Bearer bị từ chối 401/403 và vắng hồ sơ."
+    },
+    {
+      "id": "FR02-056",
+      "title": "Users/me từ chối giá trị Bearer sai cấu trúc",
+      "techniques": [
+        "SECURITY"
+      ],
+      "preconditions": [
+        "Cấp fr02MalformedLocal chưa dùng. fr02MalformedBearer là chuỗi văn bản thử không có cấu trúc JWT.",
+        "Điểm kiểm response khi chạy: body từ chối của users/me vắng hồ sơ, kiểm không có email và id."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "register-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/register",
+              "body": {
+                "name": "HW06 FR02 fixture",
+                "email": "{{fr02MalformedLocal}}@example.test",
+                "password": "Testr9!A"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "register-200"
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "profile-malformed-bearer",
+            "request": {
+              "method": "GET",
+              "path": "/api/users/me",
+              "bearerVariable": "fr02MalformedBearer"
+            },
+            "expected": {
+              "status": [
+                401,
+                403
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "body": {
+          "email": "{{fr02MalformedLocal}}@example.test",
+          "password": "Testr9!A"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "login-200"
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-012",
+        "P-013",
+        "P-015",
+        "P-016",
+        "P-017"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-016 · JWT không hợp lệ: 401/403, vắng hồ sơ",
+        "SPEC §2.1, SEC-02 và P-017 · Users/me là endpoint quan sát"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": null,
+        "revision": null
+      },
+      "status": "DRAFT",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null,
+      "oracleReason": "Case có login làm đối chứng fixture, sau đó users/me nhận một giá trị văn bản không có cấu trúc JWT. P-016 chốt 401/403."
+    }
+  ]
+}

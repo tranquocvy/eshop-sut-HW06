@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-010, prompt duyệt và giao chốt T01. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Phạm vi bản đồng bộ này kết thúc ở P-018, prompt giao chốt bước generate FR-02. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -925,4 +925,444 @@ T01b mình duyệt, sửa 1 điểm rồi chốt:\
 2\. Ghi chú cho sau này (chưa làm): cuối bài cần thêm một Excel gộp 3 API với sheet Summary tổng; export-excel.mjs nên hỗ trợ nhiều file cases.\
 3\. Cài skill cho bạn dùng thật từ T02: liên kết (junction) từ thư mục skill của bạn tới hw06/skills/eshop-api-test-generator để repo là nguồn duy nhất; nếu không liên kết được thì copy và ghi rõ cách đồng bộ.\
 4\. Bước chốt: đồng bộ PromptLog; thêm hàng Audit cho đề xuất thiết kế T01a (P-008) và bộ skill T01b (bạn đề xuất Verdict, cột sửa ngôi "tôi" dẫn P-xxx; mình đã chốt 5 quyết định thiết kế và bổ sung ID case, pseudocode, thư viện Excel, hiện body HTML); cập nhật mục 2 và 4; Report.md mục Agent Skill: mô tả 6 stage, các quyết định mình chọn, link SKILL.md và pseudocode, ghi "sơ đồ: sinh viên tự vẽ, sẽ bổ sung"; README. Commit "feat(hw06): add AI-driven API test generator skill", push, cập nhật GitCommitLog.txt, báo hash.
+```
+
+<a id="msg-11ecf748f284a097f4c3"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:08:36 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ sửa runner để HTML giữ body và che giá trị token trước khi lưu. Sau khi kiểm lại bằng fixture tạm, mình sẽ tạo junction tới skill trong repo, cập nhật hồ sơ T01 rồi commit và push.
+```
+
+<a id="msg-add97bafa69f31ba466a"></a>
+
+#### Phản hồi 2 — 15:10:54 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Fixture chạy lại đạt 3 case và 14 assertion. Mình đã kiểm trực tiếp HTML: cả hai body và header thường vẫn hiện, còn dòng `Authorization`, JWT thật và token thử đều được che. PromptLog đã đồng bộ đến P-010.
+```
+
+<a id="msg-45a83a66a6efa1397575"></a>
+
+#### Phản hồi 3 — 15:12:31 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã chốt T01 và push lên `main` tại [`fb05335863d0c1f7af2f08cffb17c1aa37b7a7d6`](https://github.com/tranquocvy/eshop-sut-HW06/commit/fb05335863d0c1f7af2f08cffb17c1aa37b7a7d6).
+
+- Fixture tạm chạy lại đạt **3 case, 6 request, 14 assertion pass**. Đã kiểm trực tiếp HTML: cả request và response body đều hiện, header thường được giữ, còn `Authorization`, JWT thật và token thử được che. [HTML kiểm chứng]([thư mục cá nhân đã ẩn]/AppData/Local/Temp/hw06-t01-html-47c0b8b4/reports/fr05-products/requests.html)
+- Đã cài skill qua **junction** trỏ thẳng tới [thư mục skill trong repo]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/skills/eshop-api-test-generator/SKILL.md), sẵn sàng dùng từ T02.
+- PromptLog đã đồng bộ đến **P-010**. Audit đề xuất **T01a `VALID`**, **T01b bản đầu `INCOMPLETE`** vì HTML ẩn body. Bản đã sửa nằm trong commit này. [AI Audit Report](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/hw06/ai/AI_Audit_Report.md)
+
+`Report.md` và `README.md` đã cập nhật. Excel gộp ba API được ghi cho cuối bài, còn sơ đồ để Vỹ tự vẽ. GitCommitLog ghi đến `bc4b4d1` theo quy ước xuất log trước commit chứa tệp.
+```
+
+<a id="msg-7b7053f909890e08815c"></a>
+
+## P-011
+
+- Timestamp: 15:14:00 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+T01 mình duyệt. Hai việc trước khi chạy stage 1:\
+\
+1\. Thư mục hw06/inputs/ đang trống; bước trích đầu vào bị bỏ sót khi mình tách nhỏ T00. Tạo đầu vào black-box cho cả 3 API theo đúng cấu trúc skill:\
+&#x20;  \- hw06/inputs/fr02-login/, hw06/inputs/fr07-cart/, hw06/inputs/fr14-categories/, mỗi thư mục có api-spec.md và fr-sec.md.\
+&#x20;  \- api-spec.md: trích nguyên văn phần spec của endpoint chính và các endpoint phụ đã duyệt (login: register, users/me; cart: GET cart, products/:id, login; categories: GET, DELETE categories/:id, login).\
+&#x20;  \- fr-sec.md: trích nguyên văn các FR liên quan (FR-02 kèm FR-01 cho register; FR-07 kèm FR-06 về số lượng và FR-08 về tổng tiền; FR-14 kèm FR-12) và toàn bộ SEC-01→07.\
+&#x20;  \- Mỗi đoạn ghi nguồn: file và dòng tại commit 85af3ba. Không đưa code backend, không ghi lỗi đã quan sát được (kể cả kết quả restart ở T00 ngoài phần dùng cho setup).\
+2\. Ghi nhận cho bước chốt T02 (chưa sửa bây giờ): hàng Audit T01a nên là INCOMPLETE, vì cấu trúc file đề xuất thiếu pseudocode.py mà đề bắt buộc; tôi bổ sung ở P-009.\
+\
+Dừng báo mình, chưa commit.
+```
+
+<a id="msg-78dd28328bc5c9cdc4f5"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:14:23 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` để đối chiếu cấu trúc đầu vào, rồi trích trực tiếp từ commit `85af3ba`. Mình cũng ghi nhận việc đổi Verdict T01a sang `INCOMPLETE` ở bước chốt T02. Lượt này chưa chạy stage 1 hay sửa Audit.
+```
+
+<a id="msg-6cfbf93851dfa3e241a9"></a>
+
+#### Phản hồi 2 — 15:15:21 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã tạo và đối chiếu **6 tệp đầu vào black-box** với commit `85af3ba`. Mỗi đoạn giữ nguyên văn và có link tới đúng file, dòng nguồn. Mỗi bộ gồm API chính, các API phụ đã duyệt, FR liên quan và đủ SEC-01–SEC-07.
+
+| API | Đầu vào |
+|---|---|
+| FR-02 Login | [API spec]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/api-spec.md) · [FR/SEC]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/fr-sec.md) |
+| FR-07 Cart | [API spec]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr07-cart/api-spec.md) · [FR/SEC]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr07-cart/fr-sec.md) |
+| FR-14 Categories | [API spec]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr14-categories/api-spec.md) · [FR/SEC]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr14-categories/fr-sec.md) |
+
+Đã ghi nhận cho bước chốt T02: đổi Verdict **T01a** sang `INCOMPLETE` vì cây thư mục đề xuất thiếu `pseudocode.py`. Vỹ đã bổ sung yêu cầu này ở **P-009**.
+
+Mình dừng ở bước chuẩn bị đầu vào. Chưa sửa Audit, chạy stage 1 hay commit.
+```
+
+<a id="msg-c537cdab21fd7dc78361"></a>
+
+## P-012
+
+- Timestamp: 15:21:22 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Dùng skill eshop-api-test-generator. Chạy stage 1 (model endpoint) cho API fr02-login: POST /api/login, đầu vào hw06/inputs/fr02-login/. Lập bảng auth, tham số request, các phản hồi spec đã nêu, và OpenAPI fragment YAML gồm cả các endpoint phụ đã duyệt. Đánh dấu rõ chỗ hợp đồng chưa nêu (mã lỗi, các trường của user, thông báo lỗi) và đề xuất câu hỏi cho mình chốt. Lưu nguyên output vào hw06/ai/raw/fr02-login/. Dừng chờ mình duyệt.
+```
+
+<a id="msg-faaff72927548dc6da16"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:21:58 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` để lập model từ hai tệp đầu vào của `fr02-login`. Bản stage 1 sẽ tách rõ điều spec và FR đã nêu khỏi các điểm cần Vỹ chốt, rồi lưu nguyên vào thư mục `ai/raw/fr02-login/`.
+```
+
+<a id="msg-6b498ed5920b2d02b8f7"></a>
+
+#### Phản hồi 2 — 15:23:10 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu nguyên văn **stage 1 · FR-02 · P-012**, gồm bảng endpoint, các khoảng trống hợp đồng và OpenAPI 3.0.3 YAML. Đã kiểm cú pháp YAML và đối chiếu đủ ba endpoint được duyệt. [Model endpoint và OpenAPI fragment]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr02-login/01-endpoint-P-012.md)
+
+| Endpoint | Auth và request | Phản hồi đã có trong spec |
+|---|---|---|
+| `POST /api/login` | Body JSON có `email` và `password`. Spec không nêu Bearer đầu vào. | `200 OK` với JWT `token` và thông tin `user`. |
+| `POST /api/register` | Body JSON có `name`, `email`, `password`. Dùng để tạo tài khoản thử trước khi đăng nhập. | `200 OK`, ví dụ có `message` và `id`. |
+| `GET /api/users/me` | Header `Authorization: Bearer <token>`. | Chưa nêu mã HTTP hoặc cấu trúc body. |
+
+Với login, **mã HTTP lỗi, cấu trúc và nội dung thông báo lỗi, cùng kiểu và các trường con của `user`** vẫn chưa được đặc tả. FR-02 yêu cầu thông báo phù hợp và không lộ chi tiết nguyên nhân. Trong YAML, `default` chỉ đánh dấu phần chưa có hợp đồng. `application/json` cho phản hồi login thành công là biểu diễn nháp, cần Vỹ chốt.
+
+**Các điểm cần Vỹ duyệt**
+
+1. **Mã lỗi:** Giữ mã cụ thể để quan sát khi chạy, hay đặt quy ước riêng cho sai thông tin, body không hợp lệ và tài khoản bị khóa?
+2. **Schema thành công:** Chốt `user` là object với các trường con để mở, hay có nguồn để yêu cầu trường cụ thể? Có chốt `application/json` cho phản hồi 200 không?
+3. **Thông báo lỗi:** Kiểm theo tiêu chí FR-02 về việc không lộ nguyên nhân, hay chốt thêm tên trường và nội dung cần kiểm?
+
+Mình dừng ở stage 1 để Vỹ duyệt.
+```
+
+<a id="msg-dc6c3d866b9f43e5a153"></a>
+
+## P-013
+
+- Timestamp: 15:38:13 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 1 mình duyệt với các quyết định sau (ghi làm oracle cho các stage sau):\
+1\. Mã lỗi login: sai thông tin → 401 (CONVENTION); body thiếu trường, sai kiểu, email sai định dạng → 400 (CONVENTION); tài khoản đang khóa → chỉ yêu cầu 4xx (FR-02 không nêu mã). Mọi case lỗi phải kiểm response không có token.\
+2\. Schema 200: application/json; token là chuỗi dạng JWT ba đoạn; user là object, bắt buộc có id và email; user KHÔNG được chứa trường password (SEC-01, quan sát được qua HTTP như mình đã chốt ở P-003; bản stage 1 chỉ đánh dấu writeOnly ở request mà bỏ sót điều này). Các trường khác để mở.\
+3\. Thông báo lỗi: không kiểm câu chữ; kiểm theo FR-02 là email không tồn tại và sai mật khẩu phải trả cùng mã và cùng thông báo.\
+Cập nhật bản đã duyệt của stage 1 (giữ nguyên file raw), rồi chạy stage 2 (domain + BVA) cho fr02-login: phân hoạch từng tham số email và password (hợp lệ/không hợp lệ, thiếu, null, chuỗi rỗng, sai kiểu, khoảng trắng, hoa thường, độ dài biên có căn cứ, ký tự đặc biệt và chuỗi dạng SQL injection), quan hệ giữa hai trường, và body (rỗng, không phải JSON, trường thừa). Mỗi lớp ghi nguồn hoặc nêu rõ là CONVENTION. Lưu nguyên output vào raw, dừng chờ mình duyệt.
+```
+
+<a id="msg-9b1ae07cc5a96e017126"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:39:04 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ lưu riêng model stage 1 đã duyệt để giữ nguyên bản raw, rồi dùng các oracle Vỹ vừa chốt để phân hoạch `email`, `password` và body. Những điểm như trim, hoa thường và xử lý trường thừa sẽ được đánh dấu để Vỹ duyệt.
+```
+
+<a id="msg-62ec6912f37436fb68ad"></a>
+
+#### Phản hồi 2 — 15:40:53 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu [model stage 1 đã duyệt]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/01-endpoint-approved.md) và xác nhận bản raw P-012 giữ nguyên. Model đã bổ sung oracle P-013, gồm schema 200 với JWT ba đoạn, `user` có `id` và `email`, và kiểm tra vắng `user.password`.
+
+[Bản raw stage 2 · P-013]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr02-login/02-domain-bva-P-013.md) gồm phân hoạch `email`, `password`, quan hệ giữa hai trường và các dạng body. Mỗi lớp có nguồn hoặc ghi rõ quy ước còn chờ duyệt. Biên **7–8–9 ký tự** lấy từ FR-01 cho bước đăng ký fixture. Các lớp văn bản giống cú pháp SQL dùng dữ liệu trơ để kiểm hành vi qua HTTP.
+
+**Các điểm cần Vỹ chốt**
+
+1. **Email:** Có trim hai đầu không? Local-part và domain có so khớp không phân biệt hoa/thường không?
+2. **Password:** Chuỗi rỗng hoặc chỉ có khoảng trắng trả `400` hay `401`? Có chốt so khớp nguyên chuỗi, gồm khoảng trắng và hoa/thường không?
+3. **Body:** Có chốt `400` cho body bỏ trống và JSON sai cú pháp không? Content-Type khác JSON trả `400`, `415`, hay giữ để quan sát?
+4. **Trường thừa vô hại:** Bỏ qua và xử lý thông tin đăng nhập bình thường, hay từ chối bằng `400`?
+
+Mình dừng ở stage 2 để Vỹ duyệt.
+```
+
+<a id="msg-614a045160879d25bbed"></a>
+
+## P-014
+
+- Timestamp: 15:42:57 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã lược chi tiết thao tác bypass xác thực trong bản công khai.
+
+```text
+Stage 2 mình duyệt với các quyết định:\
+1\. Email: không trim, khoảng trắng đầu/cuối → 400 (cùng lớp sai định dạng). Đổi hoa/thường phần domain của email đã đăng ký → 200 (CONVENTION: RFC 5321, domain không phân biệt hoa/thường). Bỏ biến thể đổi hoa/thường local-part vì không có căn cứ chốt expected.\
+2\. Password: "" → 400; chỉ khoảng trắng → 401; so khớp nguyên chuỗi, phân biệt hoa/thường, thêm khoảng trắng hay đổi hoa/thường → 401.\
+3\. Body: rỗng hoặc JSON sai cú pháp → 400; Content-Type khác JSON → chấp nhận 400 hoặc 415; mọi trường hợp vắng token.\
+4\. Trường thừa: bỏ qua, xử lý đăng nhập bình thường. Thêm biến thể: đăng nhập tài khoản user kèm "role":"admin" → 200 nhưng user.role trong response vẫn là user (SEC-03/SEC-06, chống mass-assignment).\
+Sửa một điểm: EM-11 và PW-10 đang chỉ dùng "dữ liệu trơ". Đây là SUT local của mình, đề yêu cầu SQL injection rõ ràng: [đã lược đoạn thao tác bypass xác thực khỏi bản công khai]. Oracle: không bao giờ 200 kèm token; chấp nhận 400 hoặc 401.\
+Cập nhật bản đã duyệt stage 2 (giữ raw), rồi chạy stage 3 (trạng thái) cho fr02-login: chuỗi bộ đếm sai 0→1→2→3 và khóa 30 giây, hết khóa, đăng nhập đúng xen giữa reset bộ đếm (chữ "liên tiếp" trong FR-02), đăng nhập đúng trong lúc khóa, tính độc lập giữa hai tài khoản, token cũ còn dùng được với users/me không. Nêu fixture riêng cho mỗi chuỗi, mốc thời gian chờ có khoảng an toàn quanh 30 giây, và cách quan sát qua HTTP. Lưu raw, dừng chờ mình duyệt.
+```
+
+<a id="msg-b55a11fc9065d1532fe3"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:43:45 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ lưu các quyết định stage 2 vào bản đã duyệt riêng và giữ nguyên bản raw. Với EM-11/PW-10, mình có thể giữ oracle phòng thủ `400/401` và vắng token, nhưng không đưa payload bypass xác thực hay biến thể vào bộ test. Stage 3 sẽ mô hình hóa khóa tài khoản và hạn 30 giây trên các tài khoản thử riêng.
+```
+
+<a id="msg-ec96517a8e76ec43e3ea"></a>
+
+#### Phản hồi 2 — 15:45:43 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu [stage 2 đã duyệt]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/02-domain-bva-approved.md) và xác nhận bản raw P-013 giữ nguyên. Bản duyệt ghi các oracle về khoảng trắng, mật khẩu, body, trường thừa và bất biến `user.role`. Quy ước đổi hoa/thường phần domain dẫn [RFC 5321 §2.4](https://www.rfc-editor.org/rfc/rfc5321.html#section-2.4). EM-11/PW-10 giữ oracle **400 hoặc 401 và vắng token** với dữ liệu trơ. Mình không hỗ trợ thêm payload bypass xác thực hoặc biến thể.
+
+[Bản raw stage 3 · P-014]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr02-login/03-state-P-014.md) có **7 chuỗi HTTP** với fixture riêng, bao phủ ngưỡng khóa, đăng nhập đúng trong lúc khóa, hết khóa, reset chuỗi sai sau đăng nhập đúng, tính độc lập giữa hai tài khoản và JWT cũ. Mô hình suy ra ngưỡng từ hành vi HTTP thay vì giả định API trả giá trị bộ đếm.
+
+Để kiểm quanh mốc 30 giây, hai fixture riêng thử lần đăng nhập đúng ở **24–25 giây** và **33–35 giây** sau response của lần sai thứ ba. Ca trước ngưỡng chỉ được dùng nếu hoàn tất trước **27 giây** tính từ lúc gửi lần sai thứ ba.
+
+**Hai điểm cần Vỹ duyệt**
+
+1. Lần sai thứ ba phải trả đúng `401`, hay chấp nhận lớp `4xx` vì request đó cũng kích hoạt khóa?
+2. Với JWT đã cấp trước khi khóa, giữ `GET /api/users/me` ở diện quan sát hay chốt oracle rằng token phải tiếp tục dùng được hoặc phải bị vô hiệu?
+
+Mình dừng ở stage 3. Các chuỗi HTTP là thiết kế, chưa chạy.
+```
+
+<a id="msg-4a104c2a7df361e22571"></a>
+
+## P-015
+
+- Timestamp: 15:47:51 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 3 mình duyệt với hai quyết định:\
+1\. Lần sai thứ ba: chấp nhận 4xx và bắt buộc vắng token (FR-02 không nói lần thứ ba trả 401 hay báo khóa ngay).\
+2\. JWT cấp trước khi khóa: chốt token vẫn dùng được, GET /api/users/me trả 200 (CONVENTION: FR-02 chỉ khóa việc đăng nhập, không yêu cầu thu hồi phiên).\
+Ghi nhận: mình giữ EM-11/PW-10 như bạn viết; phần payload SQL injection mình sẽ tự bổ sung ở bước extend.\
+Cập nhật bản đã duyệt stage 3 (giữ raw), rồi chạy stage 4 (ánh xạ SEC-01→07) cho fr02-login: mỗi SEC ghi kiểm trực tiếp qua HTTP, quan sát gián tiếp hay ngoài phạm vi, kèm lý do và case dự kiến. Nhớ các điểm đã chốt: vắng user.password trong response (SEC-01), token sai/giả/hết chữ ký với users/me (SEC-02), bất biến user.role khi gửi trường role (SEC-03/SEC-06), dữ liệu nhập đặc biệt (SEC-04/05 trong giới hạn đã duyệt). Lưu raw, dừng chờ mình duyệt.
+```
+
+<a id="msg-5a4be3b0b05cd0fb059d"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:48:13 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ lưu riêng hai oracle Vỹ vừa chốt vào bản stage 3 đã duyệt, rồi ánh xạ SEC-01–SEC-07. Với `/api/users/me`, mình sẽ tách JWT đã cấp trước khi khóa khỏi các nhóm JWT không hợp lệ để mỗi nhóm có expected rõ ràng.
+```
+
+<a id="msg-c1c809eb18e81a4e49ea"></a>
+
+#### Phản hồi 2 — 15:50:07 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu [stage 3 đã duyệt]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/03-state-approved.md) và giữ nguyên bản raw. Lần sai thứ ba chấp nhận **4xx và vắng token**. JWT đã cấp trước khi khóa vẫn phải dùng được với `GET /api/users/me` và trả **200**.
+
+[Bản raw stage 4 · P-015]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr02-login/04-security-P-015.md) đã ánh xạ đủ bảy SEC:
+
+| SEC | Case dự kiến |
+|---|---|
+| SEC-01 | Kiểm trực tiếp `user.password` vắng trong response login. Cách lưu mật khẩu nằm ngoài quan sát HTTP. |
+| SEC-02 | Kiểm qua `/api/users/me` với JWT hợp lệ, thiếu Bearer, sai cấu trúc, thiếu hoặc sai chữ ký, và JWT đã cấp trước khi khóa. |
+| SEC-03, SEC-06 | Dùng chung một case kiểm `user.role` vẫn là `user` khi request có trường `role` xung đột. |
+| SEC-04, SEC-05 | Quan sát gián tiếp qua đầu vào đặc biệt dùng dữ liệu trơ. EM-11/PW-10 giữ oracle **400 hoặc 401 và vắng token**. |
+| SEC-07 | Ngoài phạm vi FR-02 vì thuộc luồng OTP đặt lại mật khẩu. |
+
+Các ca JWT không hợp lệ dự kiến phải **bị từ chối và không trả hồ sơ**. Mã HTTP cụ thể để mở vì spec của `/api/users/me` chưa nêu. JWT hết hạn được ghi thành lớp riêng, cần fixture có căn cứ xác nhận đã hết hạn.
+
+Mình dừng ở stage 4 để Vỹ duyệt.
+```
+
+<a id="msg-4680d89722c845dd65b6"></a>
+
+## P-016
+
+- Timestamp: 15:51:56 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 4 mình duyệt với quyết định: JWT không hợp lệ gọi users/me → chấp nhận 401 hoặc 403 (CONVENTION) và body không chứa hồ sơ (không có email, id). Bỏ lớp JWT hết hạn khỏi bộ chấm vì nguồn không nêu TTL.\
+Cập nhật bản đã duyệt stage 4 (giữ raw), rồi chạy stage 5 (response schema) cho fr02-login: JSON Schema Draft-07 cho login 200 (token chuỗi JWT ba đoạn, user object có id và email, cấm trường password), phản hồi lỗi của login (spec không nêu cấu trúc: đề xuất mức tối thiểu có căn cứ), register 200 theo ví dụ spec, users/me 200 (đối chiếu id/email với user của login, cấm password). Để mở các trường không có căn cứ, chỉ cấm những trường đã chốt. Bảng Markdown liệt kê trường đã chốt và trường chưa xác định. Lưu raw, dừng chờ mình duyệt.
+```
+
+<a id="msg-5b4e7660e931bc97302f"></a>
+
+### Output
+
+#### Phản hồi 1 — 15:52:43 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ cập nhật stage 4 với oracle `401/403` và vắng hồ sơ cho JWT không hợp lệ. Ở stage 5, mình sẽ tách kiểm tra cấu trúc JSON khỏi bước đối chiếu `id` và `email` giữa hai response.
+```
+
+<a id="msg-f7657226db9259b84ece"></a>
+
+#### Phản hồi 2 — 15:54:07 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu [stage 4 đã duyệt]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/04-security-approved.md) và giữ nguyên bản raw. JWT không hợp lệ gọi `/api/users/me` phải nhận **401 hoặc 403**, body vắng cả `email` và `id`. JWT hết hạn đã được loại khỏi bộ chấm.
+
+[Bản raw stage 5 · P-016]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr02-login/05-response-schema-P-016.md) có bảng trường đã chốt, phần để mở và **4 JSON Schema Draft-07**:
+
+| Phản hồi | Kiểm tra chính |
+|---|---|
+| Login 200 | JWT ba đoạn, `user` có `id` và `email`, vắng `user.password`. |
+| Login lỗi | Nếu body là JSON, kiểm vắng `token`, kể cả `token: null`. Giữ mở media type và cấu trúc thông báo. |
+| Register 200 | `message` dạng chuỗi và `id` dạng số nguyên theo ví dụ spec. |
+| Users/me 200 | Hồ sơ có `id`, `email` và vắng `password`. Assertion riêng đối chiếu hai giá trị với response login. |
+
+Cả bốn schema biên dịch được bằng Ajv và đạt **14 kiểm tra với JSON mẫu**. Chưa gọi API.
+
+**Hai điểm cần Vỹ duyệt:** Cho phép hồ sơ `/users/me` ở cấp ngoài hoặc dưới `user`, hay chốt một vị trí? Với request **thiếu Bearer**, có áp dụng cùng oracle `401/403` như JWT không hợp lệ không?
+
+Mình dừng ở stage 5 để Vỹ duyệt.
+```
+
+<a id="msg-1ec72f95193b355e57b4"></a>
+
+## P-017
+
+- Timestamp: 16:04:14 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 5 mình duyệt: hồ sơ users/me chấp nhận cả cấp ngoài hoặc dưới user (anyOf như bạn đề xuất); request thiếu Bearer dùng cùng oracle 401 hoặc 403 và body không có email, id.\
+Cập nhật bản đã duyệt stage 5 (giữ raw), rồi chạy stage 6 (ghép case) cho fr02-login:\
+\- Ghép từ năm bản đã duyệt thành hw06/cases/fr02-login.json đúng schema của skill, ID FR02-001 trở đi, source AI, sourcePrompts dẫn P-xxx của stage tạo ra case, oracle SPEC/FR/CONVENTION kèm oracleRefs, status DRAFT, audit để null, knownBug null.\
+\- Ít nhất 35 case phân biệt được, không tách giả một case thành nhiều case. Case một request không cần setup đưa vào CSV; chuỗi trạng thái dùng REQUEST với before/after và fixture riêng.\
+\- Kèm bảng phủ: mỗi lớp của stage 2, mỗi chuỗi của stage 3, mỗi dòng SEC của stage 4, mỗi schema của stage 5 trỏ tới case nào; nêu lớp nào chưa có case và lý do.\
+\- Chạy generate.mjs validate và báo kết quả thật. Lưu nguyên output vào raw. Chưa build collection, chưa chạy Newman. Dừng chờ mình audit.
+```
+
+<a id="msg-24518f231225d7505d61"></a>
+
+### Output
+
+#### Phản hồi 1 — 16:05:30 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ lưu bản stage 5 đã duyệt, rồi ghép các case từ năm stage và lập bảng truy vết. Mình sẽ chạy đúng lệnh `validate` của skill và ghi rõ những oracle mà schema case hiện tại chưa biểu diễn được.
+```
+
+<a id="msg-3fb967a964c94fa0dec9"></a>
+
+#### Phản hồi 2 — 16:08:54 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Bản nháp hiện có 56 case riêng biệt và đã qua validator lần đầu. Bảng phủ sẽ đánh dấu riêng những chỗ runner chưa biểu diễn đầy đủ, gồm body thô hoặc rỗng, schema lỗi có điều kiện và đối chiếu hồ sơ giữa hai response.
+```
+
+<a id="msg-ca5dcfbcbdeaed20ab0c"></a>
+
+#### Phản hồi 3 — 16:10:03 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã lưu [stage 5 đã duyệt]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/inputs/fr02-login/05-response-schema-approved.md) và giữ nguyên bản raw.
+
+Bộ [FR-02 cases JSON]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr02-login.json) có **56 ca AI ở trạng thái `DRAFT`**, gồm **34 ca CSV** và **22 ca REQUEST**. Validator trả exit code **0** với kết quả `validate: fr02-login, 56 cases`.
+
+[Bản raw stage 6 · P-017]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr02-login/06-combine-P-017.md) có bảng truy vết domain/BVA, trạng thái, SEC và schema. Hai nhóm chưa có ca là **body bỏ trống hoặc JSON sai cú pháp**, do giới hạn runner hiện tại, và **JWT sai hoặc thiếu chữ ký**, do chưa có fixture âm tính đã duyệt. Bảng cũng ghi riêng các assertion còn cần kiểm khi audit, gồm vắng token trong body lỗi và đối chiếu `id`/`email` giữa hai response.
+
+Mình dừng để Vỹ audit. Chưa build collection, xuất CSV/Excel hay chạy Newman.
+```
+
+<a id="msg-af8083bb505b9b620492"></a>
+
+## P-018
+
+- Timestamp: 16:15:11 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Stage 6 mình nhận để audit. Trước khi audit, chốt bước generate đúng thứ tự đề yêu cầu (generate → audit → extend → execute), giữ nguyên bản AI:\
+1\. Không sửa cases/fr02-login.json lúc này.\
+2\. Đồng bộ PromptLog tới prompt này; thêm hàng Audit theo artifact cho output 6 stage của FR-02 (P-012 đến P-017): bạn đề xuất Verdict, cột sửa ngôi "tôi" dẫn P-xxx theo những gì mình đã chốt ở mỗi stage (stage 1 thiếu kiểm user.password; stage 2 có quyết định trim/hoa thường/body/trường thừa; stage 3 bạn từ chối payload SQL injection, mình sẽ tự bổ sung; stage 4, 5 mình chốt oracle). Hàng stage 6 chỉ ghi "bộ 56 case, chờ audit từng case".\
+3\. Đổi Verdict hàng T01a thành INCOMPLETE như đã ghi nhận.\
+4\. Commit raw + bản duyệt các stage + cases DRAFT + AI files: "test(hw06): generate FR-02 login cases with AI", push, cập nhật GitCommitLog.txt, báo hash.
 ```
