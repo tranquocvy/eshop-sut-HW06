@@ -1,5 +1,21 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+d6155ab92397d84cb2ebbecb6b870dfacdcd6801
+2026-12-06T21:37:35+07:00
+docs(hw06): add FR-07 client-price tampering bug evidence screenshots
+
+29b7788b40b6021936d597d6ffa5e38703951866
+2026-12-06T21:35:17+07:00
+docs(hw06): add FR-07 no-merge bug evidence screenshots
+
+24f3d3f8805eab7810bac9ad81ab198ec84b2ad8
+2026-12-06T21:32:50+07:00
+docs(hw06): add FR-07 quantity bug evidence screenshots
+
+972a139cf545bc0cc80637d7661c23a01f6020ba
+2026-12-06T21:10:42+07:00
+test(hw06): triage FR-07 cart oracles
+
 ea4bc7d1f4202e25cecd140bc0e2b2bd5e6565c3
 2026-12-06T20:45:07+07:00
 test(hw06): use real SEC-04/05 payloads in FR-07 student cases

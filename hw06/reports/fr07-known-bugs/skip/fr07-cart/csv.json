@@ -1,0 +1,96 @@
+{
+  "apiId": "fr07-cart",
+  "folder": "fr07-cart-csv",
+  "exitCode": 0,
+  "skipKnownBugs": true,
+  "unskipCases": [],
+  "cases": 4,
+  "passedCases": 1,
+  "failedCases": 0,
+  "skippedCases": 3,
+  "passedAssertions": 5,
+  "failedAssertions": 0,
+  "missingAssertions": 0,
+  "skippedAssertions": 3,
+  "skippedIssues": {
+    "#6": 3
+  },
+  "results": [
+    {
+      "caseId": "FR07-006",
+      "mode": "csv",
+      "result": "SKIPPED",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "SKIPPED",
+          "httpStatus": 200,
+          "issue": "#6"
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-007",
+      "mode": "csv",
+      "result": "SKIPPED",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "SKIPPED",
+          "httpStatus": 200,
+          "issue": "#6"
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-008",
+      "mode": "csv",
+      "result": "SKIPPED",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "SKIPPED",
+          "httpStatus": 200,
+          "issue": "#6"
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR07-012",
+      "mode": "csv",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "main:schema-if-json",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        }
+      ]
+    }
+  ]
+}

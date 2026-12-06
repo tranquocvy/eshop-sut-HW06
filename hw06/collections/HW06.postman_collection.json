@@ -21407,7 +21407,7 @@
     },
     {
       "name": "fr07-cart",
-      "description": "HW06 generated fr07-cart sha256=165a37e49322c28b403fa496a5590adc3bc6081aa47d23cd8f8a1eada83ff376",
+      "description": "HW06 generated fr07-cart sha256=dad07248d8322bc7aed329191095cc255c7a63416f4bcf2207ec2a0f23cf80e1",
       "item": [
         {
           "name": "fr07-cart-requests",
@@ -40840,7 +40840,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -41051,7 +41051,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -41258,7 +41258,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -41465,7 +41465,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -41676,7 +41676,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -41883,7 +41883,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-020\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -42094,7 +42094,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -42305,7 +42305,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -42512,7 +42512,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -42719,7 +42719,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -42930,7 +42930,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -43137,7 +43137,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-021\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -43348,7 +43348,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -43559,7 +43559,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -43766,7 +43766,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -43973,7 +43973,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -44184,7 +44184,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -44391,7 +44391,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-022\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -44602,7 +44602,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -44813,7 +44813,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -45020,7 +45020,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -45227,7 +45227,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -45438,7 +45438,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -45645,7 +45645,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-023\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -45856,7 +45856,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -46067,7 +46067,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -46274,7 +46274,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -46481,7 +46481,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -46692,7 +46692,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -46899,7 +46899,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-024\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -53380,7 +53380,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:schema\":\"#6\",\"read-cart-for-post-outcome:success-lines\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -53591,7 +53591,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:schema\":\"#6\",\"read-cart-for-post-outcome:success-lines\":\"#6\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -53798,7 +53798,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:schema\":\"#6\",\"read-cart-for-post-outcome:success-lines\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -54005,7 +54005,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:schema\":\"#6\",\"read-cart-for-post-outcome:success-lines\":\"#6\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -54216,7 +54216,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:schema\":\"#6\",\"read-cart-for-post-outcome:success-lines\":\"#6\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -54423,7 +54423,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-030\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:schema\":\"#6\",\"read-cart-for-post-outcome:success-lines\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -55888,7 +55888,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -56099,7 +56099,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -56306,7 +56306,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -56517,7 +56517,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-b\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-b\", null);",
                       "})();"
                     ]
                   }
@@ -56728,7 +56728,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_b\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-b\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"},\"capture\":{\"case_fr07_token_b\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-b\", null);",
                       "})();"
                     ]
                   }
@@ -56935,7 +56935,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-b\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-b\", null);",
                       "})();"
                     ]
                   }
@@ -57142,7 +57142,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -57349,7 +57349,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_b_id\":[\"id\"],\"case_fr07_b_name\":[\"name\"],\"case_fr07_b_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-b\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"},\"capture\":{\"case_fr07_b_id\":[\"id\"],\"case_fr07_b_name\":[\"name\"],\"case_fr07_b_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-b\", null);",
                       "})();"
                     ]
                   }
@@ -57560,7 +57560,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"add-first-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"add-first-a\", null);",
                       "})();"
                     ]
                   }
@@ -57767,7 +57767,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"first-a-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-first-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"first-a-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}}]},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-first-a\", null);",
                       "})();"
                     ]
                   }
@@ -57978,7 +57978,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", null);",
                       "})();"
                     ]
                   }
@@ -58185,7 +58185,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"merged-a-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":3}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-merged-a\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"merged-a-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":3}}]},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-merged-a\", null);",
                       "})();"
                     ]
                   }
@@ -58396,7 +58396,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"add-distinct-b\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"add-distinct-b\", null);",
                       "})();"
                     ]
                   }
@@ -58603,7 +58603,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"two-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":2},{\"id\":\"a-quantity-equal-three\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":3}},{\"id\":\"b-quantity-equal-one\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_b_id}}\",\"price\":\"{{case_fr07_b_price}}\",\"quantity\":1}},{\"id\":\"one-line-a-by-id\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\"}},{\"id\":\"one-line-b-by-id\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_b_id}}\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-distinct-items\", null);",
+                      "checkResponse({\"id\":\"FR07-032\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"two-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":2},{\"id\":\"a-quantity-equal-three\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":3}},{\"id\":\"b-quantity-equal-one\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_b_id}}\",\"price\":\"{{case_fr07_b_price}}\",\"quantity\":1}},{\"id\":\"one-line-a-by-id\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\"}},{\"id\":\"one-line-b-by-id\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_b_id}}\"}}]},\"knownBugIssues\":{\"read-merged-a:one-line\":\"#7\",\"read-merged-a:merged-a-quantity\":\"#7\",\"read-distinct-items:two-lines\":\"#7\",\"read-distinct-items:a-quantity-equal-three\":\"#7\",\"read-distinct-items:one-line-a-by-id\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-distinct-items\", null);",
                       "})();"
                     ]
                   }
@@ -76147,7 +76147,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -76358,7 +76358,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -76565,7 +76565,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -76772,7 +76772,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -76983,7 +76983,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
                       "})();"
                     ]
                   }
@@ -77190,7 +77190,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"catalog-row\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}}]},\"knownBugIssues\":{},\"capture\":{\"case_fr07_snapshot_name\":[0,\"name\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"snapshot-a\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"catalog-row\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_snapshot_name\":[0,\"name\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"snapshot-a\", null);",
                       "})();"
                     ]
                   }
@@ -77401,7 +77401,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -77608,7 +77608,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":3},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}},{\"id\":\"rejected-catalog-row-unchanged\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1,\"name\":\"{{case_fr07_snapshot_name}}\"},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
+                      "checkResponse({\"id\":\"FR07-040\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"success-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"success-catalog-price-and-quantity\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":3},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}},{\"id\":\"rejected-catalog-row-unchanged\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1,\"name\":\"{{case_fr07_snapshot_name}}\"},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-for-post-outcome:success-lines\":\"#7\",\"read-cart-for-post-outcome:success-catalog-price-and-quantity\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-for-post-outcome\", null);",
                       "})();"
                     ]
                   }
@@ -88687,7 +88687,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -88898,7 +88898,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -89105,7 +89105,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -89312,7 +89312,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -89523,7 +89523,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
                       "})();"
                     ]
                   }
@@ -89734,7 +89734,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", null);",
                       "})();"
                     ]
                   }
@@ -89941,7 +89941,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-merged-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"merged-row-with-catalog-name-and-price\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":2}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-conflicting-merge\", null);",
+                      "checkResponse({\"id\":\"FR07-S01\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-merged-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"merged-row-with-catalog-name-and-price\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":2}}]},\"knownBugIssues\":{\"read-conflicting-merge:one-merged-line\":\"#7\",\"read-conflicting-merge:merged-row-with-catalog-name-and-price\":\"#7\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-conflicting-merge\", null);",
                       "})();"
                     ]
                   }
@@ -90152,7 +90152,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -90363,7 +90363,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -90570,7 +90570,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -90777,7 +90777,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -90988,7 +90988,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
                       "})();"
                     ]
                   }
@@ -91195,7 +91195,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_b_id\":[\"id\"],\"case_fr07_b_name\":[\"name\"],\"case_fr07_b_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-b\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"},\"capture\":{\"case_fr07_b_id\":[\"id\"],\"case_fr07_b_name\":[\"name\"],\"case_fr07_b_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-b\", null);",
                       "})();"
                     ]
                   }
@@ -91402,7 +91402,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-seed-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"catalog-seed-row\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}},{\"id\":\"second-product-is-distinct\",\"op\":\"matchingCount\",\"path\":[],\"value\":0,\"where\":{\"id\":\"{{case_fr07_b_id}}\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"verify-distinct-product-and-seed\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-seed-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"catalog-seed-row\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}},{\"id\":\"second-product-is-distinct\",\"op\":\"matchingCount\",\"path\":[],\"value\":0,\"where\":{\"id\":\"{{case_fr07_b_id}}\"}}]},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"verify-distinct-product-and-seed\", null);",
                       "})();"
                     ]
                   }
@@ -91613,7 +91613,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"},\"capture\":{\"case_fr07_main_status\":\"status\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -91820,7 +91820,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-nonnegative-price-200\",\"assertions\":[{\"id\":\"control-row-unchanged\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}},{\"id\":\"accepted-two-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":2,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"accepted-second-product\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_b_id}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-only-control-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart with nonnegative unit prices\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\",\"minimum\":0},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-after-negative-price\", null);",
+                      "checkResponse({\"id\":\"FR07-S02\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-nonnegative-price-200\",\"assertions\":[{\"id\":\"control-row-unchanged\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}},{\"id\":\"accepted-two-lines\",\"op\":\"lengthEquals\",\"path\":[],\"value\":2,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"accepted-second-product\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_b_id}}\",\"quantity\":1},\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":200}},{\"id\":\"rejected-only-control-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1,\"when\":{\"statusVariable\":\"case_fr07_main_status\",\"status\":\"4xx\"}}]},\"knownBugIssues\":{\"read-cart-after-negative-price:schema\":\"#8\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart with nonnegative unit prices\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\",\"minimum\":0},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"read-cart-after-negative-price\", null);",
                       "})();"
                     ]
                   }
@@ -92031,7 +92031,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"register-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}}, \"register-a\", null);",
                       "})();"
                     ]
                   }
@@ -92242,7 +92242,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"login-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"},\"capture\":{\"case_fr07_token_a\":[\"token\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}}, \"login-a\", null);",
                       "})();"
                     ]
                   }
@@ -92449,7 +92449,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"empty-cart\",\"op\":\"lengthEquals\",\"path\":[],\"value\":0}]},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"empty-a\", null);",
                       "})();"
                     ]
                   }
@@ -92656,7 +92656,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"catalog-fixture-200\"},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"},\"capture\":{\"case_fr07_a_id\":[\"id\"],\"case_fr07_a_name\":[\"name\"],\"case_fr07_a_price\":[\"price\"]}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}}, \"catalog-a\", null);",
                       "})();"
                     ]
                   }
@@ -92867,7 +92867,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-post-200\"},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"seed-cart\", null);",
                       "})();"
                     ]
                   }
@@ -93074,7 +93074,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-seed-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"catalog-seed-row\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}}]},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"verify-quantity-before-merge\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-200\",\"assertions\":[{\"id\":\"one-seed-line\",\"op\":\"lengthEquals\",\"path\":[],\"value\":1},{\"id\":\"catalog-seed-row\",\"op\":\"matchingCount\",\"path\":[],\"value\":1,\"where\":{\"id\":\"{{case_fr07_a_id}}\",\"name\":\"{{case_fr07_a_name}}\",\"price\":\"{{case_fr07_a_price}}\",\"quantity\":1}}]},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}}, \"verify-quantity-before-merge\", null);",
                       "})();"
                     ]
                   }
@@ -93285,7 +93285,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":[200,\"4xx\"],\"schemaRef\":\"cart-post-200\",\"errorSchemaRef\":\"cart-error-json\"},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true}, \"main\", {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}});",
                       "})();"
                     ]
                   }
@@ -93492,7 +93492,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-positive-quantity-200\"},\"knownBugIssues\":{}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart with positive quantities\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\",\"minimum\":1}},\"additionalProperties\":true}}, \"read-cart-after-negative-quantity\", null);",
+                      "checkResponse({\"id\":\"FR07-S03\",\"expected\":{\"status\":200,\"schemaRef\":\"cart-get-positive-quantity-200\"},\"knownBugIssues\":{\"read-cart-after-negative-quantity:schema\":\"#6\"}}, {\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart with positive quantities\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\",\"minimum\":1}},\"additionalProperties\":true}}, \"read-cart-after-negative-quantity\", null);",
                       "})();"
                     ]
                   }
@@ -93708,7 +93708,7 @@
                       "    }",
                       "  }",
                       "}",
-                      "const tests = {\"FR07-006\":{\"id\":\"FR07-006\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{}},\"FR07-007\":{\"id\":\"FR07-007\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{}},\"FR07-008\":{\"id\":\"FR07-008\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{}},\"FR07-012\":{\"id\":\"FR07-012\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{}}};",
+                      "const tests = {\"FR07-006\":{\"id\":\"FR07-006\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{\"main:status\":\"#6\"}},\"FR07-007\":{\"id\":\"FR07-007\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{\"main:status\":\"#6\"}},\"FR07-008\":{\"id\":\"FR07-008\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{\"main:status\":\"#6\"}},\"FR07-012\":{\"id\":\"FR07-012\",\"expected\":{\"status\":\"4xx\",\"schemaRef\":\"cart-error-json\",\"schemaIfJson\":true},\"knownBugIssues\":{}}};",
                       "const test = tests[pm.iterationData.get('caseId')];",
                       "if (!test) throw new Error('Unknown caseId in CSV');",
                       "const schemas = {\"cart-get-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart success\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}},\"cart-post-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 POST cart success\",\"type\":\"object\",\"required\":[\"message\"],\"properties\":{\"message\":{}},\"additionalProperties\":true},\"cart-error-json\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"$ref\":\"#/definitions/noCartData\",\"definitions\":{\"noCartData\":{\"if\":{\"type\":\"object\"},\"then\":{\"propertyNames\":{\"not\":{\"enum\":[\"cart\",\"cartItems\"]}},\"not\":{\"anyOf\":[{\"required\":[\"id\",\"quantity\"]},{\"required\":[\"productId\",\"quantity\"]}]},\"additionalProperties\":{\"$ref\":\"#/definitions/noCartData\"}},\"else\":{\"if\":{\"type\":\"array\"},\"then\":{\"items\":{\"$ref\":\"#/definitions/noCartData\"}}}}}},\"register-fixture-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"message\",\"id\"],\"properties\":{\"message\":{\"type\":\"string\"},\"id\":{\"type\":\"integer\"}}},\"login-fixture-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"token\",\"user\"],\"properties\":{\"token\":{\"type\":\"string\",\"minLength\":1},\"user\":{}}},\"catalog-fixture-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\"],\"properties\":{\"id\":{\"type\":\"integer\",\"minimum\":1},\"name\":{\"type\":\"string\",\"minLength\":1},\"price\":{\"type\":\"number\",\"exclusiveMinimum\":100,\"exclusiveMaximum\":1000000000}}},\"cart-get-nonnegative-price-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart with nonnegative unit prices\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\",\"minimum\":0},\"quantity\":{\"type\":\"integer\"}},\"additionalProperties\":true}},\"cart-get-positive-quantity-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 GET cart with positive quantities\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"price\",\"quantity\"],\"properties\":{\"id\":{\"type\":\"number\"},\"name\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"quantity\":{\"type\":\"integer\",\"minimum\":1}},\"additionalProperties\":true}},\"cart-get-observed-array-200\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"FR-07 illustrative observed payload array for triaged cases\",\"type\":\"array\"}};",

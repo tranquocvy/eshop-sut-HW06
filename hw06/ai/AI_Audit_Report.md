@@ -65,6 +65,7 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-02 · Pipeline CI · OpenAI Codex · [P-032](PromptLog.md#p-032) · [P-033](PromptLog.md#p-033) | [Workflow GitHub Actions](../../.github/workflows/api-tests.yml) · [Báo cáo CI](../CI_Report.md) | VALID | Hai run GitHub có kết quả đối chiếu được với cùng bộ 61 ca. Run xanh có 42 pass, 0 fail và 19 skip. Run đỏ có đúng một assertion fail ở FR02-046 và vẫn upload HTML. | Tôi yêu cầu chỉ bỏ skip FR02-046 ở commit mẫu đỏ để chạy theo oracle đã duyệt. Sau khi xem đủ hai run, tôi yêu cầu khôi phục workflow all-pass và sẽ chèn hai ảnh Actions. [P-033](PromptLog.md#p-033) · [P-034](PromptLog.md#p-034) |
 | FR-07 · Audit từng case · OpenAI Codex · [P-040](PromptLog.md#p-040) | [Kết quả audit ban đầu](PromptLog.md#msg-dfa8a4eacd60ac8f49be) · [45 ca AI gốc](https://github.com/tranquocvy/eshop-sut-HW06/blob/21fa50acfafb4a5c85c3eece8d3964c7d58ec237/hw06/cases/fr07-cart.json) · [45 ca đã duyệt](../cases/fr07-cart.json) | INCOMPLETE | Bản audit đầu ghi sai verdict cho bảy ca SEC-02 vì dùng nguồn của mã HTTP để chấm toàn bộ ca. Các ca cô lập và từ chối JWT đã có assertion phù hợp. FR07-015 vẫn sai nguồn vì mã 200 trong ví dụ spec thuộc login. | Tôi dẫn yêu cầu Bearer và SEC-02 để xếp FR07-033–039 là VALID, ghi 401/403 theo CONVENTION và giữ FR07-015 là INVALID. Tôi duyệt phân bố cuối gồm 37 VALID, 7 INCOMPLETE và 1 INVALID. [P-041](PromptLog.md#p-041) · [P-042](PromptLog.md#p-042) |
 | FR-07 · Bộ ca sinh viên · OpenAI Codex · [P-043](PromptLog.md#p-043) · [P-044](PromptLog.md#p-044) | [FR07-S01–S05](../cases/fr07-cart.json) · [Biên bản hai ca chạy tay](../evidence/fr07-cart-manual-run.txt) | INCOMPLETE | Codex chuyển ba ca nghiệp vụ và dựng khung MANUAL cho hai ca SEC-04/SEC-05 với placeholder. Phần đầu vào của hai ca bảo mật do sinh viên thêm ở bản local vì Codex không đưa payload vào artefact công khai. Bộ 50 ca qua validator. | Tôi thiết kế năm ca, tự điền payload cho FR07-S04/S05 và chạy hai ca bằng curl. Tôi báo cả POST và GET đều trả HTTP 200 và GET trả name nguyên văn. Bản công khai giữ placeholder, còn biên bản giữ mã HTTP và các trường kết quả đã che giá trị name. [P-043](PromptLog.md#p-043) · [P-044](PromptLog.md#p-044) · [P-045](PromptLog.md#p-045) |
+| FR-07 · Ánh xạ knownBug · OpenAI Codex · [P-048](PromptLog.md#p-048) | [Bộ case](../cases/fr07-cart.json) · [JSON strict](../reports/fr07-known-bugs/strict/fr07-cart/summary.json) · [JSON skip](../reports/fr07-known-bugs/skip/fr07-cart/summary.json) | VALID | Lượt strict giữ 21 assertion fail ở đúng 14 ca. Lượt skip bỏ qua đúng 21 assertion đó và 989 assertion còn lại vẫn pass. | Tôi chỉ định Issue theo assertion, tách lỗi số dòng và giá ở FR07-040, và chốt assertion gộp ở FR07-S01 thuộc Issue #7. [P-048](PromptLog.md#p-048) |
 
 ## 4. Tổng kết đánh giá
 
@@ -72,12 +73,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 10 | 45,45% |
+| VALID | 11 | 47,83% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 12 | 54,55% |
-| **Tổng artifact** | **22** | **100%** |
+| INCOMPLETE | 12 | 52,17% |
+| **Tổng artifact** | **23** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 22 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 23 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 
@@ -112,6 +113,16 @@ Tôi duyệt 45 ca AI của FR-07 ở [P-042](PromptLog.md#p-042). Verdict trong
 Phân bố trước triage là 37 VALID, 7 INCOMPLETE và 1 INVALID. Sau lượt strict, tôi chốt 20 ca AI có oracle quá chặt cho đầu vào đặc tả để mở là INCOMPLETE. Hai ca AI kiểm gộp dòng FR07-032 và FR07-040 giữ expected strict và được chốt VALID. [Lượt trước triage](../reports/fr07-cart/before-triage/summary.json) · [Lượt sau triage](../reports/fr07-cart/summary.json)
 
 Bộ case sau extend gồm **50 ca APPROVED**, trong đó 45 ca AI và 5 ca sinh viên. Hai ca FR07-S04/S05 ở chế độ MANUAL đã được tôi thực thi. Bảng verdict ở trên chỉ tính 45 ca AI. [P-045](PromptLog.md#p-045) · [Biên bản hai ca chạy tay](../evidence/fr07-cart-manual-run.txt)
+
+#### Tham chiếu knownBug của FR-07
+
+| Ca hoặc assertion | knownBug references | Số assertion skip |
+| --- | --- | ---: |
+| FR07-006, 007, 008, 030, S03 | [#6](https://github.com/tranquocvy/eshop-sut-HW06/issues/6) · Quantity ngoài miền FR-06 | 6 |
+| FR07-032, FR07-S01 và FR07-040 `read-cart-for-post-outcome:success-lines` | [#7](https://github.com/tranquocvy/eshop-sut-HW06/issues/7) · Không gộp dòng FR-07 | 8 |
+| FR07-020–024, FR07-S02 và FR07-040 `read-cart-for-post-outcome:success-catalog-price-and-quantity` | [#8](https://github.com/tranquocvy/eshop-sut-HW06/issues/8) · Đơn giá hiệu lực theo P-037 | 7 |
+
+Trong FR07-S01, `read-conflicting-merge:merged-row-with-catalog-name-and-price` kiểm hệ quả của việc gộp nên tham chiếu #7. [JSON strict](../reports/fr07-known-bugs/strict/fr07-cart/summary.json) · [JSON skip](../reports/fr07-known-bugs/skip/fr07-cart/summary.json)
 
 ## 5. Xác nhận
 

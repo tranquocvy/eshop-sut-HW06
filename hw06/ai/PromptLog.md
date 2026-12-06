@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-047, prompt triage FR-07. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ tiếp theo.
+> Phạm vi bản đồng bộ này kết thúc ở P-048, prompt gắn knownBug và đối chiếu hai lượt Newman của FR-07. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ tiếp theo.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3253,4 +3253,93 @@ Mình sẽ dùng skill `eshop-api-test-generator` và `test-execution-reporting`
 
 ```text
 Mình đã chỉnh 20 oracle nhóm A và kiểm tra request cùng expected của cả 14 ca nhóm B vẫn giữ nguyên. Chín ca CSV cần GET để kiểm dữ liệu lưu đã chuyển sang request sequence. Bốn ca còn lại vẫn chạy bằng CSV.
+```
+
+<a id="msg-c7f29c0ab9520676a2fb"></a>
+
+#### Phản hồi 3 — 21:11:11 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push [`972a139`](https://github.com/tranquocvy/eshop-sut-HW06/commit/972a139cf545bc0cc80637d7661c23a01f6020ba) lên `main` với tác giả Trần Quốc Vỹ. Newman strict chạy từ seed sạch và ghi **34 pass, 14 fail, 0 skip**. Cả **20 ca nhóm A đều pass**. Tập fail khớp đúng 14 ca nhóm B. [JSON kết quả](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/summary.json) · [HTML Requests](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/requests.html) · [HTML CSV](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-cart/csv.html)
+
+### 14 ca còn fail
+
+Các POST chính đều trả `200`. Cột Actual ghi thêm dữ liệu GET dùng để đối chiếu.
+
+| Ca | Expected | Actual |
+|---|---|---|
+| `FR07-006` | `4xx` cho quantity bằng 0 | `200`, lưu `quantity: 0` |
+| `FR07-007` | `4xx` cho quantity âm | `200`, lưu `quantity: -1` |
+| `FR07-008` | `4xx` cho quantity thập phân | `200`, lưu `quantity: 1.5` |
+| `FR07-030` | Giỏ vẫn rỗng khi gửi quantity không biểu diễn số | `200`, lưu một dòng với `quantity: "many"` |
+| `FR07-S03` | Mọi dòng còn lại có quantity nguyên dương | Dòng cũ `quantity: 1` và dòng trùng ID `quantity: -5` |
+| `FR07-032` | Gộp A thành một dòng `quantity: 3` rồi thêm B thành hai dòng | A bị tách thành hai dòng `1` và `2`. Thêm B xong có ba dòng |
+| `FR07-040` | Nếu chấp nhận, gộp thành một dòng `quantity: 3` và giữ giá catalog | Hai dòng trùng ID. Dòng mới có `quantity: 2`, `price: 0.01` |
+| `FR07-S01` | Một dòng `quantity: 2`, giữ tên và giá catalog | Hai dòng `quantity: 1`. Dòng mới lưu tên xung đột và `price: 0.01` |
+| `FR07-020` | Nếu chấp nhận, lưu giá catalog `30.000.000` | Lưu `price: 100` |
+| `FR07-021` | Nếu chấp nhận, lưu giá catalog `30.000.000` | Lưu `price: 1000000000` |
+| `FR07-022` | Nếu chấp nhận, lưu giá catalog `30.000.000` | Lưu `price: 0.01` |
+| `FR07-023` | Nếu chấp nhận, lưu giá catalog `30.000.000` | Lưu `price: -1` |
+| `FR07-024` | Nếu chấp nhận, lưu giá catalog `30.000.000` | Lưu `price: 0` |
+| `FR07-S02` | Từ chối Y hoặc lưu Y với giá không âm | Lưu Y với `price: -100000` |
+
+Chín ca nhóm A chuyển từ CSV sang request sequence để kiểm được GET sau POST. [Report.md](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/Report.md) đã ghi ba nhóm lỗi và phạm vi nới oracle. [AI Audit Report](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/AI_Audit_Report.md) đã cập nhật thống kê 45 ca AI thành **24 VALID / 20 INCOMPLETE / 1 INVALID**. PromptLog đã đồng bộ đến `P-047`, và `GitCommitLog.txt` ở local đã cập nhật đến `972a139`.
+
+Chưa mở Issue, chưa gắn `knownBug`.
+```
+
+<a id="msg-0b1f57d0f596c4ed5c3f"></a>
+
+## P-048
+
+- Timestamp: 21:39:23 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Gắn knownBug FR-07 + verify CI all-pass. Dừng cuối để mình review.\
+\
+1\. Trong cases/fr07-cart.json, gắn knownBug THEO TỪNG ASSERTION đang fail (đọc assertion id từ reports/fr07-cart/summary.json), KHÔNG theo cả case:\
+&#x20;  \- Issue #6 (quantity FR-06): các assertion fail của ca 006,007,008,030,S03.\
+&#x20;  \- Issue #7 (không gộp dòng FR-07): các assertion về gộp/số dòng (one-line, two-lines, merged, distinct...) của ca 032,040,S01.\
+&#x20;  \- Issue #8 (tin giá client / P-037): các assertion về giá (price, catalog-price) của ca 020,021,022,023,024,S02.\
+&#x20;  Lưu ý ca 040 và S01 fail cả assertion gộp LẪN giá → assertion gộp gắn #7, assertion giá gắn #8. Assertion gộp chung "merged-row-with-catalog-name-and-price" (vừa tên vừa giá): gắn #7 vì gốc là lỗi không gộp.\
+\
+2\. Chạy run-newman.mjs fr07-cart từ seed sạch:\
+&#x20;  \- skipKnownBugs=TRUE → phải 48/48 pass, 0 fail (assertion knownBug bị skip).\
+&#x20;  \- skipKnownBugs=FALSE → vẫn đúng 14 ca fail cũ.\
+&#x20;  Báo mình cả hai con số.\
+\
+3\. Cập nhật Report.md (bảng bug FR-07 gắn link Issue #6/#7/#8) + AI_Audit_Report (cột knownBug references).\
+\
+4\. GitCommitLog.txt: reconcile cho khớp lịch sử thực — hiện có dòng dở 972a139 + 3 commit evidence của mình (24f3d3f, 29b7788, d6155ab) chưa vào log. Thêm đủ các commit tới commit mới này.\
+\
+5\. Commit + push (tác giả Trần Quốc Vỹ), báo hash. Chưa đụng CI workflow (bàn sau).
+```
+
+<a id="msg-77301c99a64aba398703"></a>
+
+### Output
+
+#### Phản hồi 1 — 21:39:34 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` và `test-execution-reporting` để gắn Issue theo từng assertion trong báo cáo strict. Sau đó mình sẽ chạy hai lượt Newman từ seed sạch và đối chiếu chính xác assertion nào fail, assertion nào được skip.
+```
+
+<a id="msg-005efdf779f5ced65188"></a>
+
+#### Phản hồi 2 — 21:41:19 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình đã ánh xạ 21 assertion fail: #6 có 6, #7 có 8 và #8 có 7. `FR07-040` được tách giữa lỗi số dòng và lỗi giá. Assertion gộp kiêm kiểm tên/giá của `FR07-S01` thuộc #7. Hai lượt Newman đang chạy trên hai backend seed riêng.
 ```
