@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-048, prompt gắn knownBug và đối chiếu hai lượt Newman của FR-07. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ tiếp theo.
+> Bản đồng bộ này đến P-052, gồm ba gate FR-14 và tiến độ Stage 6. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3342,4 +3342,194 @@ Mình sẽ dùng `eshop-api-test-generator` và `test-execution-reporting` để
 
 ```text
 Mình đã ánh xạ 21 assertion fail: #6 có 6, #7 có 8 và #8 có 7. `FR07-040` được tách giữa lỗi số dòng và lỗi giá. Assertion gộp kiêm kiểm tên/giá của `FR07-S01` thuộc #7. Hai lượt Newman đang chạy trên hai backend seed riêng.
+```
+
+<a id="msg-9e61af1e73ea70216818"></a>
+
+#### Phản hồi 3 — 21:44:03 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push [`b29e188`](https://github.com/tranquocvy/eshop-sut-HW06/commit/b29e188f35d942e7333cb062a3a8a463190a2e14) lên `main` với tác giả Trần Quốc Vỹ. Hai lượt Newman đều chạy đủ **48 ca** từ seed sạch.
+
+| Lượt | Pass | Fail | Ca có assertion skip | Assertion skip | Exit |
+|---|---:|---:|---:|---:|---:|
+| [Strict](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-known-bugs/strict/fr07-cart/summary.json) | 34 | 14 | 0 | 0 | 1 |
+| [Chế độ CI](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr07-known-bugs/skip/fr07-cart/summary.json) | 34 | 0 | 14 | 21 | 0 |
+
+Lượt CI local đạt **48/48 ca không fail**. Runner ghi riêng 14 ca có assertion skip. Tập 21 assertion được skip khớp chính xác tập fail của lượt strict, gồm **6 cho #6, 8 cho #7 và 7 cho #8**. `FR07-040` tách assertion số dòng sang #7 và assertion giá sang #8. Assertion gộp kiêm kiểm tên và giá của `FR07-S01` thuộc #7.
+
+Đã cập nhật Report, Audit và PromptLog đến `P-048`. GitCommitLog trong commit đã bổ sung `972a139` cùng ba commit evidence `24f3d3f`, `29b7788`, `d6155ab`. Bản local đã xuất lại đến `b29e188`. Workflow GitHub Actions không có thay đổi trong commit này.
+```
+
+<a id="msg-da7dd2f3505a88ef128a"></a>
+
+## P-049
+
+- Timestamp: 21:49:32 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Làm FR-14 (POST /api/categories) qua skill eshop-api-test-generator, batched \~3 gate (stage1 model / stage2+3 partition+state / stage4+5 security+schema / stage6 combine). Lưu raw từng stage vào ai/raw/fr14-categories/. Ghi PromptLog từng stage (P tiếp theo).\
+\
+Sinh >=35 ca vào cases/fr14-categories.json, mỗi ca có oracle tag (SPEC/FR/CONVENTION) + execution.mode + status. Dùng ĐÚNG oracle sau:\
+\- Success: admin token + name hợp lệ -> 200 {"message":"Category created","id"}, GET /api/categories thấy category mới.\
+\- Auth SEC-02: no token -> 401; token sai/hỏng -> 403.\
+\- RBAC FR-12+SEC-03: token role=user (login [email đã ẩn]) tạo category -> EXPECTED 403. (Đây là điểm nghi lỗi, giữ strict.)\
+\- Name FR-14 bắt buộc: name thiếu / "" / chỉ khoảng trắng -> EXPECTED từ chối 400 hoặc không tạo. (Điểm nghi lỗi, giữ strict.)\
+\- SEC-05: SQLi/XSS trong name -> EXPECTED 200, lưu nguyên văn literal, GET thấy đúng chuỗi literal, bảng categories không bị drop. (Probe, không phải lỗi.)\
+\- Spec im lặng (NỚI, expected 200): tên trùng seed, tên >255 ký tự, unicode, ký tự đặc biệt, field dư (id/description) bị bỏ qua.\
+Phủ: valid baseline, biên name (1 ký tự, dài), name rỗng/thiếu/null/sai kiểu, trùng, auth (thiếu/sai/malformed bearer), RBAC user, security probe, content-type sai, lifecycle create->GET->DELETE(admin).\
+\
+Audit từng ca (audit.verdict VALID/INVALID/INCOMPLETE — verdict chấm chất lượng ca AI gốc; sửa trong audit.revision). Cập nhật AI_Audit_Report mục thống kê.\
+Commit + push (tác giả Trần Quốc Vỹ), cập nhật GitCommitLog.txt, báo hash + tổng số ca.
+```
+
+<a id="msg-37bd442813aca4470f11"></a>
+
+### Output
+
+#### Phản hồi 1 — 21:49:45 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` và `course-ai-log` cho FR-14. Mình sẽ đọc đầu vào black-box và chốt model trước, rồi dùng các nhóm stage bạn nêu làm mốc review. Các ca probe sẽ kiểm cách API lưu dữ liệu trơ qua HTTP.
+```
+
+<a id="msg-a97e7687fc829bd5a248"></a>
+
+#### Phản hồi 2 — 21:50:40 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Gate 1 FR-14. Bạn duyệt model với GET trả mảng `id/name`, DELETE chấp nhận `200/204`, name thiếu/rỗng/blank/null/sai kiểu trả `400` hoặc `200` nhưng không tạo dòng, và Content-Type sai trả `400/415` không tạo dòng theo cách nào?
+
+- Duyệt model và giữ các gate review
+- Duyệt model và cho chạy hết các nhóm stage
+```
+
+<a id="msg-4d6a47792da1c866d099"></a>
+
+## P-050
+
+- Timestamp: 21:51:11 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Lựa chọn sinh viên gửi qua hộp thoại duyệt.
+
+```text
+Duyệt model và giữ các gate review
+```
+
+<a id="msg-95487f04e25059d4547c"></a>
+
+### Output
+
+#### Phản hồi 1 — 21:52:06 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Gate 1 đã được duyệt. Mình sẽ giữ GET, DELETE và oracle lỗi như đã chốt, rồi tách rõ ở stage 2–3 những ca chỉ kiểm phản hồi và những ca cần so sánh trạng thái danh mục trước, sau POST.
+```
+
+<a id="msg-8609f5c82d1acbcb6d42"></a>
+
+#### Phản hồi 2 — 21:52:57 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Gate 2 FR-14. Bạn duyệt cách kiểm tên giữ nguyên literal, JSON sai cú pháp trả 400 và lifecycle tự động chạy cuối trên backend cô lập không? Các ca dự kiến từ chối sẽ so danh sách trước và sau POST.
+
+- Duyệt stage 2–3 và tiếp tục
+- Cần sửa trước khi tiếp tục
+```
+
+<a id="msg-d79a14e1764deca34976"></a>
+
+## P-051
+
+- Timestamp: 21:53:46 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Lựa chọn sinh viên gửi qua hộp thoại duyệt.
+
+```text
+Duyệt stage 2–3 và tiếp tục
+```
+
+<a id="msg-92f6457d005d620c4ed3"></a>
+
+### Output
+
+#### Phản hồi 1 — 21:54:01 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Gate 2 đã được duyệt. Mình sẽ tách mã `401/403` do bạn chốt khỏi yêu cầu JWT và role trong SEC/FR. Schema tạo thành công sẽ chỉ áp vào ca thực sự kỳ vọng tạo dòng.
+```
+
+<a id="msg-03d947dd11f04ba23683"></a>
+
+#### Phản hồi 2 — 21:54:39 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Gate 3 FR-14. Bạn duyệt bốn schema Draft-07 và cách kiểm SEC sau không? JWT sai định dạng và sai chữ ký là hai ca riêng. Hai probe dùng tên literal trơ và kiểm danh mục đối chứng còn nguyên qua GET.
+
+- Duyệt stage 4–5, ghép và audit ca
+- Cần sửa trước khi ghép ca
+```
+
+<a id="msg-1277933edc3b598cfcc8"></a>
+
+## P-052
+
+- Timestamp: 21:54:45 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Lựa chọn sinh viên gửi qua hộp thoại duyệt.
+
+```text
+Duyệt stage 4–5, ghép và audit ca
+```
+
+<a id="msg-528d1e56d3fe0af57691"></a>
+
+### Output
+
+#### Phản hồi 1 — 21:55:28 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Gate 3 đã được duyệt. Mình sẽ lưu riêng bản ca AI gốc trước khi audit để bạn đối chiếu được từng verdict và bản sửa. Mình sẽ chỉ chạy validator ở bước này.
+```
+
+<a id="msg-129e549b2f35cc333ffa"></a>
+
+#### Phản hồi 2 — 21:59:04 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình đã lưu bản gốc 41 ca và audit từng ca. Kết quả là 37 VALID, 3 INCOMPLETE và 1 INVALID. Các sửa đổi tập trung vào nguồn oracle của ca baseline, hai phép so ID và kiểm baseline trước xóa. Validator đã qua cho cả ba API.
 ```

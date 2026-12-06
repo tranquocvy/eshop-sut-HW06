@@ -1,5 +1,13 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+2a9120c70a4c0bbe656032049808cabed0e8316b
+2026-12-06T21:59:33+07:00
+test(hw06): generate FR-14 category cases with AI
+
+b29e188f35d942e7333cb062a3a8a463190a2e14
+2026-12-06T21:43:50+07:00
+test(hw06): link FR-07 known bugs and verify skip mode
+
 d6155ab92397d84cb2ebbecb6b870dfacdcd6801
 2026-12-06T21:37:35+07:00
 docs(hw06): add FR-07 client-price tampering bug evidence screenshots

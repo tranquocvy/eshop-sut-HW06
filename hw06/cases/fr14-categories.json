@@ -223,7 +223,17 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "category-create-200"
+        "schemaRef": "category-create-200",
+        "assertions": [
+          {
+            "id": "created-id-differs",
+            "op": "notEquals",
+            "path": [
+              "id"
+            ],
+            "value": "{{case_fr14_control_id}}"
+          }
+        ]
       },
       "capture": {
         "case_fr14_created_id": [
@@ -248,9 +258,9 @@
       ],
       "oracleReason": "Theo P-049, có hai dòng cùng tên, dòng seed giữ nguyên và ID phản hồi nhận diện dòng vừa tạo.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Đếm đủ hai dòng cùng tên vẫn có thể pass nếu POST trả ID seed cũ thay cho ID mới.",
+        "revision": "So trực tiếp ID POST với ID seed bằng notEquals và giữ hai kiểm tra GET."
       },
       "status": "DRAFT",
       "execution": {
@@ -348,7 +358,7 @@
         "P-051",
         "P-052"
       ],
-      "oracle": "SPEC",
+      "oracle": "CONVENTION",
       "oracleRefs": [
         "N-01 / ST-01 / AUTH-05",
         "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
@@ -356,11 +366,11 @@
         "P-049/P-051 · lưu literal theo quy ước cho lớp tên hợp lệ.",
         "Stage 5 duyệt tại P-052 · schema response FR-14."
       ],
-      "oracleReason": "SPEC quy định POST JSON name. Mã, message và ID tạo thành công theo P-049, đối chiếu qua GET.",
+      "oracleReason": "Mã 200, message và ID tạo thành công theo P-049. SPEC quy định endpoint và JSON name.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INVALID",
+        "reason": "Gắn SPEC cho baseline nhưng mã 200, message và ID phản hồi đến từ quy ước P-049. SPEC chỉ nêu request.",
+        "revision": "Đổi oracle chính thành CONVENTION và giữ tham chiếu SPEC cho endpoint/body."
       },
       "status": "DRAFT",
       "execution": {
@@ -468,8 +478,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm name một ký tự, schema tạo và đúng ID/name khi đọc lại.",
         "revision": null
       },
       "status": "DRAFT",
@@ -577,8 +587,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Phân biệt tên không rỗng có đệm với blank, kiểm giữ cả khoảng trắng đầu/cuối.",
         "revision": null
       },
       "status": "DRAFT",
@@ -686,8 +696,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Tách whitespace nội bộ và đối chiếu literal qua GET.",
         "revision": null
       },
       "status": "DRAFT",
@@ -796,8 +806,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng đại diện 254 ký tự trước điểm quan sát 255, đối chiếu đủ độ dài qua literal.",
         "revision": null
       },
       "status": "DRAFT",
@@ -906,8 +916,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm đúng 255 ký tự mà không đặt đây là biên tối đa.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1016,8 +1026,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm 256 ký tự và không coi độ dài trên 255 là lỗi.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1125,8 +1135,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm tên tiếng Việt có dấu và cách lưu nguyên văn.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1234,8 +1244,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm Unicode CJK khác nhóm chữ Latin với đối chiếu theo ID.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1343,8 +1353,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm ký tự ngoài BMP bằng so sánh tên đã decode.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1452,8 +1462,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm dạng dấu tổ hợp theo literal đã duyệt, không suy thêm quy tắc chuẩn hóa.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1561,8 +1571,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Đại diện ký tự đặc biệt hợp lệ, đối chiếu cả tên lẫn ID mới.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1670,8 +1680,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Tách ký tự cần escape trong JSON và so chuỗi sau decode.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1777,8 +1787,8 @@
       ],
       "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Thiếu name dù có field dư, kiểm mã và GET chứng minh không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1885,8 +1895,8 @@
       ],
       "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Giữ giá trị rỗng đúng biên 0 ký tự và kiểm snapshot.",
         "revision": null
       },
       "status": "DRAFT",
@@ -1993,8 +2003,8 @@
       ],
       "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Tên một dấu cách thuộc blank và giữ bất biến danh sách.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2100,8 +2110,8 @@
       ],
       "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng tập whitespace ASCII hỗn hợp nhằm kiểm lớp blank nhiều ký tự.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2207,8 +2217,8 @@
       ],
       "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm blank Unicode đã duyệt và không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2313,8 +2323,8 @@
       ],
       "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Giữ JSON null tách chuỗi rỗng và theo oracle không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2419,8 +2429,8 @@
       ],
       "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng số 0 để phân biệt giá trị số falsy với trường bị bỏ hẳn.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2525,8 +2535,8 @@
       ],
       "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng số khác 0 để kiểm sai kiểu mà không lẫn lớp falsy.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2631,8 +2641,8 @@
       ],
       "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng boolean thật trong JSON và đối chiếu danh sách giữ nguyên.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2739,8 +2749,8 @@
       ],
       "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng mảng có phần tử và kiểm không tạo danh mục bằng ép kiểu.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2847,8 +2857,8 @@
       ],
       "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng JSON object thay name và kiểm không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -2952,8 +2962,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Body object rỗng theo lớp name thiếu, có GET trước và sau.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3060,8 +3070,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng rawBody 0 byte với media type JSON và đúng oracle name thiếu.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3164,8 +3174,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Duy trì JSON hỏng trên wire, kiểm 400 và không đổi danh sách.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3271,8 +3281,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Giữ body JSON hợp lệ và đổi media type sang text/plain để cô lập biến Content-Type.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3378,8 +3388,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm media type form với serialization riêng, 400/415 và không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3516,7 +3526,17 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "category-create-200"
+        "schemaRef": "category-create-200",
+        "assertions": [
+          {
+            "id": "created-id-differs",
+            "op": "notEquals",
+            "path": [
+              "id"
+            ],
+            "value": "{{case_fr14_first_id}}"
+          }
+        ]
       },
       "capture": {
         "case_fr14_created_id": [
@@ -3540,9 +3560,9 @@
       ],
       "oracleReason": "Tên không phải khóa duy nhất trong oracle P-049. GET giữ cả hai dòng vừa tạo.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản gốc kiểm hai dòng cùng tên và kiểm hai biến ID riêng nhưng chưa chứng minh chúng khác nhau.",
+        "revision": "So trực tiếp ID của POST thứ hai với ID đầu bằng notEquals."
       },
       "status": "DRAFT",
       "execution": {
@@ -3682,8 +3702,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Thử id client trùng dòng đối chứng. Ca kiểm ID dòng mới duy nhất và giữ tên dòng cũ.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3803,8 +3823,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Thêm marker description và kiểm nó không xuất hiện ở dòng mới.",
         "revision": null
       },
       "status": "DRAFT",
@@ -3956,8 +3976,8 @@
       ],
       "oracleReason": "Theo quy ước đã duyệt, POST nhận 200 và GET phải trả đúng tên theo ID mới.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Kiểm đồng thời cả hai trường dư với dòng đối chứng và marker description.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4040,8 +4060,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Không cấp Bearer, kiểm chính xác 401 và bất biến danh sách.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4125,8 +4145,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Phân biệt chuỗi JWT sai cấu trúc với thiếu header, kiểm 403 và không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4230,8 +4250,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Dùng JWT fixture hợp lệ trước phép kiểm chữ ký sai, giữ oracle 403 và không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4335,8 +4355,8 @@
       ],
       "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Xác minh role User từ login seed trước POST. Giữ 403 strict và kiểm không tạo.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4513,8 +4533,8 @@
       ],
       "oracleReason": "Kiểm HTTP 200, tên literal qua GET và các dòng đối chứng còn tồn tại.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Probe markup trơ đối chiếu literal và ba dòng đối chứng. Giữ kết luận trong phạm vi HTTP.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4691,8 +4711,8 @@
       ],
       "oracleReason": "Kiểm HTTP 200 cùng trạng thái danh sách. Quan sát này không xác nhận cách tạo câu truy vấn.",
       "audit": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Probe tên chứa dấu nháy và từ khóa văn bản trơ. GET đọc đúng literal và ba dòng đối chứng.",
         "revision": null
       },
       "status": "DRAFT",
@@ -4742,7 +4762,18 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "category-list-200"
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "lifecycle-name-absent-before-create",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
+                  },
+                  "value": 0
+                }
+              ]
             },
             "capture": {
               "case_fr14_baseline": []
@@ -4860,9 +4891,9 @@
       ],
       "oracleReason": "FR-14 cho phép Admin thêm, xem và xóa. Mã và schema của từng bước theo P-049/P-050.",
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản gốc kiểm ID và tên trước DELETE nhưng baseline chưa chứng minh tên dành cho ca này chưa tồn tại.",
+        "revision": "Thêm kiểm tra tên lifecycle vắng ở GET baseline trước khi tạo để phân biệt dòng mới với dữ liệu có trước."
       },
       "status": "DRAFT",
       "execution": {

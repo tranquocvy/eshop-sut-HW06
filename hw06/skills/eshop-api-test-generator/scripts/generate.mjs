@@ -318,12 +318,15 @@ function checkResponse(test, schema, kind, errorSchema) {
           'Missing captured HTTP status: ' + rule.when.statusVariable).to.equal(true);
         if (!matchesStatus(priorStatus, rule.when.status)) return;
       }
-      if (rule.op === 'equals') {
+      if (rule.op === 'equals' || rule.op === 'notEquals') {
         const expected = valueOf(rule.value);
         pm.expect(expected, 'Missing expected comparison value').not.to.equal(undefined);
         const present = comparisonValues(rule).filter((value) => value !== undefined);
         pm.expect(present, 'No observed value to compare').not.to.be.empty;
-        for (const actual of present) pm.expect(actual).to.eql(expected);
+        for (const actual of present) {
+          if (rule.op === 'notEquals') pm.expect(actual).not.to.eql(expected);
+          else pm.expect(actual).to.eql(expected);
+        }
         return;
       }
       const actual = lookup(payload(), rule.path);

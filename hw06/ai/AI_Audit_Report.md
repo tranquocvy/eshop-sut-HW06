@@ -1,6 +1,6 @@
 # HW06 · AI Audit Report
 
-*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023). Verdict của artifact extend là đề xuất của Codex. Tôi đã duyệt phân bố verdict của 45 ca FR-07 ở [P-042](PromptLog.md#p-042). Verdict của artifact audit và extend FR-07 là đề xuất của Codex.*
+*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023). Verdict của artifact extend là đề xuất của Codex. Tôi đã duyệt phân bố verdict của 45 ca FR-07 ở [P-042](PromptLog.md#p-042). Verdict của artifact audit và extend FR-07 là đề xuất của Codex. Tôi duyệt các đầu vào FR-14 qua ba gate. Verdict từng ca FR-14 là đề xuất của Codex để tôi kiểm lại.*
 
 ## 1. Thông tin sinh viên
 
@@ -33,6 +33,7 @@ I use AI tools for the following tasks,
 - Dựng GitHub Actions cho FR-02, kiểm hai lượt mẫu và tổng hợp báo cáo CI.
 - Thiết kế bộ FR-07 theo sáu stage từ đầu vào black-box và hỗ trợ audit từng ca theo tiêu chí tôi chốt.
 - Chuyển năm ca FR-07 do tôi thiết kế sang JSON và ghi kết quả hai ca tôi chạy tay bằng curl.
+- Xây model, phân hoạch, trạng thái, SEC và schema FR-14 qua ba gate. Codex ghép 41 ca, giữ bản AI gốc và đề xuất audit từng ca.
 - Review và soạn prompt với Claude theo quy trình tôi đã nêu ở [P-001](PromptLog.md#p-001).
 
 Công cụ đã dùng đến T00 là **OpenAI Codex** và **Claude**. Công cụ, thời gian, prompt và phản hồi của Codex nằm trong [Prompt Log](PromptLog.md). Tôi sẽ bổ sung transcript Claude khi đóng gói bộ nộp.
@@ -66,6 +67,8 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-07 · Audit từng case · OpenAI Codex · [P-040](PromptLog.md#p-040) | [Kết quả audit ban đầu](PromptLog.md#msg-dfa8a4eacd60ac8f49be) · [45 ca AI gốc](https://github.com/tranquocvy/eshop-sut-HW06/blob/21fa50acfafb4a5c85c3eece8d3964c7d58ec237/hw06/cases/fr07-cart.json) · [45 ca đã duyệt](../cases/fr07-cart.json) | INCOMPLETE | Bản audit đầu ghi sai verdict cho bảy ca SEC-02 vì dùng nguồn của mã HTTP để chấm toàn bộ ca. Các ca cô lập và từ chối JWT đã có assertion phù hợp. FR07-015 vẫn sai nguồn vì mã 200 trong ví dụ spec thuộc login. | Tôi dẫn yêu cầu Bearer và SEC-02 để xếp FR07-033–039 là VALID, ghi 401/403 theo CONVENTION và giữ FR07-015 là INVALID. Tôi duyệt phân bố cuối gồm 37 VALID, 7 INCOMPLETE và 1 INVALID. [P-041](PromptLog.md#p-041) · [P-042](PromptLog.md#p-042) |
 | FR-07 · Bộ ca sinh viên · OpenAI Codex · [P-043](PromptLog.md#p-043) · [P-044](PromptLog.md#p-044) | [FR07-S01–S05](../cases/fr07-cart.json) · [Biên bản hai ca chạy tay](../evidence/fr07-cart-manual-run.txt) | INCOMPLETE | Codex chuyển ba ca nghiệp vụ và dựng khung MANUAL cho hai ca SEC-04/SEC-05 với placeholder. Phần đầu vào của hai ca bảo mật do sinh viên thêm ở bản local vì Codex không đưa payload vào artefact công khai. Bộ 50 ca qua validator. | Tôi thiết kế năm ca, tự điền payload cho FR07-S04/S05 và chạy hai ca bằng curl. Tôi báo cả POST và GET đều trả HTTP 200 và GET trả name nguyên văn. Bản công khai giữ placeholder, còn biên bản giữ mã HTTP và các trường kết quả đã che giá trị name. [P-043](PromptLog.md#p-043) · [P-044](PromptLog.md#p-044) · [P-045](PromptLog.md#p-045) |
 | FR-07 · Ánh xạ knownBug · OpenAI Codex · [P-048](PromptLog.md#p-048) | [Bộ case](../cases/fr07-cart.json) · [JSON strict](../reports/fr07-known-bugs/strict/fr07-cart/summary.json) · [JSON skip](../reports/fr07-known-bugs/skip/fr07-cart/summary.json) | VALID | Lượt strict giữ 21 assertion fail ở đúng 14 ca. Lượt skip bỏ qua đúng 21 assertion đó và 989 assertion còn lại vẫn pass. | Tôi chỉ định Issue theo assertion, tách lỗi số dòng và giá ở FR07-040, và chốt assertion gộp ở FR07-S01 thuộc Issue #7. [P-048](PromptLog.md#p-048) |
+| FR-14 · Model đến schema · OpenAI Codex · [P-049](PromptLog.md#p-049)–[P-052](PromptLog.md#p-052) | [Đầu vào đã duyệt](../inputs/fr14-categories/) · [Output stage 1–5](raw/fr14-categories/) | VALID | Model dùng nguồn black-box và oracle đã chốt. Các bảng dẫn lớp đầu vào, chuyển trạng thái, SEC và schema qua ba gate. | Tôi chốt oracle và duyệt tuần tự model, phân hoạch/trạng thái và SEC/schema. [P-050](PromptLog.md#p-050) · [P-051](PromptLog.md#p-051) · [P-052](PromptLog.md#p-052) |
+| FR-14 · Bộ ca AI gốc · OpenAI Codex · [P-052](PromptLog.md#p-052) | [Bản AI gốc](raw/fr14-categories/06-cases-P-052.json) · [Bảng phủ](raw/fr14-categories/06-combine-P-052.md) · [Bộ ca sau audit](../cases/fr14-categories.json) | INCOMPLETE | Bộ gốc có 41 ca và qua validator. FR14-002 gắn sai nguồn oracle. FR14-001/031 thiếu so ID khác nhau. FR14-041 thiếu kiểm tên fixture vắng trước khi tạo. | Tôi giao Codex audit sau gate 3. Codex sửa bốn ca và ghi từng thay đổi trong audit.revision. Tôi sẽ rà soát verdict và bản sửa trước khi duyệt bộ ca. [P-052](PromptLog.md#p-052) |
 
 ## 4. Tổng kết đánh giá
 
@@ -73,12 +76,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 11 | 47,83% |
+| VALID | 12 | 48% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 12 | 52,17% |
-| **Tổng artifact** | **23** | **100%** |
+| INCOMPLETE | 13 | 52% |
+| **Tổng artifact** | **25** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 23 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 25 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 
@@ -123,6 +126,19 @@ Bộ case sau extend gồm **50 ca APPROVED**, trong đó 45 ca AI và 5 ca sinh
 | FR07-020–024, FR07-S02 và FR07-040 `read-cart-for-post-outcome:success-catalog-price-and-quantity` | [#8](https://github.com/tranquocvy/eshop-sut-HW06/issues/8) · Đơn giá hiệu lực theo P-037 | 7 |
 
 Trong FR07-S01, `read-conflicting-merge:merged-row-with-catalog-name-and-price` kiểm hệ quả của việc gộp nên tham chiếu #7. [JSON strict](../reports/fr07-known-bugs/strict/fr07-cart/summary.json) · [JSON skip](../reports/fr07-known-bugs/skip/fr07-cart/summary.json)
+
+### 4.4. Thống kê test case FR-14
+
+Codex đánh giá 41 ca của bộ AI gốc và lưu bản sửa trong JSON. Bộ hiện ở trạng thái DRAFT để tôi rà soát. [Bản AI gốc](raw/fr14-categories/06-cases-P-052.json) · [Bộ case và audit từng ca](../cases/fr14-categories.json)
+
+| Verdict | Số test case AI | Tỷ lệ |
+| --- | ---: | ---: |
+| VALID | 37 | 90,24% |
+| INVALID | 1 | 2,44% |
+| INCOMPLETE | 3 | 7,32% |
+| **Tổng** | **41** | **100%** |
+
+FR14-002 đổi nguồn oracle thành CONVENTION cho mã và body thành công. FR14-001/031 có thêm kiểm ID mới khác ID trước đó. FR14-041 kiểm tên fixture vắng trong baseline trước khi bắt đầu vòng đời. Hai ca SEC-04/05 dùng literal trơ và chỉ đánh giá dữ liệu quan sát qua HTTP.
 
 ## 5. Xác nhận
 

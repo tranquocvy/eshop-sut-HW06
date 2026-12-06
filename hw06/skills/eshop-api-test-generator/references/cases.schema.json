@@ -195,6 +195,7 @@
             "exists",
             "absent",
             "equals",
+            "notEquals",
             "lengthEquals",
             "matchingCount"
           ]
@@ -254,6 +255,7 @@
               "op": {
                 "enum": [
                   "equals",
+                  "notEquals",
                   "lengthEquals",
                   "matchingCount"
                 ]
