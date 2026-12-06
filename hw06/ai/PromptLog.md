@@ -1,0 +1,417 @@
+# HW06 Prompt Log
+
+Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
+
+> Phạm vi bản đồng bộ này kết thúc ở P-004, prompt giao hoàn thiện hồ sơ T00. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+
+<a id="msg-ed7eea803519a2c7a88f"></a>
+
+## P-000
+
+- Timestamp: 13:35:51 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Session này tập trung vào HW06 (API Testing). Đọc và hiểu đề trước: [gốc workspace đã ẩn]/HW06\2026.HW06.API Testing_En.pdf. Tóm tắt cho mình: yêu cầu cho mỗi API (5 bước), yêu cầu chung (Postman features, CI/CD), Agent Skill, AI Audit/Critique, anti-cheat, danh mục nộp, rubric. Chỉ đọc và tóm tắt, chưa tạo gì.
+```
+
+<a id="msg-a0a2b8edd5a253f9edb2"></a>
+
+### Output
+
+#### Phản hồi 1 — 13:35:54 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill PDF để đọc đề HW06, rồi đối chiếu phần yêu cầu, danh mục nộp và rubric. Mình chỉ đọc tài liệu trong lượt này.
+```
+
+<a id="msg-413940460814eb12ad73"></a>
+
+#### Phản hồi 2 — 13:37:16 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+# HW06 · API Testing
+
+HW06 là bài cá nhân trên EShop. Chọn **3 API, mỗi API thuộc một pool A, B, C**. Hai thành viên cùng nhóm không được chọn trùng cả bộ ba API. Tra endpoint và các yêu cầu bảo mật `SEC-01`–`SEC-07` trong `api_specification.md` của SUT. Nộp trên Moodle theo hạn ghi ở link nộp bài. :codex-file-citation{path="[gốc workspace đã ẩn]/HW06/2026.HW06.API Testing_En.pdf" purpose="source"}
+
+## 1. Năm bước cho mỗi API
+
+| Bước | Yêu cầu |
+|---|---|
+| 1. Sinh test bằng AI | Cung cấp API spec và hướng dẫn AI theo từng bước kiểm thử. Mục tiêu **≥35 test case/API**. Bao phủ phân hoạch miền cho **mọi tham số**, chuyển trạng thái, bảo mật và kiểm tra response schema khớp spec. |
+| 2. Audit thủ công | Gắn nhãn `VALID`, `INVALID` hoặc `INCOMPLETE` cho **từng** ca AI sinh, ghi lý do và sửa các ca sai hoặc thiếu. Sinh viên chịu trách nhiệm về bộ test cuối. |
+| 3. Bổ sung | Tự viết **ít nhất 5 ca/API** mà AI bỏ sót, ưu tiên bảo mật và chuyển trạng thái. Giải thích nguyên nhân bỏ sót, chẳng hạn do prompt, giới hạn mô hình hoặc đặc thù API. |
+| 4. Thực thi | Chạy bằng **Postman + Newman** hoặc **Karate / RestAssured**. Mọi request phải có `X-Student-Id: {StudentID}`. Xuất báo cáo chạy Newman/HTML. |
+| 5. Báo lỗi | Ghi các lỗi thực sự phát hiện được, kể cả lỗi AI bỏ sót, vào báo cáo Markdown và GitHub Issues. Mỗi issue phải có ảnh chụp minh chứng. |
+
+Ghi lại quy trình và minh chứng trong báo cáo chính. Tạo commit riêng cho mỗi bước làm, ví dụ sinh test, audit, bổ sung và thực thi cho từng API. Nộp Git commit log dưới dạng tệp văn bản.
+
+## 2. Yêu cầu chung về Postman và CI/CD
+
+- **Postman:** Dùng nhiều tính năng phù hợp với bộ test và liệt kê trong báo cáo. Đề nêu ví dụ workspace, collection, variables, environments, Collection Runner chạy với tệp dữ liệu, monitors và mock servers. Nếu dùng Karate hoặc RestAssured, trình bày các tính năng tương đương.
+- **CI/CD:** Tích hợp bộ API test vào pipeline của SUT. Cung cấp **hai commit mẫu** có kết quả pipeline tương ứng: một lượt **tất cả test đều pass** và một lượt **có một test fail**. Báo cáo ngắn phải mô tả cấu hình pipeline, kèm ảnh chụp và link của hai lượt chạy.
+
+## 3. Agent Skill
+
+Phần **bắt buộc** ở mức G9.5 là thiết kế một trình tự động sinh test case từ API spec của EShop và nộp **sơ đồ tự thiết kế, tự vẽ** cùng **giả mã**. Có thể dùng công cụ vẽ tùy ý. Đề **khuyến khích** hiện thực thiết kế thành Agent Skill tái sử dụng và nộp link YouTube demo sinh test cho một API.
+
+## 4. AI Audit và AI Critique
+
+- **AI Audit Report** là phụ lục bắt buộc. Khai báo các công cụ đã dùng. Với mỗi lượt tương tác AI, ghi đủ **tên công cụ, ngày giờ, prompt và output**. Đề yêu cầu làm theo hướng AI-First và vẫn quy định lời khai riêng nếu sinh viên không dùng AI.
+- **AI Critique** là một đoạn **200–300 từ**. Nêu AI đã sai, thiên lệch hoặc bỏ sót gì, vì sao AI bỏ sót vấn đề và nguyên tắc cộng tác với AI mà bạn rút ra từ bài làm.
+
+## 5. Anti-cheat
+
+- **Header thật:** Minh chứng `X-Student-Id: {StudentID}` bằng ảnh console từ pre-request script.
+- **Kết quả chạy thật:** Hostname trong output Newman phải khớp môi trường triển khai. Đề chấp nhận `localhost` và `127.0.0.1`.
+- **Sơ đồ do sinh viên làm:** Sinh viên tự quyết định thiết kế và tự vẽ. Không dùng sơ đồ do AI tạo.
+- **Sao chép giữa sinh viên**, kể cả prompt, khiến cả hai bên bị **0 điểm**. Khoảng **30% sinh viên** có thể được chọn ngẫu nhiên để vấn đáp **5–7 phút** trong tuần sau hạn nộp.
+
+## 6. Danh mục nộp
+
+Nộp ZIP theo mẫu `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip`. Điểm tự chấm dùng ba chữ số, từ `000` đến `100`, ví dụ `090`.
+
+- Báo cáo chính **Markdown + PDF**, gồm báo cáo API testing và AI audit.
+- Link **GitHub repo công khai** chứa collections, scripts và reports.
+- Postman collection `.json`, báo cáo Newman `.html` và danh sách tính năng Postman đã dùng.
+- Báo cáo CI/CD ngắn, kèm cấu hình, ảnh chụp và link hai lượt chạy.
+- Tệp Excel chứa test cases và test summary.
+- Sơ đồ trình sinh test ở dạng PNG hoặc Mermaid, kèm giả mã `.md` hoặc `.py`.
+- Báo cáo lỗi và ảnh minh chứng trên GitHub Issues.
+- AI Critique và AI Audit Report ở dạng Markdown + PDF.
+- Git commit log dạng văn bản.
+- `README.md` có bảng tự chấm và số liệu tổng hợp: số API, số ca sinh, bổ sung, đã chạy, pass, fail và số lỗi.
+- **Tùy chọn:** API spec chuyển sang OpenAPI `.yaml` hoặc `.json`. Nếu dùng AI để chuyển đổi, phải audit kết quả.
+
+## 7. Rubric
+
+| Tiêu chí | Điểm |
+|---|---:|
+| API 1 · Đủ quy trình 5 bước | 30 |
+| API 2 · Đủ quy trình 5 bước | 30 |
+| API 3 · Đủ quy trình 5 bước | 30 |
+| Agent Skill · Thiết kế trình sinh API test | 10 |
+| **Tổng** | **100** |
+
+Đề chấm cả số lượng và chất lượng sản phẩm. **Thiếu bất kỳ tài liệu bắt buộc nào bị 0 điểm.** Moodle là nơi xác nhận hạn nộp và đề không cho phép nộp trễ.
+```
+
+<a id="msg-7e9b58cd7d48c0d9da9d"></a>
+
+## P-001
+
+- Timestamp: 13:39:52 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Tóm tắt đề ổn. Bổ sung 3 điểm bạn còn thiếu, ghi nhớ cho cả bài:\
+\- Đề nói SEC-01→07 nằm trong api_specification.md, nhưng thực tế file spec không có; chúng nằm trong README.md của SUT.\
+\- Mục 9 yêu cầu câu khai báo nguyên văn "I use AI tools for the following tasks," và khuyến khích có skill/rule tự trích log AI sau mỗi phiên.\
+\- Mức Bloom-AI yêu cầu G9.2 Apply, G9.3 Analyse, G9.4 Collaborate, G9.5 Create; công cụ phải khai trong Audit: AI tool, Postman/Newman, tùy chọn Promptfoo/DeepEval.\
+\
+Trước khi làm gì khác, mình cần bạn nắm cách ghi log AI của bài này. Đọc cách HW05 đã làm: [gốc workspace đã ẩn]/HW05\eshop-sut-HW05\hw05\ai\ (PromptLog.md, \_data/interactions.json, PromptLog_Claude.md, AI_Audit_Report.md, AI_Disclosure.md, AI_Critique.md) và skill course-ai-log của bạn. Mẫu AI-02/AI-03/AI-05 gốc ở thư mục HW01/HW02.\
+\
+Quy ước mình muốn giữ cho HW06:\
+1\. PromptLog.md (Codex): ghi mọi prompt của mình và mọi phản hồi hiển thị của bạn, đúng thứ tự, kể cả phản hồi tiến độ và lượt bị sửa; timestamp thật UTC+7; trích từ transcript, không phục dựng từ trí nhớ hay từ file sản phẩm. Ẩn email và đường dẫn cá nhân. Log bắt đầu từ prompt đọc đề vừa rồi.\
+2\. PromptLog_Claude.md: log phiên Claude mình dùng để review và soạn prompt; mình sẽ cung cấp transcript sau, bạn chỉ dành chỗ.\
+3\. Thời điểm ghi: không ghi sau mỗi tin nhắn. Mỗi task làm xong và được mình duyệt thì có "bước chốt": đồng bộ PromptLog, thêm hàng Audit, cập nhật README/Report, rồi commit.\
+4\. AI_Audit_Report.md theo mẫu AI-02 như HW05: mục 2 câu khai báo nguyên văn kèm danh sách việc dùng AI; mục 3 bảng 5 cột theo artifact (Prompt và công cụ, Output AI, Verdict, Lý do, Bản sinh viên sửa dẫn P-xxx); mục 4 thống kê; mục 5 xác nhận để trống cho mình ký.\
+5\. Điểm mới của HW06, hai tầng audit:\
+&#x20;  \- Tầng artifact (bảng AI-02 ở trên).\
+&#x20;  \- Tầng test case: đề yêu cầu gắn VALID/INVALID/INCOMPLETE cho TỪNG case AI sinh, có lý do và bản sửa. Tầng này nằm trong file cases và Excel, không chép vào AI_Audit_Report; Audit Report chỉ có một hàng tóm tắt cho mỗi API và link sang.\
+6\. Sinh test sẽ đi từng bước (phân tích endpoint, phân hoạch tham số, trạng thái, bảo mật, schema, ghép case); mỗi bước là một prompt riêng của mình, tức một P-xxx riêng. Output thô của AI ở mỗi bước phải được lưu nguyên trước khi audit sửa, để đối chiếu AI sai ở đâu.\
+7\. Commit theo từng bước của từng API (generate, audit, extend, execute); hồ sơ AI đi cùng commit bước chốt.\
+\
+Việc bây giờ: đọc các nguồn trên rồi đề xuất cho mình (chưa tạo file):\
+\- Cấu trúc thư mục hw06/ai/ và chỗ lưu output thô từng bước sinh test.\
+\- Cách bạn trích transcript của chính session này để đồng bộ PromptLog (nguồn nào, có đủ timestamp không, giới hạn gì).\
+\- Đề HW06 bắt buộc biểu mẫu nào (Audit, Critique), biểu mẫu nào chỉ dùng nếu cần (Disclosure, Privacy Checklist), căn cứ dòng nào trong đề.\
+\- Những bài học từ HW05 cần tránh (ví dụ phải dọn log nhiều lần, ngôi thứ ba trong cột "Bản sinh viên sửa").\
+Dừng báo mình.
+```
+
+<a id="msg-f271a6cd317e42f31902"></a>
+
+### Output
+
+#### Phản hồi 1 — 13:39:54 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill course-ai-log để đối chiếu hồ sơ HW05 với biểu mẫu gốc, đồng thời kiểm tra nguồn transcript của phiên này. Mình sẽ dừng ở bản đề xuất trong chat và giữ nguyên các tệp.
+```
+
+<a id="msg-3c876af813ee4d627e80"></a>
+
+#### Phản hồi 2 — 13:40:11 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Skill course-ai-log xác nhận hai điểm quan trọng: nhật ký lấy từ lời gốc, còn AI-02 đánh giá theo artifact. Mình sẽ dùng thêm skill openai-docs để kiểm tra cách lấy lịch sử Codex và xác minh timestamp của chính phiên này.
+```
+
+<a id="msg-336f517b849e3c21b6fa"></a>
+
+#### Phản hồi 3 — 13:42:07 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình đã tìm thấy transcript gốc của phiên này và xác nhận prompt, phản hồi tiến độ và câu trả lời đều có timestamp riêng. Ở HW05, bản Markdown và dữ liệu đồng bộ cũng đang lệch số prompt, nên mình sẽ đưa cách phát hiện lệch này vào bước chốt.
+```
+
+<a id="msg-56432187e6b0ed2090a3"></a>
+
+#### Phản hồi 4 — 13:43:19 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+````text
+Mình đã đọc hồ sơ AI của HW05, skill `course-ai-log` và các mẫu AI-02, AI-03, AI-05. Mình cũng đối chiếu bản SUT local dùng ở HW05 và xác nhận `SEC-01`–`SEC-07` nằm trong `README.md`. Với HW06, mình sẽ tra endpoint trong `api_specification.md` và dùng README làm căn cứ cho các yêu cầu SEC. [README của SUT]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:278)
+
+## 1. Cấu trúc đề xuất cho `hw06/ai/`
+
+```text
+hw06/ai/
+├── PromptLog.md
+├── PromptLog_Claude.md
+├── AI_Audit_Report.md
+├── AI_Critique.md
+├── raw/
+│   ├── api-01/
+│   │   ├── P-xxx-endpoint.md
+│   │   ├── P-xxx-partitions.md
+│   │   ├── P-xxx-states.md
+│   │   ├── P-xxx-security.md
+│   │   ├── P-xxx-schema.md
+│   │   └── P-xxx-cases.md
+│   ├── api-02/
+│   └── api-03/
+└── _data/
+    └── interactions.json
+```
+
+- **Mỗi bước sinh test có một prompt riêng của Vỹ và một mã `P-xxx` riêng.** Lưu output nguyên văn vào `raw/<api>/` trong bước generate, trước khi sửa ở bước audit. Các bản sửa nằm trong hồ sơ test case. `PromptLog_Claude.md` dành chỗ cho transcript Vỹ sẽ cung cấp.
+- **Audit theo artifact** dùng bố cục HW05. Mục 2 có câu khai báo nguyên văn và danh sách việc dùng AI. Mục 3 có năm cột **Prompt và công cụ | Output AI | Verdict | Lý do | Bản sinh viên sửa**, dẫn mã `P-xxx` tới lời gốc và bản sửa tương ứng. Mục 4 thống kê verdict theo artifact. Mục 5 để trống cho Vỹ xác nhận và ký.
+- **Audit theo test case** nằm trong file cases và Excel. Mỗi ca AI sinh có mã case, nguồn `P-xxx`, nhãn `VALID` / `INVALID` / `INCOMPLETE`, lý do và bản sửa nếu cần. `AI_Audit_Report.md` có **một hàng tóm tắt bộ test cho mỗi API** và link sang bảng chi tiết.
+- **Bước chốt sau khi Vỹ duyệt** gồm đồng bộ log, cập nhật hàng Audit liên quan, cập nhật README/Report rồi commit cùng sản phẩm của bước đó. Giữ commit riêng cho `generate`, `audit`, `extend`, `execute` của từng API. `_data/interactions.json` giữ local để chống trùng và đối chiếu. Hai bản PDF được xuất khi đóng gói bài nộp.
+
+## 2. Nguồn transcript và cách đồng bộ
+
+Mình đã kiểm tra **JSONL gốc của chính phiên này** trong `[đường dẫn transcript đã ẩn]/`. Nguồn có ID, nội dung và timestamp UTC riêng cho từng tin nhắn đã kiểm tra. Prompt đọc đề sẽ là **`P-000`**, ghi lúc **13:35:51.946 ngày 06/12/2026 (UTC+7)**. Phản hồi tiến độ và câu trả lời cuối của lượt đó lần lượt có mốc **13:35:54.108** và **13:37:16.712**.
+
+Khi chốt, mình sẽ lấy prompt thật của Vỹ và lời Codex hiển thị, gồm cả tiến độ, phản hồi bị sửa và lượt sửa sau đó. Mình giữ thứ tự nguồn, quy đổi timestamp sang `+07:00` và che email, đường dẫn cá nhân bằng dấu thay thế rõ ràng. ID nguồn trong `_data` giúp đồng bộ lại mà không đổi mã P hay lặp tin nhắn. Bản xuất bỏ qua ngữ cảnh tự chèn, lệnh và kết quả công cụ, cùng các bản ghi nội bộ.
+
+**Giới hạn đã kiểm tra:** JSONL có dữ liệu cho các tin đã được ghi tại thời điểm đọc. Phản hồi chốt xuất hiện sau lần trích sẽ được lấy ở lần đồng bộ kế tiếp. Nếu một đoạn transcript thiếu nội dung hoặc timestamp, mình sẽ ghi rõ khoảng thiếu và giữ nguyên phần có nguồn. Log Claude phụ thuộc vào transcript Vỹ cung cấp.
+
+## 3. Biểu mẫu HW06 yêu cầu
+
+| Tài liệu | Yêu cầu theo đề |
+|---|---|
+| **AI Audit Report và khai báo** | **Bắt buộc.** §1 quy định khai báo và đính kèm Audit. §9, trang 6, yêu cầu phụ lục, câu nguyên văn **“I use AI tools for the following tasks,”** và đủ tên công cụ, ngày giờ, prompt, output cho từng tương tác. Cũng tại §9, skill/rule tự trích log sau phiên là phần **khuyến khích**. |
+| **AI Critique** | **Bắt buộc.** §10, trang 6, yêu cầu **một đoạn 200–300 từ** về chỗ AI sai, thiên lệch hoặc bỏ sót, nguyên nhân và bài học cộng tác. §14, trang 7, yêu cầu nộp cả Audit và Critique ở dạng **Markdown + PDF**. |
+| **AI-03 Disclosure Form riêng** | **Theo PDF HW06, chỉ dùng nếu cần.** Nội dung khai báo vẫn bắt buộc theo §1 và §9. Đề cho dùng nội dung mẫu nếu cần và §14 không liệt kê AI-03 thành tệp nộp riêng. Mẫu AI-03 gốc có hướng dẫn chung về đính kèm, nên sẽ dùng tệp riêng nếu Moodle hoặc giảng viên yêu cầu thêm. |
+| **AI-05 Privacy Checklist** | **Chỉ dùng nếu cần.** §9–10 cho tham khảo mẫu, còn danh mục §14 không liệt kê AI-05. Có thể dùng để tự rà trước khi nộp. |
+
+Theo **§8, trang 5**, Bloom-AI yêu cầu **G9.2 Apply, G9.3 Analyse, G9.4 Collaborate, G9.5 Create**. Audit khai các công cụ thực sự dùng, gồm công cụ AI, Postman + Newman hoặc Karate / RestAssured, và công cụ tùy chọn như Promptfoo, DeepEval hoặc Ragas nếu có dùng. :codex-file-citation{path="[gốc workspace đã ẩn]/HW06/2026.HW06.API Testing_En.pdf" purpose="source"}
+
+## 4. Bài học từ HW05
+
+- **Đối chiếu Markdown với dữ liệu đồng bộ ở mỗi bước chốt.** HW05 có **65 mục P trong Markdown nhưng 60 prompt trong JSON**. Các lượt Codex cuối và log Claude được bổ sung gần lúc nộp, rồi phần khai báo công cụ còn phải cập nhật tiếp. Với HW06, kiểm tra mốc cuối, số prompt và công cụ đã dùng trước mỗi commit chốt. [Prompt Log HW05]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/hw05/ai/PromptLog.md) · [Dữ liệu đồng bộ HW05]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/hw05/ai/_data/interactions.json)
+- **Giữ đúng phiên bản mà lời gốc đã dẫn.** Ở HW05, việc thay link ảnh dxdiag trong log cũ làm sai lịch sử và phải khôi phục link về commit trước. Với HW06, giữ snapshot raw và dùng mốc commit khi dẫn một phiên bản cụ thể. [Audit HW05, dòng 72]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/hw05/ai/AI_Audit_Report.md:72)
+- **Viết cột “Bản sinh viên sửa” ở ngôi “tôi”, đúng người làm.** Ví dụ, nếu Vỹ chỉ ra lỗi và Codex cập nhật case, ghi “Tôi chỉ ra… Codex sửa…”, kèm link lượt review và bản sửa. Chỉ ghi “Tôi đã kiểm tra/chạy/sửa” khi transcript hoặc minh chứng xác nhận Vỹ trực tiếp làm việc đó.
+- **Ghi nguyên nhân sai ngay lúc audit.** HW05 từng thiếu bảng lỗi AI kèm nguyên nhân. Với HW06, lưu căn cứ và bản sửa tại từng case ngay khi review để phần Critique sau này dẫn được ví dụ thật. [Audit HW05, dòng 77]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/hw05/ai/AI_Audit_Report.md:77)
+
+Mình dừng ở bản đề xuất. Chưa tạo tệp, cập nhật log hay commit.
+````
+
+<a id="msg-f4513d910991b482d6dc"></a>
+
+## P-002
+
+- Timestamp: 13:44:35 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đề xuất ghi log mình duyệt, giữ đúng cấu trúc hw06/ai/ và quy trình đồng bộ bạn nêu. Một điều chỉnh: chính sách chung của môn trong đề HW01 (dòng 106 và 121–123, file [gốc workspace đã ẩn]/HW01\2026.HW01.Jobs.Defects.PhysicalProduct_En.docx.md) yêu cầu mọi bài có dùng AI đính kèm AI-02, AI-03 (ký) và AI-05 (ký). Vì HW06 có luật thiếu tài liệu = 0 điểm, mình nộp đủ cả ba: thêm AI_Disclosure.md và AI_Privacy_Checklist.md vào hw06/ai/, phần ký và ngày ký để trống cho mình. Chưa tạo file lúc này, tạo ở bước chốt T00.\
+\
+Tiếp theo, phạm vi mình chọn (giữ bộ FR của HW02/HW04): Pool A FR-02 → POST /api/login, Pool B FR-07 → POST /api/cart, Pool C FR-14 → POST /api/categories. Endpoint phụ (register, GET cart, GET/DELETE categories, users/me) chỉ để setup và kiểm kết quả.\
+Đọc api_specification.md và README.md của SUT (bản local HW05), rồi brainstorm cho mình: mỗi API có những tham số nào, luật FR/SEC nào áp dụng, phần state transition của từng API là gì, rủi ro khi test (lockout, giỏ nằm trong RAM, dữ liệu seed, dọn dữ liệu giữa các lượt chạy), và chỗ nào FR lệch spec. Không đọc code backend: bộ test phải là black-box từ spec và README. Chỉ phân tích, chưa tạo file.
+```
+
+<a id="msg-d7bd3a9887536f406f13"></a>
+
+### Output
+
+#### Phản hồi 1 — 13:44:37 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ đối chiếu ba endpoint đã chọn với README và API spec của bản SUT HW05, rồi kiểm tra các dòng chính sách AI trong đề HW01. Phần kiểm thử sẽ bám hai tài liệu SUT và chỉ phân tích trong chat.
+```
+
+<a id="msg-6d5d8d0b6b9ba5dffbfe"></a>
+
+#### Phản hồi 2 — 13:45:49 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình thấy hai chỗ cần ghi rõ khi thiết kế test: API spec bỏ qua ngưỡng khóa đăng nhập và điều kiện quyền admin khi tạo danh mục, trong khi README nêu cả hai. Mình sẽ dùng skill domain-bva-testing để rà các ràng buộc đầu vào và đánh dấu những chỗ tài liệu còn bỏ ngỏ.
+```
+
+<a id="msg-a1871ad6ffb71c48d35c"></a>
+
+#### Phản hồi 3 — 13:46:49 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Mình đã đối chiếu chính sách chung của môn. Ở bước chốt T00, hồ sơ `hw06/ai/` sẽ có đủ **AI-02, AI-03 và AI-05**, bổ sung `AI_Disclosure.md` và `AI_Privacy_Checklist.md` theo cấu trúc đã duyệt. Các ô chữ ký và ngày ký để trống cho Vỹ. [Chính sách AI của môn]([gốc workspace đã ẩn]/HW01/2026.HW01.Jobs.Defects.PhysicalProduct_En.docx.md:104)
+
+## Pool A · FR-02 · `POST /api/login`
+
+- **Tham số.** Body JSON có `email` và `password`, đều là chuỗi. Tài khoản có thể được tạo qua `POST /api/register` theo FR-01. Quy tắc mật khẩu mạnh của FR-01 dùng cho bước đăng ký. Với login, điều cần kiểm là cặp thông tin có khớp tài khoản hay không. [API spec §1.1–1.2]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:11) · [README FR-01–02]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:30)
+- **Luật và trạng thái.** FR-02 yêu cầu mỗi lần đăng nhập sai tăng bộ đếm đúng một đơn vị. Chuỗi quan sát là **chưa sai → sai 1 lần → sai 2 lần → sai lần thứ 3, khóa 30 giây → cho đăng nhập lại khi hết khóa**. Dùng mật khẩu đúng để quan sát tài khoản có đăng nhập được trong và sau cửa sổ khóa. Một lần đăng nhập thành công xen giữa hai chuỗi sai kiểm được chữ *liên tiếp* trong FR-02. Dùng `GET /api/users/me` để xác minh JWT mới đại diện đúng tài khoản theo SEC-02. [README FR-02]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:38) · [API spec §2.1]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:57)
+- **Chỗ lệch hoặc thiếu.** API spec chỉ nêu **`200 OK` với JWT `token` và thông tin `user`**. Ngưỡng khóa, thời gian khóa và yêu cầu lỗi không tiết lộ chi tiết đến từ README. Hai tài liệu chưa chốt mã HTTP khi sai hoặc bị khóa, hay các trường cụ thể trong `user`. Kiểm tra định dạng email bằng HTML5 cũng là yêu cầu của form, nên việc API nhận email sai định dạng cần được ghi là điểm khảo sát nếu chưa có quy tắc riêng cho POST. [API spec §1.2]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:23) · [README FR-02]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:38)
+- **Rủi ro khi chạy.** Dùng tài khoản riêng cho từng chuỗi lockout và giữ tài khoản seed Admin/User cho setup. Chạy tuần tự các request trong cùng một chuỗi. Ghi thời gian quanh lần sai thứ ba và chừa khoảng cách với mốc 30 giây khi kiểm trước và sau khóa, vì độ trễ HTTP dễ làm ca sát mốc dao động.
+
+## Pool B · FR-07 · `POST /api/cart`
+
+- **Tham số.** Header `Authorization: Bearer <token>` theo SEC-02. Body mẫu có `id` của sản phẩm, `name`, `price` và `quantity`. FR-06 nêu **số lượng là số nguyên dương, tối thiểu 1** ở ô chọn số lượng trước khi thêm giỏ. Đây là căn cứ nghiệp vụ cho miền `quantity`, còn API spec chưa ghi rõ cách POST xử lý số lẻ, thiếu trường hoặc sai kiểu. [API spec §4.1–4.2]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:110) · [README FR-06–07]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:83)
+- **Luật và trạng thái.** **Giỏ rỗng → thêm sản phẩm A, có một dòng → thêm lại A, vẫn một dòng với số lượng tăng → thêm B, có thêm dòng riêng.** Dùng `GET /api/cart` trước và sau POST để quan sát số dòng và số lượng. Hai tài khoản riêng giúp kiểm tra giỏ có được cách ly theo người dùng. [README FR-07]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:93) · [API spec §4.1–4.2]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:110)
+- **Chỗ lệch hoặc thiếu.** Quy tắc gộp dòng nằm trong FR-07. Spec có `name` và `price` trong body mẫu nhưng chưa nói server lấy giá và tên từ danh mục hay từ request, hoặc xử lý thế nào khi chúng lệch với `id`. FR-08 yêu cầu backend tự tính **tổng khi checkout**, nên riêng FR đó chưa đủ để ấn định hành vi của POST cart. Spec cũng chưa mô tả response schema của POST/GET cart. [README FR-07–08]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:93) · [API spec §4.2]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:117)
+- **Rủi ro khi chạy.** Hai tài liệu chưa xác nhận giỏ nằm trong RAM. Nếu môi trường thực tế lưu giỏ theo tiến trình, restart giữa POST và GET có thể làm mất trạng thái; chạy lại trên cùng tài khoản và tiến trình có thể cộng dồn. Dùng user mới cho các kịch bản độc lập và xác nhận giỏ rỗng bằng GET. Chọn sản phẩm fixture có thật trong môi trường chạy, vì `id: 1` trong tài liệu chỉ là ví dụ.
+
+## Pool C · FR-14 · `POST /api/categories`
+
+- **Tham số và quyền.** Body JSON có `name`. FR-14 yêu cầu tên bắt buộc và không được để trống. Theo FR-12, SEC-02 và SEC-03, POST cần **JWT hợp lệ với `role = 'admin'`**. JWT hợp lệ của user thường vẫn phải bị từ chối khi tạo danh mục. [API spec §3.4]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:102) · [README FR-12–14]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:174)
+- **Luật và trạng thái.** **Danh mục thử nghiệm chưa tồn tại → admin POST thành công → GET thấy bản ghi mới.** Request bị từ chối vì quyền hoặc vì thiếu tên phải giữ nguyên danh sách. Khi dọn, dùng DELETE với ID đã xác minh thuộc lượt chạy rồi GET lại để xác nhận bản ghi đã biến mất. [README FR-12–14]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:174) · [API spec §3.4]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:102)
+- **Chỗ lệch hoặc thiếu.** §3.4 của API spec liệt kê POST nhưng bỏ qua điều kiện quyền admin và chỉ đưa body ví dụ. Spec còn liệt kê `PUT /api/categories/:id`, trong khi FR-14 chỉ nêu thêm, xem và xóa. Với POST, quy tắc trim tên, tên trùng, độ dài tối đa, mã thành công và response schema đều chưa được xác định. Nên ghi các điểm này là câu hỏi khảo sát trước khi đặt expected cứng. [API spec §3.4]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/api_specification.md:102) · [README FR-14]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:186)
+- **Rủi ro khi chạy.** Dùng tên riêng theo lượt và lấy danh sách ban đầu để phân biệt bản ghi mới với dữ liệu seed. Dọn theo **ID đã xác minh**, kể cả khi assertion thất bại sau khi POST đã tạo bản ghi. Cách này cũng tránh xóa nhầm danh mục seed đang được sản phẩm tham chiếu. [README FR-15]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:191)
+
+Trong phạm vi black-box này, **SEC-01** về lưu mật khẩu và **SEC-05** về truy vấn tham số hóa là yêu cầu triển khai mà HTTP đơn thuần chưa đủ để xác nhận. **SEC-04** được kiểm tại nơi UI hiển thị dữ liệu. **SEC-06** thuộc cập nhật hồ sơ, còn **SEC-07** thuộc đặt lại mật khẩu. Tất cả request trong lượt chạy, kể cả setup, đối chiếu và dọn dữ liệu, đều mang `X-Student-Id` theo đề HW06. [README §9]([gốc workspace đã ẩn]/HW05/eshop-sut-HW05/README.md:274) :codex-file-citation{path="[gốc workspace đã ẩn]/HW06/2026.HW06.API Testing_En.pdf" purpose="source"}
+
+Mình dừng ở phân tích tài liệu. Chưa đọc code backend, gọi API hay tạo tệp.
+```
+
+<a id="msg-41e5a6b1f1159107941c"></a>
+
+## P-003
+
+- Timestamp: 13:48:48 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Phân tích phạm vi tốt, mình duyệt, chỉ sửa một điểm: bạn loại SEC-01 và SEC-05 khỏi black-box hơi vội.\
+\- SEC-01: spec nói login trả về object user; nếu user chứa trường password thì kiểm được bằng HTTP (schema + bảo mật).\
+\- SEC-05: gửi payload SQLi vào email/name rồi quan sát hành vi là test black-box hợp lệ; không chứng minh được parameterized query nhưng phát hiện được injection.\
+\- SEC-04: API có nhận và lưu tên danh mục chứa HTML/script không cũng nên có case ghi nhận, vì nó đi tới UI admin.\
+Ghi nhớ các điểm này cho bước sinh test, chưa cần viết lại phân tích.\
+\
+Giờ làm tiếp, dừng ở cuối để mình review:\
+1\. Tạo repo công khai độc lập tranquocvy/eshop-sut-HW06 (không dùng gh repo fork, không đụng repo cũ), nội dung gốc từ ttbhanh/eshop-sut tại 85af3ba, giữ remote upstream, bật Issues. Commit bằng -c user.name/-c user.email noreply như các HW trước, không sửa git config global.\
+2\. Tạo khung hw06/ (ai/ theo cấu trúc đã duyệt, inputs/, cases/, collections/, data/, reports/, evidence/, skills/) và README khung có bảng tự chấm 30/30/30/10 để trống.\
+3\. Đồng bộ PromptLog.md đợt đầu từ transcript session này: từ P-000 (đọc đề) đến prompt này, đúng quy ước đã duyệt. Chưa tạo Audit/Disclosure/Privacy/Critique.\
+4\. Commit 1 commit "docs(hw06): set up workspace and initial prompt log" gồm khung hw06 và PromptLog, push, báo hash và link repo. Lưu ý phản hồi chốt của lượt này sẽ vào log ở lần đồng bộ sau.
+```
+
+<a id="msg-3a71d454d860e4269b78"></a>
+
+### Output
+
+#### Phản hồi 1 — 13:49:16 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình ghi nhận ba điểm cần giữ khi sinh test về trường `password`, đầu vào bất thường và tên danh mục có markup. Giờ mình sẽ dựng repo độc lập từ commit `85af3ba` và đồng bộ PromptLog từ transcript thật đến prompt giao việc này.
+```
+
+<a id="msg-32f4b385a2408c13f09a"></a>
+
+#### Phản hồi 2 — 13:50:30 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Checkout mới đã ở đúng commit `85af3ba` và giữ remote `upstream`. Transcript có đủ timestamp cho bốn prompt trong phạm vi; mình sẽ đối chiếu bản log với nguồn và kiểm tra phần che đường dẫn trước khi công khai.
+```
+
+<a id="msg-853645b086cbb4f5394c"></a>
+
+#### Phản hồi 3 — 13:52:25 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+PromptLog đã qua đối chiếu với transcript và kiểm tra thông tin cá nhân. Log có bốn prompt và chín phản hồi trước mốc chốt. Commit local đã xong; mình sẽ push rồi xác minh repo công khai, Issues và hash trên GitHub.
+```
+
+<a id="msg-1ce4542e29162a7b2b32"></a>
+
+#### Phản hồi 4 — 13:52:59 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã tạo [repo công khai `tranquocvy/eshop-sut-HW06`](https://github.com/tranquocvy/eshop-sut-HW06) từ `85af3ba`. Repo độc lập, đã bật Issues và giữ `upstream` trỏ tới `ttbhanh/eshop-sut`.
+
+Đã push đúng một commit lên `main` — [`e786d7f72c39015301e0b25ea42e3f0693c87e41`](https://github.com/tranquocvy/eshop-sut-HW06/commit/e786d7f72c39015301e0b25ea42e3f0693c87e41). Commit dùng danh tính noreply qua `git -c`.
+
+- [Khung `hw06/` và bảng tự chấm 30/30/30/10](https://github.com/tranquocvy/eshop-sut-HW06/tree/main/hw06) đã sẵn sàng để review. Các ô điểm tự chấm để trống.
+- [PromptLog.md](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/hw06/ai/PromptLog.md) có bốn prompt `P-000`–`P-003` và chín phản hồi, với timestamp UTC+7 và đường dẫn cá nhân đã được che. Dữ liệu đồng bộ `_data` giữ local.
+
+Mình dừng ở đây để Vỹ review. Phản hồi chốt này sẽ vào log ở lần đồng bộ sau.
+```
+
+<a id="msg-091ee5c9e4a28da739e7"></a>
+
+## P-004
+
+- Timestamp: 13:57:53 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Mình muốn repo luôn ở dạng bộ nộp hoàn chỉnh ngay từ commit đầu. Bỏ commit e786d7f và làm lại thành một commit duy nhất trên 85af3ba. Dừng ở cuối để mình review.\
+\
+1\. Giữ nguyên khung hw06/ và PromptLog hiện có, bổ sung trong hw06/ai/ theo mẫu gốc (AI-02/03/05 ở thư mục HW01/HW02) và cách trình bày của HW05:\
+&#x20;  \- AI_Audit_Report.md: mục 1 thông tin sinh viên; mục 2 câu khai báo nguyên văn "I use AI tools for the following tasks," kèm danh sách việc đã dùng AI tới giờ (T00); mục 3 bảng 5 cột theo artifact, có các hàng cho artifact T00 đã có: tóm tắt đề (P-000, bổ sung 3 điểm ở P-001), đề xuất quy ước ghi log (P-001, điều chỉnh AI-03/05 ở P-002), phân tích phạm vi 3 API (P-002, sửa phần SEC-01/04/05 ở P-003), khung repo và README (P-003). Bạn đề xuất Verdict và Lý do; cột "Bản sinh viên sửa" viết ngôi "tôi" và dẫn P-xxx. Mục 4 thống kê; mục 5 xác nhận để trống.\
+&#x20;  \- AI_Disclosure.md (AI-03) và AI_Privacy_Checklist.md (AI-05): điền phần đã biết chắc, chữ ký và ngày ký để trống, mục chưa đủ căn cứ thì chưa tick.\
+&#x20;  \- AI_Critique.md: chỉ tiêu đề và yêu cầu 200–300 từ, nội dung để trống, mình tự viết.\
+2\. Tạo hw06/Report.md khung theo đề (phạm vi, quy trình 5 bước cho từng API, Postman features, CI/CD, Agent Skill, bug, kết luận, phụ lục AI), mục chưa làm ghi "Chưa thực hiện". Tạo hw06/GitCommitLog.txt theo quy ước HW05.\
+3\. Cập nhật README: link đủ các file trên.\
+4\. Đồng bộ PromptLog tới prompt này.\
+5\. Git: reset mềm về 85af3ba (git reset --soft 85af3ba), tạo một commit "docs(hw06): set up submission workspace and AI forms" bằng -c user.name/-c user.email noreply như trước. Push bằng git push --force-with-lease=refs/heads/main:e786d7f72c39015301e0b25ea42e3f0693c87e41 origin main (không dùng --force trơn). Xác nhận trên remote: lịch sử chỉ còn 2f9bf2b → 85af3ba → commit mới, e786d7f không còn trên main. Báo hash.\
+6\. Dừng chờ mình duyệt Verdict các hàng Audit.
+&#x20;  \- Bỏ file PromptLog_Claude.md và link tới nó trong README khỏi commit này; mình sẽ tự thêm phần log đó lúc đóng gói nộp.
+```
