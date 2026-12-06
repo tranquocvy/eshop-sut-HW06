@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-018, prompt giao chốt bước generate FR-02. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Phạm vi bản đồng bộ này kết thúc ở P-023, prompt duyệt phân bố verdict cuối và giao chốt audit FR-02. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -1365,4 +1365,299 @@ Stage 6 mình nhận để audit. Trước khi audit, chốt bước generate đ
 2\. Đồng bộ PromptLog tới prompt này; thêm hàng Audit theo artifact cho output 6 stage của FR-02 (P-012 đến P-017): bạn đề xuất Verdict, cột sửa ngôi "tôi" dẫn P-xxx theo những gì mình đã chốt ở mỗi stage (stage 1 thiếu kiểm user.password; stage 2 có quyết định trim/hoa thường/body/trường thừa; stage 3 bạn từ chối payload SQL injection, mình sẽ tự bổ sung; stage 4, 5 mình chốt oracle). Hàng stage 6 chỉ ghi "bộ 56 case, chờ audit từng case".\
 3\. Đổi Verdict hàng T01a thành INCOMPLETE như đã ghi nhận.\
 4\. Commit raw + bản duyệt các stage + cases DRAFT + AI files: "test(hw06): generate FR-02 login cases with AI", push, cập nhật GitCommitLog.txt, báo hash.
+```
+
+<a id="msg-1619a2e4070cfb50e4a9"></a>
+
+### Output
+
+#### Phản hồi 1 — 16:15:51 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ chốt bước generate riêng, giữ nguyên `fr02-login.json` và các bản raw. Mình sẽ đồng bộ PromptLog đến P-018, cập nhật Audit rồi kiểm hash của bộ case trước khi commit và push.
+```
+
+<a id="msg-053f16a9c82aa6b0cbab"></a>
+
+#### Phản hồi 2 — 16:17:54 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+PromptLog đã đồng bộ đến P-018. Bản công khai ghi rõ chỗ lược chi tiết bypass xác thực. Mình đã kiểm lại SHA-256 của bộ 56 ca và các tệp raw; chúng giữ nguyên trước khi commit.
+```
+
+<a id="msg-7e5ed9739adc48998151"></a>
+
+#### Phản hồi 3 — 16:18:31 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã chốt bước **generate FR-02** và push lên `main` tại [`82ad7159d0c7a23b061a1581e0ec5e09bc04137a`](https://github.com/tranquocvy/eshop-sut-HW06/commit/82ad7159d0c7a23b061a1581e0ec5e09bc04137a). Đã xác minh [bộ 56 case DRAFT](https://github.com/tranquocvy/eshop-sut-HW06/blob/82ad7159d0c7a23b061a1581e0ec5e09bc04137a/hw06/cases/fr02-login.json) giữ nguyên từng byte.
+
+- PromptLog đã đồng bộ đến **P-018**. Bản công khai có đánh dấu chỗ lược chi tiết bypass xác thực.
+- [Audit Report](https://github.com/tranquocvy/eshop-sut-HW06/blob/82ad7159d0c7a23b061a1581e0ec5e09bc04137a/hw06/ai/AI_Audit_Report.md) đã đổi **T01a** thành `INCOMPLETE` và thêm sáu hàng FR-02. Verdict đề xuất là **stage 1 `INCOMPLETE`**, **stage 2–5 `VALID`**. Stage 6 ghi đúng **“bộ 56 case, chờ audit từng case”** và để trống Verdict.
+- GitCommitLog ghi đến `fb05335` theo quy ước xuất log trước commit chứa tệp. Đầu vào Cart và Categories vẫn ở local, ngoài phạm vi commit FR-02.
+
+Mình dừng tại mốc generate để Vỹ audit.
+```
+
+<a id="msg-425815bd0138036f669c"></a>
+
+## P-019
+
+- Timestamp: 16:19:15 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Audit từng case FR-02. Đây là kết quả review của mình, bạn ghi vào audit.verdict / reason / revision của từng case, sửa case theo đây, giữ nguyên ID và source AI:\
+1\. Mọi case kỳ vọng 4xx ở request chính (CSV và REQUEST) đang không kiểm vắng token, dù mình đã chốt ở stage 1 và schema login-error-json ở stage 5 không được case nào dùng. → INCOMPLETE; sửa: gắn schemaRef login-error-json (hoặc assertion absent token) cho request chính và cho các bước before/after kỳ vọng 4xx.\
+2\. FR02-001 và FR02-055: thiếu đối chiếu id/email giữa response login và users/me đã chốt ở stage 5. → INCOMPLETE; sửa: thêm bước users/me và assertion equals cho FR02-001, thêm equals cho bước after của FR02-055.\
+3\. FR02-021: không thể hiện quyết định "email chưa đăng ký và sai mật khẩu trả cùng mã, cùng thông báo". → INCOMPLETE; sửa: thêm bước before gửi email chưa đăng ký với cùng mật khẩu sai, capture thông báo, request chính so sánh equals.\
+4\. FR02-018: oracle ghi SPEC nhưng spec không nói gì về địa chỉ có dấu cộng → INCOMPLETE; sửa thành CONVENTION kèm lý do.\
+5\. FR02-020 và FR02-034: là lớp miền hợp lệ (dấu nháy trong văn bản) nhưng gắn SECURITY dù không kiểm injection → INCOMPLETE; sửa: bỏ tag SECURITY, giữ DOMAIN.\
+6\. Các case còn lại: bạn tự rà theo bản đã duyệt các stage và đề xuất VALID/INVALID/INCOMPLETE kèm lý do cụ thể; đánh dấu rõ case nào do bạn đề xuất verdict để mình xác nhận.\
+7\. Skill: cho schema/generator hỗ trợ khai báo lớp mã "4xx" thay vì liệt kê 100 mã, rồi đổi các case tương ứng. Ghi nhận (chưa làm): runner chưa gửi được body rỗng và JSON sai cú pháp; SEC-02 thiếu các lớp thiếu header và sai/thiếu chữ ký. Các lớp này mình sẽ xử lý ở bước extend.\
+Chạy validate. Báo mình bảng thống kê verdict (số và tỷ lệ) và danh sách case bạn tự đề xuất verdict. Chưa build, chưa commit.
+```
+
+<a id="msg-a3d0358bc6f08c776682"></a>
+
+### Output
+
+#### Phản hồi 1 — 16:20:13 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ ghi verdict của Vỹ vào các case được chỉ định và đánh dấu riêng verdict Codex đề xuất cho những ca còn lại. Mình sẽ giữ nguyên ID và nguồn AI, bổ sung các kiểm tra HTTP còn thiếu, rồi chạy validator và dừng trước bước build.
+```
+
+<a id="msg-448c4a88e6bee11c64f4"></a>
+
+#### Phản hồi 2 — 16:23:50 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Có một điểm chung ở các ca Codex đề xuất verdict: schema body `login-200` kiểm được cấu trúc nhưng bản generate chưa kiểm media type `application/json` đã chốt. Mình đã thêm phép kiểm này và sẽ kiểm các nhánh mới bằng JSON mẫu, không gọi API.
+```
+
+<a id="msg-6a6c5ac80df2a3dc761c"></a>
+
+#### Phản hồi 3 — 16:25:07 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã audit [56 case FR-02]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr02-login.json), giữ nguyên ID, `source: AI` và trạng thái `DRAFT`. `generate.mjs validate` chạy thành công. Thêm **24 kiểm tra mô phỏng response** cũng đạt, không gọi API.
+
+| Verdict của bản AI ban đầu | Số ca | Tỷ lệ |
+|---|---:|---:|
+| `VALID` | 0 | 0% |
+| `INVALID` | 0 | 0% |
+| `INCOMPLETE` | 56 | 100% |
+
+Trong đó **47 ca theo review của Vỹ** và **9 ca do Codex đề xuất**:
+
+- `FR02-017`, `035`, `036`, `047` thiếu kiểm Content-Type của login 200.
+- `FR02-048` chỉ kiểm vai trò xung đột bằng nhãn `guest`, hẹp hơn biến thể đã chốt, đồng thời thiếu kiểm Content-Type.
+- `FR02-049`, `052`, `053` thiếu kiểm vắng token ở các bước login sai.
+- `FR02-056` chỉ kiểm mã từ chối, thiếu kiểm vắng `token`, `id` và `email` trong body.
+
+Đã sửa đối chiếu `id/email` ở `FR02-001` và `055`, so cùng mã và thông báo ở `FR02-021`, đổi oracle của `FR02-018`, bỏ nhãn `SECURITY` ở `FR02-020/034` và thay danh sách 100 mã bằng `4xx`. Schema lỗi áp dụng khi body parse được JSON theo stage 5.
+
+Ghi nhận cho bước extend: body rỗng, JSON sai cú pháp và các ca SEC-02 độc lập cho thiếu Bearer, sai hoặc thiếu chữ ký. `FR02-055` đã có bước đối chứng thiếu Bearer trong chuỗi khóa.
+
+Mình dừng để Vỹ xác nhận chín verdict đề xuất. Chưa build, chạy Newman hay commit.
+```
+
+<a id="msg-65e817de9a3332354a55"></a>
+
+## P-020
+
+- Timestamp: 16:26:54 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Audit FR-02 mình duyệt, gồm cả 9 verdict bạn tự đề xuất. Chốt bước audit đúng thứ tự:\
+1\. Chuyển các case đã audit sang status APPROVED (giữ audit.verdict của bản AI, phần sửa ghi ở revision).\
+2\. Đồng bộ PromptLog tới đây; thêm hàng Audit theo artifact cho lượt audit (P-019). Commit "test(hw06): audit FR-02 login cases", push, cập nhật GitCommitLog.txt, báo hash.\
+Dừng chờ mình giao bước extend.
+```
+
+<a id="msg-c809b0146e2079d6214c"></a>
+
+### Output
+
+#### Phản hồi 1 — 16:27:07 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ chuyển 56 ca đã duyệt sang `APPROVED`, giữ nguyên verdict và revision của từng ca. Commit audit sẽ gồm cả các thay đổi schema và generator cần thiết để đọc bộ case này. Mình sẽ đồng bộ log, push rồi dừng trước extend.
+```
+
+<a id="msg-60a2a33704c35fb68ccc"></a>
+
+#### Phản hồi 2 — 16:29:05 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã chốt audit FR-02 và xác nhận commit [`f6f1afd`](https://github.com/tranquocvy/eshop-sut-HW06/commit/f6f1afd92dc8d448151823dca4b4bd49e2a0e136) trên `origin/main`.
+
+- Cả 56 case đã chuyển sang `APPROVED` và qua `validate`. Verdict `INCOMPLETE` của bản AI được giữ nguyên, cùng nội dung sửa trong `audit.revision`.
+- `PromptLog.md` đã đồng bộ đến P-020. `AI_Audit_Report.md` đã có hàng audit P-019, ghi nhận bạn duyệt cả 9 verdict Codex đề xuất.
+- `GitCommitLog.txt` đã cập nhật đến commit cha `82ad715`, theo quy ước ghi lịch sử trước commit hiện tại.
+
+Mình dừng ở đây, chờ bạn giao bước extend.
+```
+
+<a id="msg-dd17694d921400310528"></a>
+
+## P-021
+
+- Timestamp: 16:36:11 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Audit FR-02 ở f6f1afd bị sai phương pháp: 56/56 cùng INCOMPLETE là không hợp lý, verdict phải phản ánh chất lượng bản AI gốc và ra phân bố thật. Audit lại, rồi amend chính commit f6f1afd (một commit audit duy nhất), không tạo commit "revise" riêng.\
+\
+Tiêu chí verdict (đánh giá bản AI gốc ở commit generate 82ad715, không tính oracle mình thêm sau):\
+\- VALID: expected đúng VÀ bản AI gốc đã đủ assertion case đó cần. Case 200 có schemaRef login-200 (đã cấm password) và case 400 miền cơ bản assert đúng mã, không thiếu theo quyết định stage → VALID.\
+\- INCOMPLETE: expected đúng nhưng bản AI gốc thiếu oracle đã chốt ở stage 1-5: vắng token ở case lỗi, đối chiếu id/email login↔users-me, so cùng mã/thông báo (FR02-021), body check SEC-02.\
+\- INVALID: bản AI gốc sai — oracle sai (FR02-018 SPEC thay vì CONVENTION), nhãn kỹ thuật sai (FR02-020/034 gắn SECURITY cho case miền hợp lệ).\
+Bỏ "thiếu kiểm Content-Type" làm căn cứ hạ verdict; nếu thêm Content-Type thì coi là cải tiến, không hạ verdict vì nó. Giữ nguyên các bản sửa đã làm (chúng vẫn áp dụng), chỉ chỉnh audit.verdict và reason.\
+\
+Trước khi commit: báo mình bảng phân bố mới (VALID/INVALID/INCOMPLETE, số và tỷ lệ) và danh sách case từng nhóm để mình soát. CHỈ sau khi mình duyệt mới amend f6f1afd và push --force-with-lease đúng hash f6f1afd, cập nhật AI_Audit_Report (mục 4, hàng P-019) và PromptLog cho khớp. Chưa làm gì ngoài việc chỉnh verdict lúc này.
+```
+
+<a id="msg-25fadac60085719992e6"></a>
+
+### Output
+
+#### Phản hồi 1 — 16:36:13 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng skill `eshop-api-test-generator` để đối chiếu từng ca ở `82ad715` với các quyết định stage 1–5. Lượt này mình chỉ sửa `audit.verdict` và `audit.reason`, rồi gửi danh sách từng nhóm để bạn soát.
+```
+
+<a id="msg-76e21dd06ba085dbb346"></a>
+
+#### Phản hồi 2 — 16:37:14 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Bản gốc có schema `login-200` và dùng đúng ở nhiều ca thành công. Với nhóm `400`, mình áp tiêu chí `VALID` cho các ca chỉ kiểm miền đầu vào. Mình giữ `INCOMPLETE` cho khoảng trắng đầu/cuối email và mật khẩu rỗng vì bảng stage 2 ghi riêng yêu cầu vắng token cho các lớp đó.
+```
+
+<a id="msg-254ed4ac2adb0805bb33"></a>
+
+#### Phản hồi 3 — 16:38:10 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã rà lại 56 ca FR-02 theo bản AI gốc `82ad715`. Mình chỉ sửa `audit.verdict` và `audit.reason`. Các bản sửa và trạng thái `APPROVED` được giữ nguyên. Cả 56 ca đều qua `validate`. [fr02-login.json](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr02-login.json)
+
+| Verdict | Số ca | Tỷ lệ | Case ID |
+|---|---:|---:|---|
+| `VALID` | 29 | 51,79% | FR02-003–014, FR02-017, FR02-019, FR02-022–027, FR02-035–036, FR02-040–045, FR02-047 |
+| `INVALID` | 3 | 5,36% | FR02-018, FR02-020, FR02-034 |
+| `INCOMPLETE` | 24 | 42,86% | FR02-001–002, FR02-015–016, FR02-021, FR02-028–033, FR02-037–039, FR02-046, FR02-048–056 |
+
+Hai quyết định để bạn soát:
+
+- `FR02-015`, `FR02-016` và `FR02-028` là `INCOMPLETE` vì stage 2 ghi riêng yêu cầu vắng token cho lớp khoảng trắng đầu/cuối email và mật khẩu rỗng. Các ca `400` kiểm miền cơ bản được chấm `VALID`.
+- `FR02-048` là `INCOMPLETE` vì bản AI đã kiểm `user.role` với giá trị gửi vào là `guest`, còn thiếu biến thể `admin` đã chốt ở P-014.
+
+Commit `f6f1afd` và hồ sơ AI vẫn giữ nguyên. Mình chờ bạn duyệt bảng này trước khi cập nhật hồ sơ, amend và push.
+```
+
+<a id="msg-92ce60f9679a0ab47cde"></a>
+
+## P-022
+
+- Timestamp: 16:41:27 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Bảng phân bố gần đúng, sửa một chỗ không nhất quán rồi mới amend. Ở bản generate, các case lỗi nhập liệu 400 đang bị chấm không đều: FR02-005/006 VALID nhưng FR02-015/016/028 INCOMPLETE, cùng lớp và cùng lý do thiếu vắng-token.\
+\
+Tinh chỉnh oracle vắng-token và ghi rõ là quy ước (CONVENTION) trong reason:\
+\- Case 400 do lỗi nhập liệu (thiếu trường, null, sai kiểu, email/body sai định dạng): chỉ cần assert 400 → VALID nếu bản gốc đã đúng mã.\
+\- Case thất bại xác thực (sai mật khẩu, email chưa đăng ký, đang khóa, và FR02-046 vì gửi credentials thật sai Content-Type): bắt buộc kiểm vắng token → thiếu ở bản gốc = INCOMPLETE.\
+\
+Theo đó, chuyển FR02-015, FR02-016, FR02-028 sang VALID (đồng nhất với FR02-005/006). Giữ nguyên phần còn lại, gồm 3 INVALID (018, 020, 034) và FR02-046 INCOMPLETE.\
+\
+Phân bố cuối phải là VALID 32 / INVALID 3 / INCOMPLETE 21. Chạy validate, báo lại bảng và danh sách từng nhóm để mình xác nhận. Sau khi mình duyệt mới amend f6f1afd, push --force-with-lease đúng hash, cập nhật AI_Audit_Report (mục 4, hàng P-019) và PromptLog. Chưa amend lúc này.
+```
+
+<a id="msg-c590b3634b0f552dd192"></a>
+
+### Output
+
+#### Phản hồi 1 — 16:41:29 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ áp dụng quy ước chấm vừa chốt, đổi ba ca sang `VALID` và ghi rõ vì sao nhóm lỗi nhập liệu và nhóm thất bại xác thực có yêu cầu assertion khác nhau. Sau đó mình sẽ chạy validate và gửi lại danh sách để bạn xác nhận.
+```
+
+<a id="msg-0d9d2f998cfb8df98449"></a>
+
+#### Phản hồi 2 — 16:42:05 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã chuyển `FR02-015`, `FR02-016` và `FR02-028` sang `VALID`. Các verdict còn lại và toàn bộ `revision` được giữ nguyên. Cả 56 ca đều qua `validate`. [fr02-login.json](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr02-login.json)
+
+| Verdict | Số ca | Tỷ lệ | Case ID |
+|---|---:|---:|---|
+| `VALID` | 32 | 57,14% | FR02-003–017, FR02-019, FR02-022–028, FR02-035–036, FR02-040–045, FR02-047 |
+| `INVALID` | 3 | 5,36% | FR02-018, FR02-020, FR02-034 |
+| `INCOMPLETE` | 21 | 37,50% | FR02-001–002, FR02-021, FR02-029–033, FR02-037–039, FR02-046, FR02-048–056 |
+
+`audit.reason` ghi rõ quy ước `CONVENTION`: kiểm đúng mã `400` là đủ cho ca lỗi nhập liệu. Ca thất bại xác thực phải kiểm vắng token, kể cả `FR02-046` vì gửi thông tin đăng nhập hợp lệ với `Content-Type` sai.
+
+Mình chờ bạn xác nhận bảng trước khi cập nhật Audit Report và PromptLog, amend `f6f1afd` rồi push.
+```
+
+<a id="msg-c554b954d95f431750f3"></a>
+
+## P-023
+
+- Timestamp: 16:44:40 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Bảng cuối mình duyệt: VALID 32, INVALID 3, INCOMPLETE 21. Tiến hành chốt audit:\
+1\. Cập nhật AI_Audit_Report (mục 4 thống kê theo verdict case của FR-02, và hàng audit P-019 ghi lại việc rà soát phân bố), PromptLog đồng bộ tới đây.\
+2\. Amend commit f6f1afd (vẫn là một commit "test(hw06): audit FR-02 login cases"), push --force-with-lease đúng hash f6f1afd. Xác nhận trên remote lịch sử vẫn là fb05335 → feat skill... → 82ad715 generate → commit audit mới, báo hash.\
+Dừng chờ mình giao bước extend.
 ```

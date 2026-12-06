@@ -1,6 +1,6 @@
 # HW06 · AI Audit Report
 
-*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict của các stage FR-02 là đề xuất của Codex để tôi rà soát.*
+*Tôi đã duyệt hồ sơ T00 ở [P-008](PromptLog.md#p-008) và T01 ở [P-011](PromptLog.md#p-011), với yêu cầu điều chỉnh Verdict T01a. Verdict các stage generate FR-02 là đề xuất của Codex để tôi rà soát. Tôi đã duyệt phân bố verdict cuối của FR-02 ở [P-023](PromptLog.md#p-023).*
 
 ## 1. Thông tin sinh viên
 
@@ -28,6 +28,7 @@ I use AI tools for the following tasks,
 - Sửa runner để lưu hai body trong HTML và che thông tin token, kiểm lại đầu ra và cài skill local qua junction tới repo.
 - Trích đầu vào black-box của ba API từ commit 85af3ba, rồi dùng AI thiết kế model, phân hoạch, trạng thái, ánh xạ SEC và schema phản hồi của FR-02 theo từng prompt.
 - Ghép bộ FR-02 gồm 56 ca AI ở trạng thái DRAFT, lập bảng phủ các stage và chạy validator cho bản generate.
+- Ghi audit từng ca FR-02 theo review của tôi, rà các oracle còn thiếu, sửa case và cập nhật skill để kiểm các phép đối chiếu response cùng lớp 4xx.
 - Review và soạn prompt với Claude theo quy trình tôi đã nêu ở [P-001](PromptLog.md#p-001).
 
 Công cụ đã dùng đến T00 là **OpenAI Codex** và **Claude**. Công cụ, thời gian, prompt và phản hồi của Codex nằm trong [Prompt Log](PromptLog.md). Tôi sẽ bổ sung transcript Claude khi đóng gói bộ nộp.
@@ -53,19 +54,33 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-02 · Stage 4 · OpenAI Codex · [P-015](PromptLog.md#p-015) | [Ánh xạ SEC-01–SEC-07](raw/fr02-login/04-security-P-015.md) | VALID | Bản thô ánh xạ đủ bảy SEC, chỉ ra dấu hiệu kiểm được qua HTTP và các yêu cầu nằm ngoài phạm vi. Quy tắc từ chối JWT và TTL có nguồn rõ ràng để sinh viên chốt. | Tôi chốt JWT không hợp lệ gọi users/me trả 401 hoặc 403 và body vắng `email`, `id`. Tôi bỏ lớp JWT hết hạn khỏi bộ chấm vì nguồn không có TTL. [P-016](PromptLog.md#p-016) |
 | FR-02 · Stage 5 · OpenAI Codex · [P-016](PromptLog.md#p-016) | [Bốn schema phản hồi Draft-07](raw/fr02-login/05-response-schema-P-016.md) | VALID | Bốn schema biên dịch được và đạt 14 kiểm tra JSON mẫu. Bản thô để mở các trường thiếu đặc tả, nêu riêng phép đối chiếu `id`/`email` giữa login và users/me. | Tôi duyệt hồ sơ users/me ở cấp ngoài hoặc dưới `user` như anyOf đề xuất, và chốt ca thiếu Bearer cũng trả 401 hoặc 403, body vắng `email` và `id`. [P-017](PromptLog.md#p-017) |
 | FR-02 · Stage 6 · OpenAI Codex · [P-017](PromptLog.md#p-017) | [bộ 56 case, chờ audit từng case](../cases/fr02-login.json) | | | |
+| FR-02 · Audit từng case · OpenAI Codex · [P-019](PromptLog.md#p-019) | [Kết quả audit ban đầu](PromptLog.md#msg-6a6c5ac80df2a3dc761c) · [56 case đã duyệt](../cases/fr02-login.json) | INCOMPLETE | Bản audit ban đầu xếp cả 56 ca vào INCOMPLETE và dùng thiếu kiểm Content-Type để hạ verdict. Các bản sửa về token, thông báo lỗi, id/email và lớp 4xx được giữ lại. | Tôi yêu cầu Codex chấm lại theo bản AI gốc ở commit `82ad715` và bỏ Content-Type khỏi căn cứ hạ verdict. Tôi chốt CONVENTION dùng assertion 400 cho lỗi nhập liệu và bắt buộc kiểm vắng token ở các ca thất bại xác thực, gồm FR02-046 vì gửi thông tin đăng nhập hợp lệ với Content-Type sai. Tôi duyệt phân bố cuối gồm 32 VALID, 3 INVALID và 21 INCOMPLETE. [P-021](PromptLog.md#p-021) · [P-022](PromptLog.md#p-022) · [P-023](PromptLog.md#p-023) |
 
 ## 4. Tổng kết đánh giá
 
+### 4.1. Verdict theo artifact
+
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 7 | 50% |
+| VALID | 7 | 46,67% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 7 | 50% |
-| **Tổng có Verdict** | **14** | **100%** |
-| Chờ audit | 1 | |
-| **Tổng artifact** | **15** | |
+| INCOMPLETE | 8 | 53,33% |
+| **Tổng có Verdict** | **15** | **100%** |
+| Bản generate chờ audit tại thời điểm lưu | 1 | |
+| **Tổng artifact** | **16** | |
 
-Tỷ lệ tính trên các artifact đã có Verdict.
+Tỷ lệ tính trên 15 artifact đã có Verdict. Dòng stage 6 giữ ghi nhận ở mốc generate.
+
+### 4.2. Verdict theo test case FR-02
+
+| Verdict | Số test case | Tỷ lệ |
+| --- | ---: | ---: |
+| VALID | 32 | 57,14% |
+| INVALID | 3 | 5,36% |
+| INCOMPLETE | 21 | 37,50% |
+| **Tổng** | **56** | **100%** |
+
+Verdict đánh giá phiên bản AI gốc ở commit `82ad715`. Tôi đã duyệt phân bố cuối và bộ case đã sửa ở trạng thái `APPROVED`. [P-023](PromptLog.md#p-023) · [Bộ case FR-02](../cases/fr02-login.json)
 
 ## 5. Xác nhận
 

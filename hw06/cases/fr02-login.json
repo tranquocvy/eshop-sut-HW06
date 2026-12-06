@@ -105,6 +105,41 @@
         }
       ],
       "additionalProperties": true
+    },
+    "users-me-denied-json": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$ref": "#/definitions/noProfile",
+      "definitions": {
+        "noProfile": {
+          "if": {
+            "type": "object"
+          },
+          "then": {
+            "propertyNames": {
+              "not": {
+                "enum": [
+                  "id",
+                  "email",
+                  "token"
+                ]
+              }
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/noProfile"
+            }
+          },
+          "else": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "items": {
+                "$ref": "#/definitions/noProfile"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "cases": [
@@ -121,7 +156,40 @@
       ],
       "steps": {
         "before": [],
-        "after": []
+        "after": [
+          {
+            "id": "profile-after-login",
+            "request": {
+              "method": "GET",
+              "path": "/api/users/me",
+              "bearerVariable": "case_fr02_seed_token"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "users-me-200",
+              "assertions": [
+                {
+                  "id": "same-id",
+                  "op": "equals",
+                  "path": [
+                    "id"
+                  ],
+                  "value": "{{case_fr02_seed_id}}",
+                  "source": "profile"
+                },
+                {
+                  "id": "same-email",
+                  "op": "equals",
+                  "path": [
+                    "email"
+                  ],
+                  "value": "{{case_fr02_seed_email}}",
+                  "source": "profile"
+                }
+              ]
+            }
+          }
+        ]
       },
       "request": {
         "body": {
@@ -131,7 +199,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -146,18 +215,33 @@
         "API specification §1.2, commit 85af3ba",
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
-        "SEC-01 · response vắng user.password"
+        "SEC-01 · response vắng user.password",
+        "P-016/P-017 · Users/me giữ id và email của thông tin user từ login.",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 200 và login-200 nhưng thiếu bước users/me và assertion đối chiếu id/email với response login theo stage 5.",
+        "revision": "Chuyển sang REQUEST, capture JWT/id/email ở login chính và kiểm users/me trả 200 cùng id/email. Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
-        "mode": "CSV"
+        "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": null,
+      "capture": {
+        "case_fr02_seed_id": [
+          "user",
+          "id"
+        ],
+        "case_fr02_seed_email": [
+          "user",
+          "email"
+        ],
+        "case_fr02_seed_token": [
+          "token"
+        ]
+      }
     },
     {
       "id": "FR02-002",
@@ -180,7 +264,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -198,11 +284,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 401 với email chưa đăng ký nhưng thiếu assertion vắng token (CONVENTION). Đối chiếu với tình huống sai mật khẩu được audit tại FR02-021.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -229,7 +315,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -246,11 +334,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI bỏ key email và kiểm 400 theo lớp thiếu trường EM-03.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -278,7 +366,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -296,11 +386,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email null và kiểm 400 theo lớp sai kiểu EM-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -328,7 +418,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -346,11 +438,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email rỗng và kiểm 400 theo lớp email không có địa chỉ hợp lệ EM-05.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -378,7 +470,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -396,11 +490,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email chỉ gồm dấu cách và kiểm 400 theo lớp email không có địa chỉ hợp lệ EM-05.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -428,7 +522,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -446,11 +542,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email kiểu số và kiểm 400 theo lớp sai kiểu EM-06.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -478,7 +574,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -496,11 +594,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email kiểu boolean và kiểm 400 theo lớp sai kiểu EM-06.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -530,7 +628,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -548,11 +648,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email kiểu mảng và kiểm 400 theo lớp sai kiểu EM-06.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -582,7 +682,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -600,11 +702,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email kiểu object và kiểm 400 theo lớp sai kiểu EM-06.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -632,7 +734,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -650,11 +754,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email thiếu local-part và kiểm 400 theo lớp sai cấu trúc EM-07.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -682,7 +786,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -700,11 +806,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email thiếu domain và kiểm 400 theo lớp sai cấu trúc EM-07.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -732,7 +838,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -750,11 +858,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email một ký tự thiếu dấu @ và kiểm 400 theo lớp sai cấu trúc EM-07.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -782,7 +890,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -800,11 +910,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi email có dấu cách trong local-part và kiểm 400 theo lớp sai cấu trúc EM-07.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -832,7 +942,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -850,11 +962,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI kiểm đúng 400 khi email có khoảng trắng đầu theo EM-08. Theo CONVENTION của bước audit, assertion 400 đủ cho lỗi nhập liệu này.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -882,7 +994,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -900,11 +1014,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI kiểm đúng 400 khi email có khoảng trắng cuối theo EM-08. Theo CONVENTION của bước audit, assertion 400 đủ cho lỗi nhập liệu này.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -949,7 +1063,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -962,14 +1077,15 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "RFC 5321 §2.4 · căn cứ chọn quy ước domain"
+        "RFC 5321 §2.4 · căn cứ chọn quy ước domain",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Fixture đăng ký trước với domain chữ thường. Bản AI chỉ đổi hoa/thường của domain, kiểm 200 và login-200 theo EM-09.",
+        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1014,7 +1130,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1024,23 +1141,26 @@
         "P-016",
         "P-017"
       ],
-      "oracle": "SPEC",
+      "oracle": "CONVENTION",
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "FR-01 · fixture phải đăng ký thành công trước khi xét login"
+        "FR-01 · fixture phải đăng ký thành công trước khi xét login",
+        "P-014, P-019 · Quy ước dùng địa chỉ dấu cộng đã đăng ký thành công.",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INVALID",
+        "reason": "Bản AI ghi oracle SPEC cho địa chỉ có dấu cộng. Spec không quy định lớp địa chỉ này. Expected 200 dựa trên fixture đăng ký thành công, nên nguồn oracle là CONVENTION.",
+        "revision": "Đổi oracle thành CONVENTION, ghi căn cứ là fixture dấu cộng đăng ký thành công. Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": null,
+      "oracleReason": "Chỉ kiểm đăng nhập sau khi register xác nhận fixture có dấu cộng. Spec không nêu quy tắc riêng cho dấu cộng."
     },
     {
       "id": "FR02-019",
@@ -1063,7 +1183,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1081,11 +1203,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI kiểm 400 khi dấu phẩy xuất hiện trong local-part thông thường, đúng biến thể sai cấu trúc của EM-10.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1096,8 +1218,7 @@
       "id": "FR02-020",
       "title": "Email có dấu nháy trong văn bản tên người",
       "techniques": [
-        "DOMAIN",
-        "SECURITY"
+        "DOMAIN"
       ],
       "preconditions": [
         "Dùng dữ liệu cô lập và mật khẩu thử. Không dùng tài khoản mặc định cho chuỗi sai thông tin.",
@@ -1117,7 +1238,9 @@
         "status": [
           400,
           401
-        ]
+        ],
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1136,11 +1259,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INVALID",
+        "reason": "Bản AI gắn SECURITY cho ca email chứa dấu nháy trong văn bản thường. Dữ liệu và assertion 400/401 kiểm lớp miền, nên nhãn phù hợp là DOMAIN.",
+        "revision": "Giữ DOMAIN, bỏ SECURITY. Dữ liệu văn bản trơ và oracle 400/401 giữ nguyên. Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1155,7 +1278,8 @@
       ],
       "preconditions": [
         "Cấp một local-part chưa dùng cho biến fr02WrongLocal. Giữ nguyên tiến trình backend.",
-        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json."
+        "Điểm kiểm response khi chạy: mọi lỗi login vắng token. Nếu body parse được thành JSON, áp dụng login-error-json.",
+        "Địa chỉ đối chứng chưa đăng ký. Giữ cùng mật khẩu sai cho hai request, trên fixture chưa khóa."
       ],
       "steps": {
         "before": [
@@ -1174,6 +1298,25 @@
               "status": 200,
               "schemaRef": "register-200"
             }
+          },
+          {
+            "id": "unknown-email",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "hw06-fr02-unregistered@example.test",
+                "password": "WrongForFixture9!"
+              }
+            },
+            "expected": {
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
+            },
+            "capture": {
+              "case_fr02_bad_message": "message"
+            }
           }
         ],
         "after": []
@@ -1185,7 +1328,18 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "assertions": [
+          {
+            "id": "same-error-message",
+            "op": "equals",
+            "path": [],
+            "source": "message",
+            "value": "{{case_fr02_bad_message}}"
+          }
+        ],
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1200,14 +1354,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "FR-02, P-013 · So sánh cùng mã 401 và cùng thông báo giữa email chưa đăng ký và sai mật khẩu."
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 401 khi sai mật khẩu nhưng thiếu assertion vắng token (CONVENTION) và thiếu request email chưa đăng ký để kiểm hai phản hồi cùng mã, cùng thông báo theo FR-02.",
+        "revision": "Thêm POST login đối chứng 401 với cùng mật khẩu sai, capture thông báo và so equals trong request chính. Gắn login-error-json khi body parse được JSON tại main, before/unknown-email."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1234,7 +1389,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1251,11 +1408,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI bỏ key password và kiểm 400 theo lớp thiếu trường PW-03.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1283,7 +1440,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1301,11 +1460,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi password null và kiểm 400 theo lớp sai kiểu PW-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1333,7 +1492,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1351,11 +1512,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi password kiểu số và kiểm 400 theo lớp sai kiểu PW-05.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1383,7 +1544,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1401,11 +1564,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi password kiểu boolean và kiểm 400 theo lớp sai kiểu PW-05.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1435,7 +1598,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1453,11 +1618,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi password kiểu mảng và kiểm 400 theo lớp sai kiểu PW-05.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1487,7 +1652,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1505,11 +1672,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi password kiểu object và kiểm 400 theo lớp sai kiểu PW-05.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1537,7 +1704,9 @@
         }
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1555,11 +1724,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI kiểm đúng 400 với password rỗng theo PW-06. Theo CONVENTION của bước audit, assertion 400 đủ cho lỗi nhập liệu này.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -1604,7 +1773,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1622,11 +1793,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 với password chỉ gồm khoảng trắng theo PW-06 nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1671,7 +1842,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1689,11 +1862,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 khi thêm dấu cách vào đầu mật khẩu đúng theo PW-07 nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1738,7 +1911,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1756,11 +1931,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 khi thêm dấu cách vào cuối mật khẩu đúng theo PW-07 nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1805,7 +1980,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1823,11 +2000,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 khi đổi hoa/thường trong mật khẩu theo PW-08 nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1872,7 +2049,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1890,11 +2069,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 khi đổi một ký tự đặc biệt của mật khẩu theo PW-09 nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1905,8 +2084,7 @@
       "id": "FR02-034",
       "title": "Password là văn bản trơ có dấu nháy",
       "techniques": [
-        "DOMAIN",
-        "SECURITY"
+        "DOMAIN"
       ],
       "preconditions": [
         "Cấp một local-part chưa dùng cho biến fr02PwLiteralLocal. Giữ nguyên tiến trình backend.",
@@ -1943,7 +2121,9 @@
         "status": [
           400,
           401
-        ]
+        ],
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -1962,11 +2142,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INVALID",
+        "reason": "Bản AI gắn SECURITY cho ca mật khẩu là văn bản trơ chứa dấu nháy. Dữ liệu và assertion 400/401 kiểm lớp miền, nên nhãn phù hợp là DOMAIN.",
+        "revision": "Giữ DOMAIN, bỏ SECURITY. Dữ liệu văn bản trơ và oracle 400/401 giữ nguyên. Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2012,7 +2192,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2025,14 +2206,15 @@
       "oracle": "SPEC",
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
-        "FR-01 · ngưỡng 8 ký tự thuộc bước register"
+        "FR-01 · ngưỡng 8 ký tự thuộc bước register",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Fixture đăng ký thành công với mật khẩu đúng ngưỡng 8 ký tự của FR-01. Bản AI kiểm login 200 và login-200 với mật khẩu đó.",
+        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2077,7 +2259,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2090,14 +2273,15 @@
       "oracle": "SPEC",
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
-        "FR-01 · ngưỡng 8 ký tự thuộc bước register"
+        "FR-01 · ngưỡng 8 ký tự thuộc bước register",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Fixture đăng ký thành công với mật khẩu 9 ký tự, một điểm trên ngưỡng FR-01. Bản AI kiểm login 200 và login-200 với mật khẩu đó.",
+        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2141,7 +2325,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2159,11 +2345,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 vì mật khẩu đã đăng ký bị cắt còn 7 ký tự nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2208,7 +2394,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2226,11 +2414,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 với mật khẩu một ký tự khác mật khẩu fixture nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2291,7 +2479,9 @@
         }
       },
       "expected": {
-        "status": 401
+        "status": 401,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2308,11 +2498,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 401 với email của A và mật khẩu của B theo REL-04 nhưng thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2337,7 +2527,9 @@
         "body": {}
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2354,11 +2546,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI gửi object JSON rỗng và kiểm 400 vì thiếu cả hai trường theo BODY-02.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2383,7 +2575,9 @@
         "body": null
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2400,11 +2594,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI khai báo body JSON là null và kiểm 400 theo lớp sai kiểu cấp ngoài BODY-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2429,7 +2623,9 @@
         "body": []
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2446,11 +2642,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI khai báo body JSON là mảng và kiểm 400 theo lớp sai kiểu cấp ngoài BODY-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2475,7 +2671,9 @@
         "body": "fixture"
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2492,11 +2690,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI khai báo body JSON là chuỗi và kiểm 400 theo lớp sai kiểu cấp ngoài BODY-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2521,7 +2719,9 @@
         "body": 5
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2538,11 +2738,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI khai báo body JSON là số và kiểm 400 theo lớp sai kiểu cấp ngoài BODY-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2567,7 +2767,9 @@
         "body": true
       },
       "expected": {
-        "status": 400
+        "status": 400,
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2584,11 +2786,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI khai báo body JSON là boolean và kiểm 400 theo lớp sai kiểu cấp ngoài BODY-04.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2622,7 +2824,9 @@
         "status": [
           400,
           415
-        ]
+        ],
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2639,11 +2843,11 @@
         "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI chấp nhận đúng 400 hoặc 415 khi gửi thông tin đăng nhập hợp lệ với Content-Type text/plain theo BODY-06. Ca thiếu assertion vắng token bắt buộc theo CONVENTION cho tình huống này.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2673,7 +2877,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2686,14 +2891,15 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "API specification §1.2, commit 85af3ba",
-        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt"
+        "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "VALID",
+        "reason": "Bản AI thêm trường note vào thông tin đăng nhập hợp lệ rồi kiểm 200 và login-200, đủ để kiểm trường thừa được bỏ qua theo BODY-07.",
+        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2734,7 +2940,8 @@
             ],
             "value": "user"
           }
-        ]
+        ],
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2747,14 +2954,15 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "P-014 · Phân hoạch và quy ước đầu vào đã duyệt",
-        "SEC-03 và SEC-06 · bất biến quyền trả về"
+        "SEC-03 và SEC-06 · bất biến quyền trả về",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm đúng 200, login-200 và user.role vẫn là user khi gửi role guest. Ca còn thiếu biến thể gửi role admin đã chốt ở P-014.",
+        "revision": "Thêm kiểm Content-Type application/json ở login 200 tại main. Giữ nhãn guest cho ca kiểm bất biến role hiện hành. Ghi phạm vi hẹp hơn biến thể role đặc quyền."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "CSV"
       },
@@ -2802,7 +3010,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -2816,7 +3025,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -2830,7 +3041,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           }
         ],
@@ -2844,7 +3057,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2860,14 +3074,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm hai lần sai trả 401 và lần đúng trả 200 theo ST-01 nhưng thiếu assertion vắng token (CONVENTION) ở hai lần sai.",
+        "revision": "Gắn login-error-json khi body parse được JSON tại before/wrong-first, before/wrong-second. Thêm kiểm Content-Type application/json ở login 200 tại main, before/baseline."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2914,7 +3129,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -2928,7 +3144,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -2942,7 +3160,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -2956,18 +3176,9 @@
               }
             },
             "expected": {
-              "status": [
-                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-              ]
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           }
         ],
@@ -2981,18 +3192,9 @@
         "delayMsBefore": 2000
       },
       "expected": {
-        "status": [
-          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-        ]
+        "status": "4xx",
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3008,14 +3210,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 4xx ở lần sai thứ ba và lần nhập đúng khi đang khóa theo ST-02. Các bước login thất bại thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main, before/wrong-first, before/wrong-second, before/wrong-third. Dùng lớp 4xx thay danh sách 100 mã tại main, before/wrong-third. Thêm kiểm Content-Type application/json ở login 200 tại before/baseline."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3063,7 +3266,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -3077,7 +3281,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3091,7 +3297,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3105,18 +3313,9 @@
               }
             },
             "expected": {
-              "status": [
-                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-              ]
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           }
         ],
@@ -3130,18 +3329,9 @@
         "delayMsBefore": 24000
       },
       "expected": {
-        "status": [
-          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-        ]
+        "status": "4xx",
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3157,14 +3347,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 4xx khi nhập đúng trước mốc hết khóa theo ST-03. Các bước login thất bại thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main, before/wrong-first, before/wrong-second, before/wrong-third. Dùng lớp 4xx thay danh sách 100 mã tại main, before/wrong-third. Thêm kiểm Content-Type application/json ở login 200 tại before/baseline."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3212,7 +3403,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -3226,7 +3418,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3240,7 +3434,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3254,18 +3450,9 @@
               }
             },
             "expected": {
-              "status": [
-                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-              ]
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           }
         ],
@@ -3280,7 +3467,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3296,14 +3484,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 200 khi đã qua cửa sổ khóa theo ST-04. Ba lần sai dùng để kích hoạt khóa thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại before/wrong-first, before/wrong-second, before/wrong-third. Dùng lớp 4xx thay danh sách 100 mã tại before/wrong-third. Thêm kiểm Content-Type application/json ở login 200 tại main, before/baseline."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3350,7 +3539,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -3364,7 +3554,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3378,7 +3570,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3393,7 +3587,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -3407,7 +3602,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3421,7 +3618,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           }
         ],
@@ -3435,7 +3634,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3451,14 +3651,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm hai lần login đúng trong chuỗi reset theo ST-05. Bốn lần đăng nhập sai thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại before/wrong-first, before/wrong-second, before/next-wrong-first, before/next-wrong-second. Thêm kiểm Content-Type application/json ở login 200 tại main, before/baseline, before/correct-between."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3520,7 +3721,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -3535,7 +3737,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           },
           {
@@ -3549,7 +3752,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3563,7 +3768,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3577,7 +3784,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3591,7 +3800,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3605,18 +3816,9 @@
               }
             },
             "expected": {
-              "status": [
-                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-              ]
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3631,7 +3833,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             }
           }
         ],
@@ -3644,18 +3847,9 @@
         }
       },
       "expected": {
-        "status": [
-          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-        ]
+        "status": "4xx",
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3671,14 +3865,15 @@
         "FR-02, README.md dòng 38–44, commit 85af3ba",
         "P-013 · Oracle login đã duyệt",
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm B đăng nhập được khi A bị khóa theo ST-06. Các bước login thất bại của A và B thiếu assertion vắng token (CONVENTION).",
+        "revision": "Gắn login-error-json khi body parse được JSON tại main, before/wrong-a-first, before/wrong-b-first, before/wrong-a-second, before/wrong-b-second, before/wrong-a-third. Dùng lớp 4xx thay danh sách 100 mã tại main, before/wrong-a-third. Thêm kiểm Content-Type application/json ở login 200 tại before/baseline-a, before/baseline-b, before/valid-b-while-a-locked."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3728,7 +3923,8 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "login-200"
+              "schemaRef": "login-200",
+              "contentType": "application/json"
             },
             "capture": {
               "case_fr02_token": [
@@ -3766,7 +3962,9 @@
               "status": [
                 401,
                 403
-              ]
+              ],
+              "schemaRef": "users-me-denied-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3780,7 +3978,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3794,7 +3994,9 @@
               }
             },
             "expected": {
-              "status": 401
+              "status": 401,
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           },
           {
@@ -3808,18 +4010,9 @@
               }
             },
             "expected": {
-              "status": [
-                400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-                410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-                420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-                430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-                440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-                450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-                460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-                470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-                480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-                490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-              ]
+              "status": "4xx",
+              "schemaRef": "login-error-json",
+              "schemaIfJson": true
             }
           }
         ],
@@ -3833,7 +4026,27 @@
             },
             "expected": {
               "status": 200,
-              "schemaRef": "users-me-200"
+              "schemaRef": "users-me-200",
+              "assertions": [
+                {
+                  "id": "same-id",
+                  "op": "equals",
+                  "path": [
+                    "id"
+                  ],
+                  "value": "{{case_fr02_id}}",
+                  "source": "profile"
+                },
+                {
+                  "id": "same-email",
+                  "op": "equals",
+                  "path": [
+                    "email"
+                  ],
+                  "value": "{{case_fr02_email}}",
+                  "source": "profile"
+                }
+              ]
             }
           }
         ]
@@ -3846,18 +4059,9 @@
         "delayMsBefore": 2000
       },
       "expected": {
-        "status": [
-          400, 401, 402, 403, 404, 405, 406, 407, 408, 409,
-          410, 411, 412, 413, 414, 415, 416, 417, 418, 419,
-          420, 421, 422, 423, 424, 425, 426, 427, 428, 429,
-          430, 431, 432, 433, 434, 435, 436, 437, 438, 439,
-          440, 441, 442, 443, 444, 445, 446, 447, 448, 449,
-          450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-          460, 461, 462, 463, 464, 465, 466, 467, 468, 469,
-          470, 471, 472, 473, 474, 475, 476, 477, 478, 479,
-          480, 481, 482, 483, 484, 485, 486, 487, 488, 489,
-          490, 491, 492, 493, 494, 495, 496, 497, 498, 499
-        ]
+        "status": "4xx",
+        "schemaRef": "login-error-json",
+        "schemaIfJson": true
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3874,14 +4078,15 @@
         "P-015 · Ngưỡng lỗi thứ ba và JWT đã cấp khi khóa",
         "P-017 · Users/me chấp nhận hồ sơ cấp ngoài hoặc dưới user, và thiếu Bearer: 401/403, vắng hồ sơ",
         "SPEC §2.1, SEC-02 và P-017 · Users/me là endpoint quan sát",
-        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON"
+        "Stage 5 · login lỗi phải vắng token; chỉ dùng login-error-json nếu body parse được thành JSON",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 4xx khi login trong lúc khóa và 200 khi dùng lại JWT cũ cho users/me. Ca thiếu assertion vắng token (CONVENTION) ở login lỗi, đối chiếu id/email giữa login và users/me, và kiểm vắng hồ sơ ở bước thiếu Bearer.",
+        "revision": "Thêm hai assertion equals vào bước profile-while-locked, áp dụng cho hồ sơ cấp ngoài hoặc dưới user. Gắn login-error-json khi body parse được JSON tại main, before/wrong-first, before/wrong-second, before/wrong-third. Gắn users-me-denied-json khi body parse được JSON để kiểm vắng token/id/email tại before/profile-no-bearer. Dùng lớp 4xx thay danh sách 100 mã tại main, before/wrong-third. Thêm kiểm Content-Type application/json ở login 200 tại before/issue-token."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3929,7 +4134,9 @@
               "status": [
                 401,
                 403
-              ]
+              ],
+              "schemaRef": "users-me-denied-json",
+              "schemaIfJson": true
             }
           }
         ]
@@ -3942,7 +4149,8 @@
       },
       "expected": {
         "status": 200,
-        "schemaRef": "login-200"
+        "schemaRef": "login-200",
+        "contentType": "application/json"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -3955,14 +4163,15 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "P-016 · JWT không hợp lệ: 401/403, vắng hồ sơ",
-        "SPEC §2.1, SEC-02 và P-017 · Users/me là endpoint quan sát"
+        "SPEC §2.1, SEC-02 và P-017 · Users/me là endpoint quan sát",
+        "P-013 · Media type của response login 200"
       ],
       "audit": {
-        "verdict": null,
-        "reason": null,
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI kiểm 401 hoặc 403 khi users/me nhận Bearer sai cấu trúc. Ca thiếu assertion body vắng id/email theo oracle SEC-02.",
+        "revision": "Gắn users-me-denied-json khi body parse được JSON để kiểm vắng token/id/email tại after/profile-malformed-bearer. Thêm kiểm Content-Type application/json ở login 200 tại main."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },

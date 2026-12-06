@@ -86,7 +86,8 @@ function validateCase(test, schemas, ready) {
     for (const check of checks) allChecks.add(step.id + ':' + check);
   }
   if (test.execution.mode === 'CSV') {
-    ensure(steps.length === 1 && !test.request.delayMsBefore, test.id + ': CSV needs one request without a delay');
+    ensure(steps.length === 1 && !test.request.delayMsBefore && !test.capture,
+      test.id + ': CSV needs one request without a delay or capture');
   }
   if (test.knownBug) {
     ensure(test.status === 'APPROVED' && test.knownBug.assertionIds.every((id) => allChecks.has(id)),
@@ -103,11 +104,16 @@ function validateCase(test, schemas, ready) {
 }
 
 export function stepsOf(test) {
-  return [...test.steps.before, { id: 'main', request: test.request, expected: test.expected }, ...test.steps.after];
+  const main = { id: 'main', request: test.request, expected: test.expected, capture: test.capture };
+  return [...test.steps.before, main, ...test.steps.after];
 }
 
 export function expectedCheckIds(step) {
-  return ['status', ...(step.expected.schemaRef ? ['schema'] : []), ...(step.expected.assertions ?? []).map((check) => check.id)];
+  const { expected } = step;
+  const checks = ['status'];
+  if (expected.contentType) checks.push('content-type');
+  if (expected.schemaRef) checks.push(expected.schemaIfJson ? 'schema-if-json' : 'schema');
+  return [...checks, ...(expected.assertions ?? []).map((check) => check.id)];
 }
 
 export function segmentsOf(doc) {
@@ -178,8 +184,37 @@ function prepareRequest(config, resetCaptures) {
 
 function checkResponse(test, schema, kind) {
   const label = '[' + test.id + '] ' + kind + ':';
-  const payload = () => pm.response.json();
+  let body;
+  let jsonError;
+  try {
+    body = pm.response.json();
+  } catch (error) {
+    jsonError = error;
+  }
   const lookup = (object, path) => path.reduce((value, key) => value == null ? undefined : value[key], object);
+  function payload() {
+    if (jsonError) throw jsonError;
+    return body;
+  }
+  function message() {
+    if (jsonError) {
+      const mediaType = pm.response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+      const text = pm.response.text();
+      return (!mediaType || mediaType === 'text/plain') && text.trim() ? text : undefined;
+    }
+    const fields = [body?.message, body?.error?.message, body?.error, body];
+    return fields.find((value) => typeof value === 'string' && value.trim());
+  }
+  function comparisonValues(rule) {
+    if (rule.source === 'message') return [message()];
+    const response = payload();
+    if (rule.source === 'profile') {
+      return [response, response?.user]
+        .filter((object) => object && Object.hasOwn(object, 'id') && Object.hasOwn(object, 'email'))
+        .map((object) => lookup(object, rule.path));
+    }
+    return [lookup(response, rule.path)];
+  }
   const valueOf = (value) => {
     if (typeof value !== 'string') return value;
     const match = /^\{\{([A-Za-z][A-Za-z0-9_]*)\}\}$/.exec(value);
@@ -194,15 +229,38 @@ function checkResponse(test, schema, kind) {
     }
   }
   const statuses = [].concat(test.expected.status);
-  check('status', () => pm.expect(pm.response.code).to.be.oneOf(statuses));
-  if (schema) check('schema', () => pm.response.to.have.jsonSchema(schema));
+  const code = pm.response.code;
+  const statusMatches = statuses.some((status) => status === code || (status === '4xx' && code >= 400 && code < 500));
+  check('status', () => pm.expect(statusMatches, 'Expected HTTP ' + statuses.join('/') + ', got ' + code).to.equal(true));
+  if (test.expected.contentType) {
+    check('content-type', () => {
+      const actual = (pm.response.headers.get('Content-Type') ?? '').split(';')[0].trim().toLowerCase();
+      pm.expect(actual).to.equal(test.expected.contentType);
+    });
+  }
+  if (schema) {
+    if (test.expected.schemaIfJson) {
+      check('schema-if-json', () => {
+        if (!jsonError) pm.response.to.have.jsonSchema(schema);
+      });
+    } else {
+      check('schema', () => pm.response.to.have.jsonSchema(schema));
+    }
+  }
   for (const rule of test.expected.assertions ?? []) {
     check(rule.id, () => {
+      if (rule.op === 'equals') {
+        const expected = valueOf(rule.value);
+        pm.expect(expected, 'Missing expected comparison value').not.to.equal(undefined);
+        const present = comparisonValues(rule).filter((value) => value !== undefined);
+        pm.expect(present, 'No observed value to compare').not.to.be.empty;
+        for (const actual of present) pm.expect(actual).to.eql(expected);
+        return;
+      }
       const actual = lookup(payload(), rule.path);
       switch (rule.op) {
         case 'exists': pm.expect(actual).not.to.equal(undefined); break;
         case 'absent': pm.expect(actual).to.equal(undefined); break;
-        case 'equals': pm.expect(actual).to.eql(valueOf(rule.value)); break;
         case 'lengthEquals': pm.expect(actual).to.have.lengthOf(rule.value); break;
         case 'matchingCount':
           pm.expect(actual).to.be.an('array');
@@ -213,10 +271,10 @@ function checkResponse(test, schema, kind) {
       }
     });
   }
-  if (statuses.includes(pm.response.code)) {
-    for (const [name, path] of Object.entries(test.capture ?? {})) {
-      const value = lookup(payload(), path);
-      if (value !== undefined && value !== null) pm.collectionVariables.set(name, value);
+  if (statusMatches) {
+    for (const [name, selector] of Object.entries(test.capture ?? {})) {
+      const value = selector === 'message' ? message() : lookup(payload(), selector);
+      if (value !== undefined) pm.collectionVariables.set(name, value);
     }
   }
 }

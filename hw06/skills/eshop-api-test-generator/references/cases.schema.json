@@ -184,6 +184,12 @@
         "where": {
           "type": "object",
           "minProperties": 1
+        },
+        "source": {
+          "enum": [
+            "message",
+            "profile"
+          ]
         }
       },
       "required": [
@@ -243,6 +249,58 @@
               "where"
             ]
           }
+        },
+        {
+          "if": {
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "properties": {
+              "op": {
+                "const": "equals"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "const": "message"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "const": "profile"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "minItems": 1
+              }
+            }
+          }
         }
       ]
     },
@@ -256,6 +314,9 @@
               "type": "integer",
               "minimum": 100,
               "maximum": 599
+            },
+            {
+              "const": "4xx"
             },
             {
               "type": "array",
@@ -278,11 +339,23 @@
           "items": {
             "$ref": "#/definitions/assertion"
           }
+        },
+        "contentType": {
+          "type": "string",
+          "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+$"
+        },
+        "schemaIfJson": {
+          "const": true
         }
       },
       "required": [
         "status"
-      ]
+      ],
+      "dependencies": {
+        "schemaIfJson": [
+          "schemaRef"
+        ]
+      }
     },
     "step": {
       "type": "object",
@@ -299,25 +372,7 @@
           "$ref": "#/definitions/expected"
         },
         "capture": {
-          "type": "object",
-          "propertyNames": {
-            "type": "string",
-            "pattern": "^case_[A-Za-z0-9_]+$"
-          },
-          "additionalProperties": {
-            "type": "array",
-            "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer",
-                  "minimum": 0
-                }
-              ]
-            }
-          }
+          "$ref": "#/definitions/capture"
         }
       },
       "required": [
@@ -514,6 +569,9 @@
         },
         "knownBug": {
           "$ref": "#/definitions/knownBug"
+        },
+        "capture": {
+          "$ref": "#/definitions/capture"
         }
       },
       "required": [
@@ -572,6 +630,34 @@
           }
         }
       ]
+    },
+    "capture": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^case_[A-Za-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ]
+            }
+          },
+          {
+            "const": "message"
+          }
+        ]
+      }
     }
   }
 }
