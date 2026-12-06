@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Phạm vi bản đồng bộ này kết thúc ở P-004, prompt giao hoàn thiện hồ sơ T00. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Phạm vi bản đồng bộ này kết thúc ở P-007, prompt gửi ảnh Postman và giao chốt T00. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -414,4 +414,226 @@ Mình muốn repo luôn ở dạng bộ nộp hoàn chỉnh ngay từ commit đ�
 5\. Git: reset mềm về 85af3ba (git reset --soft 85af3ba), tạo một commit "docs(hw06): set up submission workspace and AI forms" bằng -c user.name/-c user.email noreply như trước. Push bằng git push --force-with-lease=refs/heads/main:e786d7f72c39015301e0b25ea42e3f0693c87e41 origin main (không dùng --force trơn). Xác nhận trên remote: lịch sử chỉ còn 2f9bf2b → 85af3ba → commit mới, e786d7f không còn trên main. Báo hash.\
 6\. Dừng chờ mình duyệt Verdict các hàng Audit.
 &#x20;  \- Bỏ file PromptLog_Claude.md và link tới nó trong README khỏi commit này; mình sẽ tự thêm phần log đó lúc đóng gói nộp.
+```
+
+<a id="msg-72bb0a3cffe26073f53c"></a>
+
+### Output
+
+#### Phản hồi 1 — 13:58:03 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ bổ sung hồ sơ T00 và đồng bộ PromptLog đến prompt này. Trước khi thay commit, mình sẽ kiểm tra mẫu GitCommitLog của HW05 và đối chiếu đầu nhánh `main` với hash Vỹ đã chỉ định.
+```
+
+<a id="msg-ce494fa055495608d3bf"></a>
+
+#### Phản hồi 2 — 14:01:32 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+PromptLog đã bổ sung P-004 và bốn phản hồi của lượt trước, giữ nguyên các mã P cũ. GitCommitLog của HW05 ghi các commit có trước lúc xuất tệp, nên bản T00 sẽ ghi hai commit nền và không chứa commit sắp được tạo.
+```
+
+<a id="msg-ea73fb0dc5c77cdb8271"></a>
+
+#### Phản hồi 3 — 14:04:15 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Commit thay thế đã được tạo trên `85af3ba`. Mình đã kiểm tra bốn hàng Audit, các ô ký để trống và link trong README. Mình sẽ push với lease đã chỉ định rồi kiểm tra lịch sử `main` trực tiếp trên GitHub.
+```
+
+<a id="msg-880910f2348f88527009"></a>
+
+#### Phản hồi 4 — 14:04:50 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Đã thay `e786d7f` bằng commit [`046c6c8e3cc55b12669419d6772ef4e7cb60fb5c`](https://github.com/tranquocvy/eshop-sut-HW06/commit/046c6c8e3cc55b12669419d6772ef4e7cb60fb5c) bằng `--force-with-lease` đúng hash đã chỉ định. GitHub xác nhận lịch sử `main` là `2f9bf2b` → `85af3ba` → `046c6c8`. Commit cũ không còn trên `main`.
+
+[Khung hồ sơ T00](https://github.com/tranquocvy/eshop-sut-HW06/tree/main/hw06) đã có báo cáo, AI-02/03/05 và trang AI Critique để Vỹ tự viết. Ô ký và ngày ký để trống. PromptLog đã đồng bộ đến `P-004`, còn tệp Claude và link README tương ứng đã được bỏ. GitCommitLog ghi hai commit nền theo quy ước HW05 về lịch sử tại thời điểm xuất tệp.
+
+**Verdict đề xuất để Vỹ duyệt**
+
+| Artifact | Verdict |
+|---|---|
+| Tóm tắt đề | `INCOMPLETE` |
+| Đề xuất quy ước ghi log | `INCOMPLETE` |
+| Phân tích phạm vi ba API | `INCOMPLETE` |
+| Khung repo và README | `VALID` |
+
+Lý do và các chỉnh sửa đều có dẫn chiếu `P-xxx` trong [AI Audit Report](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/hw06/ai/AI_Audit_Report.md). Mình dừng ở đây để Vỹ duyệt.
+```
+
+<a id="msg-d4dfce9cf5d4d7b6382d"></a>
+
+## P-005
+
+- Timestamp: 14:11:02 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Commit 046c6c8 và 4 Verdict mình duyệt. Phần khai báo Claude trong Audit và Disclosure giữ nguyên như bạn đã viết; transcript Claude mình tự thêm lúc đóng gói nộp.\
+\
+Làm tiếp, dừng ở cuối để mình review, chưa commit:\
+1\. Chạy backend local cổng 3000 từ bản sạch của repo HW06 (cài dependency đúng lockfile), xác nhận dữ liệu seed: tài khoản admin/user, số sản phẩm, số danh mục. Không đọc logic trong code backend, chỉ đọc file cần để khởi động.\
+2\. Cài newman và newman-reporter-htmlextra, ghi phiên bản; cài local trong hw06/ bằng package.json nếu hợp lý để CI dùng lại.\
+3\. Viết hw06/Environment.md: hostname, OS, Node/npm/newman/htmlextra, phiên bản Postman desktop, cách khởi động và reset DB, lưu ý giỏ hàng có thể mất khi restart backend (quan sát black-box), cách giữ tài khoản seed không bị khóa.\
+4\. Báo mình kết quả và những gì chưa kiểm.
+```
+
+<a id="msg-ecd80fdcd202798840cf"></a>
+
+### Output
+
+#### Phản hồi 1 — 14:11:21 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ kiểm tra cổng 3000 và cấu hình khởi động, rồi cài dependency theo lockfile. Sau đó mình sẽ xác nhận seed và thử quan sát giỏ qua HTTP bằng tài khoản thử riêng. Bước này sẽ dừng ở `Environment.md` để Vỹ review.
+```
+
+<a id="msg-3407221f6fbea0b88fc9"></a>
+
+#### Phản hồi 2 — 14:12:21 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+`database.sqlite` đang được Git theo dõi. Mình sẽ chạy backend từ bản xuất sạch của commit HW06 để có thể reset và restart mà không ghi vào DB trong checkout. Postman Desktop cài trên máy là bản 11.85.1.
+```
+
+<a id="msg-76df75c4e6bc3876caa6"></a>
+
+#### Phản hồi 3 — 14:15:45 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Seed đã được xác nhận qua HTTP: hai tài khoản đăng nhập đúng vai trò, có 5 sản phẩm và 3 danh mục. Sau lần restart đầu, tài khoản thử mới đăng ký trả 401 khi đăng nhập lại. Mình sẽ so sánh giỏ bằng tài khoản seed User trên bản chạy cô lập để kiểm riêng việc mất giỏ.
+```
+
+<a id="msg-8d6713b239425e7516e7"></a>
+
+#### Phản hồi 4 — 14:17:17 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Lần đối chiếu bằng User seed cho thấy giỏ từ một dòng về rỗng sau restart, trong khi tài khoản vẫn đăng nhập được. Newman cũng đã chạy một request smoke thành công và xuất HTML qua htmlextra. Mình đang ghi cách tái lập các kiểm tra này vào `Environment.md`.
+```
+
+<a id="msg-232413bb2008eab5d906"></a>
+
+#### Phản hồi 5 — 14:18:10 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Backend HW06 đang chạy tại `http://localhost:3000` từ bản sao sạch, PID **30684**. Qua HTTP, mình xác nhận hai tài khoản seed đăng nhập đúng vai trò `admin` và `user`, cùng **5 sản phẩm và 3 danh mục**. Reset trên bản sao cho lại đúng số lượng seed. DB trong checkout giữ nguyên.
+
+- Giỏ User seed có **1 dòng trước restart, 0 dòng sau restart**, trong khi tài khoản vẫn đăng nhập được. Tài khoản thử mới đăng ký trả **401** sau restart.
+- Đã ghim **Newman 6.2.3** và **htmlextra 1.23.1** trong `hw06/`. `npm ci` chạy thành công, Newman smoke có **1 assertion pass, 0 fail** và đã xuất HTML.
+- [Environment.md]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/Environment.md) ghi phiên bản môi trường, gồm Postman Desktop **11.85.1**, cách khởi động, reset DB và giữ tài khoản seed khỏi lockout.
+
+**Chưa kiểm** bộ test đầy đủ của ba API, giao diện Postman Desktop, CI/CD và các cảnh báo dependency từ npm. Mình dừng để Vỹ review, chưa commit.
+```
+
+<a id="msg-78d06fb5f8623419afdb"></a>
+
+## P-006
+
+- Timestamp: 14:19:54 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+P5 cơ bản đạt, sửa 2 điểm trong Environment.md:\
+1\. Hostname: lệnh hostname trên máy này trả "goyoonjung" (HW05 ghi GOYOONJUNG). Sửa lại, ghi đúng lệnh bạn dùng để lấy.\
+2\. Làm rõ bằng black-box: chỉ restart node server.js (không chạy node database.js) thì toàn bộ DB có về seed không? Thử: đăng ký 1 user mới và tạo 1 danh mục bằng admin, restart riêng server, rồi kiểm user mới đăng nhập được không và số danh mục. Ghi kết luận vào Environment.md và hệ quả cho thiết kế test (mỗi lần khởi động là DB sạch hay không; không restart giữa một kịch bản; có cần dọn dữ liệu test không). Sửa quy trình reset cho khớp kết quả. Vẫn không đọc logic code backend.\
+\
+Sau đó làm P6, dừng ở cuối để mình review, chưa commit:\
+3\. Tạo Postman environment local (baseUrl, studentId=23120410, tài khoản seed lấy từ README) và collection khung HW06 trong hw06/collections/. Pre-request script cấp collection: thêm header X-Student-Id: {{studentId}} vào mọi request và console.log ra giá trị header đó. Thêm 1 folder Smoke với GET /api/products, test status 200 và body là mảng.\
+4\. Chạy newman từ hw06/ bằng npx với reporter cli + htmlextra, lưu HTML vào hw06/reports/t00-smoke/. Kiểm trong HTML rằng request có header X-Student-Id và host là localhost.\
+5\. Báo mình link HTML và hướng dẫn ngắn để mình: import collection và environment vào Postman Desktop, tạo workspace HW06-23120410, chạy request smoke, mở Console và chụp ảnh thấy dòng X-Student-Id. Dừng chờ mình gửi ảnh.
+```
+
+<a id="msg-15bef5f4074aaedcd356"></a>
+
+### Output
+
+#### Phản hồi 1 — 14:20:17 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ chạy lại `hostname`, rồi kiểm tra user mới và danh mục mới qua một lần chỉ restart `node server.js`. Sau khi cập nhật `Environment.md`, mình sẽ tạo collection và chạy Newman để xác minh header ngay trong HTML.
+```
+
+<a id="msg-3b460f0ead5415f7c22b"></a>
+
+#### Phản hồi 2 — 14:22:06 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Chỉ restart `node server.js` đã đưa danh mục từ 4 về 3, khớp ID và tên của seed. Danh mục thử biến mất và login của user mới chuyển từ 200 sang 401. Mình sẽ ghi rõ kết quả này trong hướng dẫn reset, rồi chạy smoke từ collection đã tạo.
+```
+
+<a id="msg-56be9ae98439630f3d7b"></a>
+
+#### Phản hồi 3 — 14:23:52 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+### P5 · Restart và reset
+
+Lệnh `hostname` trả về `goyoonjung`. Mình đã sửa [Environment.md]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/Environment.md).
+
+Chỉ restart `node server.js` đã đưa danh mục từ **4 về 3**, khớp ID và tên của seed. Danh mục thử biến mất, user mới chuyển từ đăng nhập **200** sang **401**, và số sản phẩm vẫn là **5**. Kết quả xác nhận reset cho các fixture đã kiểm. Giữ nguyên backend trong cùng một kịch bản. Nếu chạy nhiều case trên cùng tiến trình, dọn dữ liệu do case tạo. Nếu restart giữa các nhóm test, xác nhận baseline rồi tạo fixture mới.
+
+### P6 · Newman smoke
+
+`GET /api/products` trả **200**, body là mảng, **2 assertion pass, 0 fail**. Mình đã kiểm tra trong HTML rằng URL là `http://localhost:3000/api/products` và request có header `X-Student-Id: 23120410`. [Mở báo cáo HTML]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/t00-smoke/newman.html)
+
+1. Trong Postman Desktop, vào **Workspaces → Create Workspace**, chọn workspace trống và đặt tên `HW06-23120410`. [Hướng dẫn Postman](https://learning.postman.com/v11/docs/collaborating-in-postman/using-workspaces/create-workspaces)
+2. Trong workspace đó, bấm **Import** và chọn cả hai tệp. [Collection HW06]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/collections/HW06.postman_collection.json) · [Environment HW06 Local]([gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/collections/HW06.Local.postman_environment.json) · [Hướng dẫn import](https://learning.postman.com/v11/docs/getting-started/importing-and-exporting/importing-data)
+3. Chọn environment **HW06 Local**, mở **HW06 → Smoke → GET /api/products**, rồi mở **Console** ở thanh dưới và bấm **Send**. Chụp ảnh thấy dòng `X-Student-Id: 23120410`. [Vị trí Console trong Postman](https://learning.postman.com/v11/docs/getting-started/basics/navigating-postman)
+
+Backend vẫn chạy ở cổng 3000. Chưa commit. Mình dừng để Vỹ review và gửi ảnh Console.
+```
+
+<a id="msg-3a2a7d128161bf9e8d18"></a>
+
+## P-007
+
+- Timestamp: 14:42:46 06/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Ảnh Console Postman của mình ở: "[thư mục cá nhân đã ẩn]/Desktop\postman-01.png". P5 và P6 mình duyệt. Làm bước chốt T00:\
+1\. Lưu ảnh vào hw06/evidence/t00/ với tên có ngày giờ chụp, kiểm ảnh thấy dòng X-Student-Id: 23120410.\
+2\. Environment.md dòng 47: sửa câu "giỏ có thể mất... chưa xác định cơ chế" cho khớp kết luận restart ở mục dưới.\
+3\. Report.md: điền mục môi trường và mục Postman features đã dùng tới giờ (workspace, collection, folder, environment, variables, pre-request script cấp collection, test script, Newman CLI + htmlextra), kèm link ảnh và báo cáo smoke.\
+4\. AI files: đồng bộ PromptLog tới prompt này; thêm hàng Audit cho các artifact mới (bộ hồ sơ nộp và AI forms ở P-004, Environment.md ở P-005/P-006, collection + environment + smoke ở P-006), bạn đề xuất Verdict và Lý do, cột sửa viết ngôi "tôi" dẫn P-xxx; cập nhật mục 2 và mục 4. Cập nhật README.\
+5\. Commit "test(hw06): set up environment and Newman smoke", push, cập nhật GitCommitLog.txt theo quy ước, báo hash.
 ```

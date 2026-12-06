@@ -30,6 +30,7 @@ Tôi dùng **OpenAI Codex** để đọc tài liệu, phân tích yêu cầu và
 - [x] Viết nháp phần tóm tắt đề, hồ sơ AI và khung báo cáo.
 - [x] Phản hồi và sửa nội dung sau review.
 - [x] Khởi tạo repository và đồng bộ Prompt Log.
+- [x] Chuẩn bị môi trường, soạn script và chạy smoke kiểm tra môi trường.
 - [ ] Viết mã kiểm thử.
 - [ ] Phân tích dữ liệu kiểm thử.
 - [ ] Thiết kế đồ họa.
@@ -59,11 +60,13 @@ Tiếp theo, phạm vi mình chọn (giữ bộ FR của HW02/HW04): Pool A FR-0
 
 ### 4. Phần cụ thể AI đóng góp
 
-Codex tạo bản tóm tắt đề, đề xuất cách lưu output thô và audit theo hai tầng, phân tích ba API, tạo repository và soạn hồ sơ T00. Claude hỗ trợ review và soạn prompt theo quy trình tôi đã nêu. [AI Audit Report](AI_Audit_Report.md)
+Codex tạo bản tóm tắt đề, đề xuất cách lưu output thô và audit theo hai tầng, phân tích ba API, tạo repository, soạn hồ sơ T00, chuẩn bị backend và chạy smoke bằng Newman. Claude hỗ trợ review và soạn prompt theo quy trình tôi đã nêu. [AI Audit Report](AI_Audit_Report.md)
 
 ### 5. Cách tôi rà soát hoặc chỉnh sửa đầu ra AI
 
 Tôi bổ sung nguồn các yêu cầu SEC và các chi tiết khai báo trong đề, quy định nộp AI-03/AI-05 của môn, cùng các hành vi bảo mật có thể quan sát bằng HTTP. Tôi chọn ba endpoint và giới hạn các endpoint phụ vào setup, quan sát kết quả và dọn dữ liệu. [P-001](PromptLog.md#p-001) · [P-002](PromptLog.md#p-002) · [P-003](PromptLog.md#p-003)
+
+Tôi chạy smoke trên Postman Desktop, đối chiếu kết quả 2/2 và cung cấp ảnh Console. [P-007](PromptLog.md#p-007)
 
 ### 6. Trích dẫn
 

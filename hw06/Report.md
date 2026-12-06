@@ -12,6 +12,10 @@ Căn cứ kiểm thử black-box là [API specification](../api_specification.md
 
 Các API phụ dùng cho đăng ký tài khoản, đọc giỏ hàng, đọc hoặc dọn danh mục và kiểm tra danh tính qua `GET /api/users/me`.
 
+### 1.1. Môi trường T00
+
+Backend chạy từ bản xuất sạch của SUT HW06 tại `http://localhost:3000` trên Windows 11 Home x64. Môi trường dùng Node.js 24.14.0, npm 11.21.0, Postman Desktop 11.85.1, Newman 6.2.3 và htmlextra 1.23.1. Qua HTTP, mình xác nhận hai tài khoản seed đúng vai trò, 5 sản phẩm và 3 danh mục. Cách khởi động, reset và kết quả kiểm tra riêng việc restart được ghi trong [Environment.md](Environment.md).
+
 ## 2. Quy trình kiểm thử theo API
 
 ### 2.1. Pool A · POST /api/login
@@ -46,11 +50,20 @@ Các API phụ dùng cho đăng ký tài khoản, đọc giỏ hàng, đọc ho�
 
 ## 3. Postman và Newman
 
-| Hạng mục | Kết quả và minh chứng |
+| Tính năng đã dùng ở T00 | Cách dùng |
 | --- | --- |
-| Collection, môi trường và tính năng Postman đã dùng | Chưa thực hiện |
-| Pre-request script và ảnh console của `X-Student-Id` | Chưa thực hiện |
-| Báo cáo Newman HTML | Chưa thực hiện |
+| Workspace | Tôi dùng workspace `HW06-23120410` trong Postman Desktop. |
+| Collection | [HW06](collections/HW06.postman_collection.json) chứa request kiểm tra môi trường. |
+| Folder | `Smoke` nhóm request `GET /api/products`. |
+| Environment | [HW06 Local](collections/HW06.Local.postman_environment.json) trỏ tới `http://localhost:3000`. |
+| Variables | `baseUrl` và `studentId` được dùng cho URL và header. Environment cũng chứa biến tài khoản seed cho bước setup. |
+| Pre-request script cấp collection | Thêm hoặc cập nhật `X-Student-Id` trên mỗi request rồi in giá trị ra Console. |
+| Test script | Kiểm tra HTTP 200 và response body là mảng JSON. |
+| Newman CLI và htmlextra | Chạy folder Smoke với environment local, hiển thị kết quả CLI và xuất báo cáo HTML. |
+
+Tôi chạy request trong Postman Desktop và chụp ảnh lúc **14:40 ngày 06/12/2026 (UTC+7)**. Ảnh hiển thị **200 OK**, **2/2 kiểm tra đạt** và dòng Console `X-Student-Id: 23120410`. [Ảnh Console Postman](evidence/t00/postman-console-20261206-1440-utc-plus-07.png)
+
+Lượt Newman có **1 request, 2 assertion pass, 0 fail**. Báo cáo xác nhận **Request URL** là `http://localhost:3000/api/products` và **Request Headers** có `X-Student-Id: 23120410`. [Báo cáo Newman smoke](reports/t00-smoke/newman.html)
 
 ## 4. CI/CD
 

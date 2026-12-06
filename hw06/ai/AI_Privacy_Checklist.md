@@ -4,7 +4,7 @@
 
 # Privacy & Responsible AI Use Checklist
 
-*HW06 · T00. Mục đã đánh dấu có căn cứ trong hồ sơ hiện tại. Prompt Log Codex hiện kết thúc ở P-004.*
+*HW06 · T00. Mục đã đánh dấu có căn cứ trong hồ sơ hiện tại. Prompt Log Codex hiện kết thúc ở P-007.*
 
 ## 1. Before I use AI
 
