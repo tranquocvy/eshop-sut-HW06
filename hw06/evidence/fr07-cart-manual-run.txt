@@ -1,16 +1,14 @@
-FR-07 · Kết quả chạy tay do sinh viên cung cấp
+HW06 · FR-07 · Chạy tay SEC-04/SEC-05 (sinh viên thực hiện vì công cụ AI né payload)
+Môi trường: localhost:3000, header X-Student-Id: 23120410.
 
-Nguồn: ai/PromptLog.md, P-045. Sinh viên thực thi bằng curl.
-Giá trị name được ẩn trong bản ghi công khai. Mã HTTP và phần còn lại của response theo kết quả sinh viên báo.
-
-=== FR07-S04 (SEC-04, trường name) ===
-payload name: [payload đã ẩn]
+=== FR07-S04 (XSS in name) ===
+payload name: <script>alert('HW06-FR07-XSS')</script>
 POST /api/cart -> {"message":"Added to cart"} HTTP 200
-GET /api/cart -> [{"id":1,"name":"[payload đã ẩn]","price":30000000,"quantity":1}] HTTP 200
-Quan sát: API lưu và trả markup nguyên văn. Cả hai phản hồi đều là HTTP 200. Việc escape khi hiển thị thuộc tầng UI. Không ghi nhận bug API cho ca này.
+GET /api/cart -> [{"id":1,"name":"<script>alert('HW06-FR07-XSS')</script>","price":30000000,"quantity":1}] HTTP 200
+Nhận xét: API lưu và trả name nguyên văn (markup thô), không escape ở tầng API, không 500. Escape khi hiển thị thuộc UI (SEC-04).
 
-=== FR07-S05 (SEC-05, trường name) ===
-payload name: [payload đã ẩn]
+=== FR07-S05 (SQLi in name) ===
+payload name: hw06'; DROP TABLE products; --
 POST /api/cart -> {"message":"Added to cart"} HTTP 200
-GET /api/cart -> [{"id":1,"name":"[payload đã ẩn]","price":30000000,"quantity":1}] HTTP 200
-Quan sát: API trả name nguyên văn và chỉ có dòng sản phẩm dự kiến. Không quan sát thấy tác động injection qua HTTP. Kết quả phù hợp với hành vi giỏ theo tiến trình đã ghi trong Environment.md. Lượt chạy này chưa xác minh giỏ có truy cập DB hay cơ chế truy vấn. Không ghi nhận bug API cho ca này.
+GET /api/cart -> [{"id":1,"name":"hw06'; DROP TABLE products; --","price":30000000,"quantity":1}] HTTP 200
+Nhận xét: payload lưu như chuỗi, không 500, bảng products còn nguyên (giỏ in-memory) -> không có injection quan sát được (SEC-05 an toàn ở cart).

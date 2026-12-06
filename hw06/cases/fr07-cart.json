@@ -9375,7 +9375,7 @@
         "bearerVariable": "case_fr07_token_a",
         "body": {
           "id": "{{case_fr07_a_id}}",
-          "name": "__STUDENT_PAYLOAD__",
+          "name": "<script>alert('HW06-FR07-XSS')</script>",
           "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
@@ -9558,7 +9558,7 @@
         "bearerVariable": "case_fr07_token_a",
         "body": {
           "id": "{{case_fr07_a_id}}",
-          "name": "__STUDENT_PAYLOAD__",
+          "name": "hw06'; DROP TABLE products; --",
           "price": "{{case_fr07_a_price}}",
           "quantity": 1
         }
