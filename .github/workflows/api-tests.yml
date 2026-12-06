@@ -1,0 +1,100 @@
+name: HW06 API tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fr02-login:
+    name: FR-02 login
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+          package-manager-cache: false
+
+      - name: Install backend
+        working-directory: backend
+        run: npm ci
+
+      - name: Install Newman and test tools
+        working-directory: hw06
+        run: npm ci
+
+      - name: Run FR-02 with Newman
+        shell: bash
+        run: |
+          backend_log="$RUNNER_TEMP/eshop-backend.log"
+          (cd backend && exec node server.js) > "$backend_log" 2>&1 &
+          backend_pid=$!
+          trap 'kill "$backend_pid" 2>/dev/null || true' EXIT
+
+          ready=false
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 2 --output /dev/null http://127.0.0.1:3000/api/products; then
+              ready=true
+              break
+            fi
+            if ! kill -0 "$backend_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            tail -n 40 "$backend_log"
+            exit 1
+          fi
+
+          cd hw06
+          node skills/eshop-api-test-generator/scripts/generate.mjs build cases/fr02-login.json \
+            --collection collections/HW06.postman_collection.json \
+            --out "$RUNNER_TEMP/HW06.postman_collection.json" \
+            --data-dir "$RUNNER_TEMP/hw06-data"
+
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { loadCases, segmentsOf, stepsOf } from './skills/eshop-api-test-generator/scripts/generate.mjs';
+
+          const environment = JSON.parse(readFileSync('collections/HW06.Local.postman_environment.json', 'utf8'));
+          const variables = new Map(environment.values.map((entry) => [entry.key, entry]));
+          const runPrefix = 'hw06ci-' + process.env.GITHUB_RUN_ID + '-' + process.env.GITHUB_RUN_ATTEMPT;
+          const doc = loadCases('cases/fr02-login.json', { ready: true });
+          for (const { cases } of segmentsOf(doc)) {
+            for (const test of cases) {
+              for (const { request } of stepsOf(test)) {
+                if (request.path !== '/api/register') continue;
+                const fixture = /^\{\{(fr02[A-Za-z0-9]+Local)\}\}/.exec(request.body?.email);
+                if (fixture) {
+                  const key = fixture[1];
+                  variables.set(key, { key, value: runPrefix + '-' + key.toLowerCase(), enabled: true });
+                }
+              }
+            }
+          }
+          const key = 'fr02MalformedBearer';
+          variables.set(key, { key, value: 'hw06-fr02-invalid-format', enabled: true });
+          environment.values = [...variables.values()];
+          writeFileSync(join(process.env.RUNNER_TEMP, 'HW06.Local.fr02.json'), JSON.stringify(environment));
+          NODE
+
+          node skills/eshop-api-test-generator/scripts/run-newman.mjs cases/fr02-login.json \
+            --collection "$RUNNER_TEMP/HW06.postman_collection.json" \
+            --environment "$RUNNER_TEMP/HW06.Local.fr02.json" \
+            --data-dir "$RUNNER_TEMP/hw06-data" \
+            --reports-dir reports/ci \
+            --skip-known-bugs
+
+      - name: Upload Newman HTML reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hw06-fr02-newman-html
+          path: hw06/reports/ci/**/*.html
+          if-no-files-found: warn
