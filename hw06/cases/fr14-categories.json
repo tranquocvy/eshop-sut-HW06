@@ -95,6 +95,29 @@
           }
         }
       }
+    },
+    "category-list-distinct-rows-200": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "title": "FR-14 category list without repeated identical rows",
+      "uniqueItems": true
     }
   },
   "cases": [
@@ -4898,6 +4921,853 @@
       "status": "DRAFT",
       "execution": {
         "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "title": "JWT User bị từ chối khi xóa danh mục fixture",
+      "techniques": [
+        "SECURITY",
+        "STATE"
+      ],
+      "preconditions": [
+        "Dùng backend test cô lập và cùng tiến trình cho các bước của ca.",
+        "fr14RunId là duy nhất. Chỉ thử DELETE trên ID vừa được Admin tạo riêng cho ca này."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "verify-fixture-name-absent",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "name-not-used",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "name": "FR14-{{fr14RunId}}-student-rbac-delete"
+                  },
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "create-delete-fixture",
+            "request": {
+              "method": "POST",
+              "path": "/api/categories",
+              "bearerVariable": "case_fr14_admin_token",
+              "body": {
+                "name": "FR14-{{fr14RunId}}-student-rbac-delete"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-create-200"
+            },
+            "capture": {
+              "case_fr14_s01_id": [
+                "id"
+              ]
+            }
+          },
+          {
+            "id": "read-before-user-delete",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "fixture-present",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_s01_id}}",
+                    "name": "FR14-{{fr14RunId}}-student-rbac-delete"
+                  },
+                  "value": 1
+                }
+              ]
+            },
+            "capture": {
+              "case_fr14_s01_baseline": []
+            }
+          },
+          {
+            "id": "login-user",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedUserEmail}}",
+                "password": "{{seedUserPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-user-200"
+            },
+            "capture": {
+              "case_fr14_user_token": [
+                "token"
+              ]
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "verify-delete-did-not-change-catalog",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "fixture-remains",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_s01_id}}",
+                    "name": "FR14-{{fr14RunId}}-student-rbac-delete"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "catalog-unchanged",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_s01_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "DELETE",
+        "path": "/api/categories/{{case_fr14_s01_id}}",
+        "bearerVariable": "case_fr14_user_token"
+      },
+      "expected": {
+        "status": 403
+      },
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-12 và SEC-03, README.md tại 85af3ba · DELETE /api/categories/:id yêu cầu role admin.",
+        "P-053 · JWT User nhận 403 và không được xóa dòng."
+      ],
+      "oracleReason": "FR-12 và SEC-03 kiểm quyền Admin cho thao tác ghi. Mã 403 do sinh viên chốt. GET phải xác nhận dòng fixture và danh sách giữ nguyên.",
+      "id": "FR14-S01",
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-053"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": "Bộ AI thử User JWT ở POST (FR14-038) và chỉ dùng Admin ở DELETE (FR14-041). Thiếu ca User JWT với DELETE.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "title": "Tên đúng ba dấu cách ASCII không được tạo danh mục",
+      "techniques": [
+        "DOMAIN",
+        "BVA",
+        "STATE"
+      ],
+      "preconditions": [
+        "Dùng backend test cô lập và cùng tiến trình cho các bước của ca."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-before-blank",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_s02_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "verify-no-new-category",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "catalog-unchanged",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_s02_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "name": "   "
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          200
+        ]
+      },
+      "oracle": "FR",
+      "oracleRefs": [
+        "FR-14, README.md dòng 186–189 tại 85af3ba · tên danh mục bắt buộc và không được để trống.",
+        "P-053 · Chuỗi ba dấu cách rỗng sau trim. P-050 duyệt kiểm không tạo qua GET."
+      ],
+      "oracleReason": "Chấp nhận HTTP 400 hoặc HTTP 200 không tạo. Cả hai nhánh đều phải giữ nguyên danh sách.",
+      "id": "FR14-S02",
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-053"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": "FR14-017 dùng một dấu cách và FR14-018 dùng whitespace hỗn hợp. Chưa có riêng chuỗi nhiều dấu cách ASCII giống nhau.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "title": "Quan sát hai lượt Admin thêm trùng tên Laptop của seed",
+      "techniques": [
+        "DOMAIN",
+        "STATE"
+      ],
+      "preconditions": [
+        "Dùng backend test cô lập và cùng tiến trình cho các bước của ca.",
+        "fr14LaptopSeedId là ID số của dòng seed Laptop, lấy bằng GET trên seed sạch trước khi chạy bộ ca. Thu cả ba danh sách GET."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-laptop-baseline",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-distinct-rows-200",
+              "assertions": [
+                {
+                  "id": "original-seed-id-unique",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{fr14LaptopSeedId}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "original-laptop-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{fr14LaptopSeedId}}",
+                    "name": "Laptop"
+                  },
+                  "value": 1
+                }
+              ]
+            },
+            "capture": {
+              "case_fr14_s03_before": []
+            }
+          },
+          {
+            "id": "create-laptop-first",
+            "request": {
+              "method": "POST",
+              "path": "/api/categories",
+              "bearerVariable": "case_fr14_admin_token",
+              "body": {
+                "name": "Laptop"
+              }
+            },
+            "expected": {
+              "status": [
+                200,
+                "4xx"
+              ]
+            },
+            "capture": {
+              "case_fr14_s03_first_status": "status"
+            }
+          },
+          {
+            "id": "read-after-first-duplicate",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-distinct-rows-200",
+              "assertions": [
+                {
+                  "id": "original-seed-id-unique",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{fr14LaptopSeedId}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "original-laptop-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{fr14LaptopSeedId}}",
+                    "name": "Laptop"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "rejection-keeps-baseline",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_s03_before}}",
+                  "when": {
+                    "statusVariable": "case_fr14_s03_first_status",
+                    "status": "4xx"
+                  }
+                }
+              ]
+            },
+            "capture": {
+              "case_fr14_s03_after_first": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-after-second-duplicate",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-distinct-rows-200",
+              "assertions": [
+                {
+                  "id": "original-seed-id-unique",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{fr14LaptopSeedId}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "original-laptop-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{fr14LaptopSeedId}}",
+                    "name": "Laptop"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "rejection-keeps-first-result",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_s03_after_first}}",
+                  "when": {
+                    "statusVariable": "case_fr14_s03_second_status",
+                    "status": "4xx"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "name": "Laptop"
+        }
+      },
+      "expected": {
+        "status": [
+          200,
+          "4xx"
+        ]
+      },
+      "capture": {
+        "case_fr14_s03_second_status": "status"
+      },
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-053 · Gửi tên seed Laptop hai lần, quan sát số dòng. SPEC không nêu uniqueness của name."
+      ],
+      "oracleReason": "Ghi nhận số dòng Laptop và các ID trước POST, sau POST thứ nhất và sau POST thứ hai. Chấp nhận 200 hoặc 4xx. Giữ đúng một dòng seed theo ID và cấm bản ghi lặp nguyên object. Nếu từ chối, list phải giữ nguyên. Không ấn định tổng số dòng trùng tên.",
+      "id": "FR14-S03",
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-053"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": "FR14-001 chỉ thử trùng tên seed một lần. FR14-031 lặp tên mới của fixture. Hai ca chưa theo dõi hai lần thêm liên tiếp với tên Laptop đã có sẵn.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST",
+        "note": "Đối chiếu ba GET trong report. Ghi số dòng Laptop, danh sách ID và trạng thái giữ nguyên hoặc tăng thêm sau từng lần POST. Nếu ID bị lặp hoặc một POST làm phát sinh nhiều dòng, lưu quan sát để triage."
+      },
+      "knownBug": null
+    },
+    {
+      "title": "SEC-05 · Quan sát name literal và bảo toàn danh mục qua HTTP",
+      "techniques": [
+        "SECURITY",
+        "STATE"
+      ],
+      "preconditions": [
+        "Dùng backend test cô lập và cùng tiến trình cho các bước của ca.",
+        "Giá trị name trong bộ ca là placeholder. Sinh viên ghi nhận GET baseline trước POST."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-probe-controls",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_probe_0_id": [
+                0,
+                "id"
+              ],
+              "case_fr14_probe_0_name": [
+                0,
+                "name"
+              ],
+              "case_fr14_probe_1_id": [
+                1,
+                "id"
+              ],
+              "case_fr14_probe_1_name": [
+                1,
+                "name"
+              ],
+              "case_fr14_probe_2_id": [
+                2,
+                "id"
+              ],
+              "case_fr14_probe_2_name": [
+                2,
+                "name"
+              ],
+              "case_fr14_student_probe_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-created-category",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "created-row-matches",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "__STUDENT_PAYLOAD__"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "baseline-category-0-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_probe_0_id}}",
+                    "name": "{{case_fr14_probe_0_name}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "baseline-category-1-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_probe_1_id}}",
+                    "name": "{{case_fr14_probe_1_name}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "baseline-category-2-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_probe_2_id}}",
+                    "name": "{{case_fr14_probe_2_name}}"
+                  },
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "name": "__STUDENT_PAYLOAD__"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "category-create-200"
+      },
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      },
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-053 · Probe do sinh viên chỉ định. SEC-05 trong README.md tại 85af3ba."
+      ],
+      "oracleReason": "Kỳ vọng POST 200 và GET thấy đúng ID cùng name literal. So tất cả cặp ID/name trước POST với kết quả GET sau POST để xác nhận các danh mục có trước còn nguyên. HTTP chỉ chứng minh kết quả của lượt thử.",
+      "id": "FR14-S04",
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-053"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": "FR14-040 chỉ kiểm chuỗi văn bản trơ có dấu nháy và từ khóa SQL. Ca sinh viên ghi nhận probe thủ công và đối chiếu đầy đủ danh mục trước/sau.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "MANUAL",
+        "note": "Chưa chạy. Ghi kết quả POST và GET, đối chiếu name chính xác và từng cặp ID/name đã ghi ở baseline."
+      },
+      "knownBug": null
+    },
+    {
+      "title": "SEC-04 · Quan sát lưu nguyên văn name qua HTTP",
+      "techniques": [
+        "SECURITY",
+        "STATE"
+      ],
+      "preconditions": [
+        "Dùng backend test cô lập và cùng tiến trình cho các bước của ca.",
+        "Giá trị name trong bộ ca là placeholder. Sinh viên ghi nhận GET baseline trước POST."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-probe-controls",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_probe_0_id": [
+                0,
+                "id"
+              ],
+              "case_fr14_probe_0_name": [
+                0,
+                "name"
+              ],
+              "case_fr14_probe_1_id": [
+                1,
+                "id"
+              ],
+              "case_fr14_probe_1_name": [
+                1,
+                "name"
+              ],
+              "case_fr14_probe_2_id": [
+                2,
+                "id"
+              ],
+              "case_fr14_probe_2_name": [
+                2,
+                "name"
+              ],
+              "case_fr14_student_probe_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-created-category",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "created-row-matches",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "__STUDENT_PAYLOAD__"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "baseline-category-0-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_probe_0_id}}",
+                    "name": "{{case_fr14_probe_0_name}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "baseline-category-1-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_probe_1_id}}",
+                    "name": "{{case_fr14_probe_1_name}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "baseline-category-2-kept",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_probe_2_id}}",
+                    "name": "{{case_fr14_probe_2_name}}"
+                  },
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "name": "__STUDENT_PAYLOAD__"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "category-create-200"
+      },
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      },
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "P-053 · Probe do sinh viên chỉ định. SEC-04 trong README.md tại 85af3ba."
+      ],
+      "oracleReason": "Kỳ vọng POST 200 và GET thấy đúng ID cùng name literal. Quan sát lưu/trả nguyên văn qua HTTP. Escape khi hiển thị thuộc tầng UI.",
+      "id": "FR14-S05",
+      "source": "STUDENT",
+      "sourcePrompts": [
+        "P-053"
+      ],
+      "audit": {
+        "verdict": null,
+        "reason": "FR14-039 chỉ dùng markup trơ. Ca sinh viên bổ sung phép quan sát thủ công với đầu vào do sinh viên chọn.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "MANUAL",
+        "note": "Chưa chạy. Ghi kết quả POST và GET cùng đối chiếu name literal. Không suy ra cách UI render từ HTTP."
       },
       "knownBug": null
     }

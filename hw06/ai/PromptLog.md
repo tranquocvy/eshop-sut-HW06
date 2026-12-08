@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Bản đồng bộ này đến P-052, gồm ba gate FR-14 và tiến độ Stage 6. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00.
+> Bản đồng bộ này đến P-053, prompt bổ sung năm ca sinh viên FR-14. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3532,4 +3532,67 @@ Gate 3 đã được duyệt. Mình sẽ lưu riêng bản ca AI gốc trước 
 
 ```text
 Mình đã lưu bản gốc 41 ca và audit từng ca. Kết quả là 37 VALID, 3 INCOMPLETE và 1 INVALID. Các sửa đổi tập trung vào nguồn oracle của ca baseline, hai phép so ID và kiểm baseline trước xóa. Validator đã qua cho cả ba API.
+```
+
+<a id="msg-7714c5aba28665535bd9"></a>
+
+#### Phản hồi 3 — 22:00:29 06/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+FR-14 đã qua ba gate và có **41 ca `REQUEST`**. Đã push bản AI gốc [`2a9120c`](https://github.com/tranquocvy/eshop-sut-HW06/commit/2a9120c70a4c0bbe656032049808cabed0e8316b) và bản audit [`a0ffe41`](https://github.com/tranquocvy/eshop-sut-HW06/commit/a0ffe41b464d55a74b895cfa339bbcfa14c0b8a4) lên `main`, tác giả Trần Quốc Vỹ.
+
+| Verdict bản AI gốc | Số ca | Thay đổi sau audit |
+|---|---:|---|
+| VALID | 37 | Giữ nguyên thiết kế |
+| INCOMPLETE | 3 | `FR14-001/031` bổ sung so sánh ID khác nhau. `FR14-041` bổ sung kiểm tên fixture chưa có trước khi tạo |
+| INVALID | 1 | `FR14-002` đổi nguồn oracle của mã và body thành công sang `CONVENTION` |
+
+Các oracle strict về User token và tên thiếu, rỗng hoặc toàn khoảng trắng đã được giữ. Hai probe SEC dùng literal trơ và kiểm dữ liệu qua GET. Validator đã qua cho cả ba API. Bộ FR-14 đang ở trạng thái `DRAFT` để bạn rà soát. Chưa build collection hay chạy SUT. [Bộ ca FR-14](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr14-categories.json) · [Bảng phủ và raw stage](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/ai/raw/fr14-categories/06-combine-P-052.md)
+
+PromptLog đã đồng bộ đến `P-052`. AI Audit Report đã cập nhật thống kê, và `GitCommitLog.txt` ở local đã xuất lại đến `a0ffe41`.
+```
+
+<a id="msg-00725f40b16fd0602471"></a>
+
+## P-053
+
+- Timestamp: 17:05:33 08/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Thêm >=5 ca sinh viên vào cases/fr14-categories.json mà AI dễ bỏ sót (đánh dấu nguồn student):\
+\- S01: token role=user XÓA category (DELETE /api/categories/:id) -> expected 403 (RBAC trên delete, SEC-03).\
+\- S02: name chỉ khoảng trắng "   " -> expected từ chối/không tạo (FR-14 rỗng sau trim).\
+\- S03: tạo trùng tên seed "Laptop" hai lần -> kiểm toàn vẹn (expected: nếu chấp nhận thì không nhân đôi vô nghĩa; spec im lặng nên oracle ghi quan sát số dòng, không ép 4xx).\
+\- S04: name = payload SQLi thật -> expected 200 lưu literal, bảng categories còn nguyên (xác nhận SEC-05). Nếu bạn không điền payload tấn công, để placeholder \_\_STUDENT_PAYLOAD\_\_ và execution.mode=MANUAL, mình tự điền + chạy tay như FR-07.\
+\- S05: name = payload XSS thật -> expected 200 lưu literal (xác nhận lưu nguyên văn). Cùng quy ước placeholder nếu cần.\
+Cập nhật PromptLog + Audit. Commit + push, cập nhật GitCommitLog, báo hash.
+```
+
+<a id="msg-4cbaebf5fa19fced9d09"></a>
+
+### Output
+
+#### Phản hồi 1 — 17:05:38 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` và `course-ai-log` để bổ sung năm ca sinh viên, validate rồi chốt hồ sơ. S04 và S05 sẽ là ca `MANUAL` với placeholder. S03 sẽ ghi nhận số dòng theo từng lần tạo, với kiểm tra toàn vẹn theo ID.
+```
+
+<a id="msg-6066b90c68ce5bb93b17"></a>
+
+#### Phản hồi 2 — 17:07:38 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Validator đã qua cả 46 ca. S01 dùng danh mục riêng do Admin tạo, còn S03 đọc danh sách trước và sau từng POST để phân biệt dòng seed với các dòng thêm mới. Mình đang đồng bộ PromptLog và Audit trước khi commit.
 ```

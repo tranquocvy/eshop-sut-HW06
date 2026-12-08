@@ -34,6 +34,7 @@ I use AI tools for the following tasks,
 - Thiết kế bộ FR-07 theo sáu stage từ đầu vào black-box và hỗ trợ audit từng ca theo tiêu chí tôi chốt.
 - Chuyển năm ca FR-07 do tôi thiết kế sang JSON và ghi kết quả hai ca tôi chạy tay bằng curl.
 - Xây model, phân hoạch, trạng thái, SEC và schema FR-14 qua ba gate. Codex ghép 41 ca, giữ bản AI gốc và đề xuất audit từng ca.
+- Chuyển năm ca FR-14 do tôi thiết kế sang JSON. Hai ca quan sát bảo mật ở chế độ MANUAL dùng placeholder để tôi tự điền khi chạy tay.
 - Review và soạn prompt với Claude theo quy trình tôi đã nêu ở [P-001](PromptLog.md#p-001).
 
 Công cụ đã dùng đến T00 là **OpenAI Codex** và **Claude**. Công cụ, thời gian, prompt và phản hồi của Codex nằm trong [Prompt Log](PromptLog.md). Tôi sẽ bổ sung transcript Claude khi đóng gói bộ nộp.
@@ -69,6 +70,7 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-07 · Ánh xạ knownBug · OpenAI Codex · [P-048](PromptLog.md#p-048) | [Bộ case](../cases/fr07-cart.json) · [JSON strict](../reports/fr07-known-bugs/strict/fr07-cart/summary.json) · [JSON skip](../reports/fr07-known-bugs/skip/fr07-cart/summary.json) | VALID | Lượt strict giữ 21 assertion fail ở đúng 14 ca. Lượt skip bỏ qua đúng 21 assertion đó và 989 assertion còn lại vẫn pass. | Tôi chỉ định Issue theo assertion, tách lỗi số dòng và giá ở FR07-040, và chốt assertion gộp ở FR07-S01 thuộc Issue #7. [P-048](PromptLog.md#p-048) |
 | FR-14 · Model đến schema · OpenAI Codex · [P-049](PromptLog.md#p-049)–[P-052](PromptLog.md#p-052) | [Đầu vào đã duyệt](../inputs/fr14-categories/) · [Output stage 1–5](raw/fr14-categories/) | VALID | Model dùng nguồn black-box và oracle đã chốt. Các bảng dẫn lớp đầu vào, chuyển trạng thái, SEC và schema qua ba gate. | Tôi chốt oracle và duyệt tuần tự model, phân hoạch/trạng thái và SEC/schema. [P-050](PromptLog.md#p-050) · [P-051](PromptLog.md#p-051) · [P-052](PromptLog.md#p-052) |
 | FR-14 · Bộ ca AI gốc · OpenAI Codex · [P-052](PromptLog.md#p-052) | [Bản AI gốc](raw/fr14-categories/06-cases-P-052.json) · [Bảng phủ](raw/fr14-categories/06-combine-P-052.md) · [Bộ ca sau audit](../cases/fr14-categories.json) | INCOMPLETE | Bộ gốc có 41 ca và qua validator. FR14-002 gắn sai nguồn oracle. FR14-001/031 thiếu so ID khác nhau. FR14-041 thiếu kiểm tên fixture vắng trước khi tạo. | Tôi giao Codex audit sau gate 3. Codex sửa bốn ca và ghi từng thay đổi trong audit.revision. Tôi sẽ rà soát verdict và bản sửa trước khi duyệt bộ ca. [P-052](PromptLog.md#p-052) |
+| FR-14 · Bộ ca sinh viên · OpenAI Codex · [P-053](PromptLog.md#p-053) | [FR14-S01–S05](../cases/fr14-categories.json) | VALID | Bộ ca qua validator và có ba chuỗi REQUEST. Hai ca SEC-04/05 dùng placeholder MANUAL theo yêu cầu. Ca trùng tên Laptop ghi nhận số dòng và kiểm giữ seed, với 200 hoặc 4xx. | Tôi thiết kế năm ca bổ sung và chỉ định mã 403 cho DELETE bằng JWT User. Tôi sẽ tự điền dữ liệu và chạy FR14-S04/S05. [P-053](PromptLog.md#p-053) |
 
 ## 4. Tổng kết đánh giá
 
@@ -76,12 +78,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 12 | 48% |
+| VALID | 13 | 50% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 13 | 52% |
-| **Tổng artifact** | **25** | **100%** |
+| INCOMPLETE | 13 | 50% |
+| **Tổng artifact** | **26** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 25 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 26 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 
@@ -129,7 +131,7 @@ Trong FR07-S01, `read-conflicting-merge:merged-row-with-catalog-name-and-price` 
 
 ### 4.4. Thống kê test case FR-14
 
-Codex đánh giá 41 ca của bộ AI gốc và lưu bản sửa trong JSON. Bộ hiện ở trạng thái DRAFT để tôi rà soát. [Bản AI gốc](raw/fr14-categories/06-cases-P-052.json) · [Bộ case và audit từng ca](../cases/fr14-categories.json)
+Codex đánh giá 41 ca của bộ AI gốc và lưu bản sửa trong JSON. 41 ca AI ở trạng thái DRAFT để tôi rà soát. [Bản AI gốc](raw/fr14-categories/06-cases-P-052.json) · [Bộ case và audit từng ca](../cases/fr14-categories.json)
 
 | Verdict | Số test case AI | Tỷ lệ |
 | --- | ---: | ---: |
@@ -139,6 +141,8 @@ Codex đánh giá 41 ca của bộ AI gốc và lưu bản sửa trong JSON. B�
 | **Tổng** | **41** | **100%** |
 
 FR14-002 đổi nguồn oracle thành CONVENTION cho mã và body thành công. FR14-001/031 có thêm kiểm ID mới khác ID trước đó. FR14-041 kiểm tên fixture vắng trong baseline trước khi bắt đầu vòng đời. Hai ca SEC-04/05 dùng literal trơ và chỉ đánh giá dữ liệu quan sát qua HTTP.
+
+Sau bước extend, bộ FR-14 có **46 ca** gồm 41 AI và 5 STUDENT. Ca sinh viên gồm 3 REQUEST và 2 MANUAL. Cả năm có ghi lý do phần phủ bổ sung. Hai ca MANUAL chờ tôi điền giá trị và thực thi. Bảng verdict ở trên tính trên 41 ca AI. [Bộ ca](../cases/fr14-categories.json) · [P-053](PromptLog.md#p-053)
 
 ## 5. Xác nhận
 
