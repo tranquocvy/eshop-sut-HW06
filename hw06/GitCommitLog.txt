@@ -1,5 +1,13 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+ac1728610099fdddfb6f15c26869bf43e7c234a6
+2026-12-08T19:31:19+07:00
+docs(hw06): finalize AI-05 checklist, AI-03 level, audit rows
+
+86d99c5f6c2d840718b7414fb51b2338aac0d640
+2026-12-08T19:16:26+07:00
+docs(hw06): refresh git commit log
+
 c072b817b66e5b7b165ab12040e77a7f81e78399
 2026-12-08T19:16:03+07:00
 docs(hw06): export PDF for Report, AI Audit, AI Critique
