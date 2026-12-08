@@ -36,11 +36,12 @@ I use AI tools for the following tasks,
 - Xây model, phân hoạch, trạng thái, SEC và schema FR-14 qua ba gate. Codex ghép 41 ca, giữ bản AI gốc và đề xuất audit từng ca.
 - Chuyển năm ca FR-14 do tôi thiết kế sang JSON. Hai ca quan sát bảo mật ở chế độ MANUAL dùng placeholder để tôi tự điền khi chạy tay.
 - Chạy FR-14 strict, tách các lỗi fixture do trạng thái danh mục và sửa năm oracle ép kiểu theo quyết định tôi chốt.
-- Review và soạn prompt với Claude theo quy trình tôi đã nêu ở [P-001](PromptLog.md#p-001).
+- Lập kế hoạch, brainstorm, soạn prompt và review với Claude. [P-001](PromptLog.md#p-001)
+- Đối chiếu JSON strict và Issue, ráp Report, README và rà ba biểu mẫu AI. [P-057](PromptLog.md#p-057)
 
-Công cụ đã dùng đến T00 là **OpenAI Codex** và **Claude**. Công cụ, thời gian, prompt và phản hồi của Codex nằm trong [Prompt Log](PromptLog.md). Tôi sẽ bổ sung transcript Claude khi đóng gói bộ nộp.
+**OpenAI Codex** hỗ trợ thực thi các tác vụ kiểm thử, đọc kết quả Newman và chuẩn bị hồ sơ. **Claude** hỗ trợ plan, soạn prompt và review. Thời gian, prompt và phản hồi của Codex nằm trong Prompt Log. Tôi sẽ bổ sung transcript Claude khi đóng gói. [Prompt Log](PromptLog.md) · [AI Disclosure](AI_Disclosure.md)
 
-Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, Newman 6.2.3 và reporter htmlextra 1.23.1. [Môi trường kiểm thử](../Environment.md)
+Công cụ kiểm thử gồm Postman Desktop 11.85.1, Newman 6.2.3 và reporter htmlextra 1.23.1. [Môi trường kiểm thử](../Environment.md)
 
 ## 3. Bảng Audit theo artifact
 
@@ -74,6 +75,7 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-14 · Bộ ca sinh viên · OpenAI Codex · [P-053](PromptLog.md#p-053) | [FR14-S01–S05](../cases/fr14-categories.json) | VALID | Bộ ca qua validator và có ba chuỗi REQUEST. Hai ca SEC-04/05 dùng placeholder MANUAL theo yêu cầu. Ca trùng tên Laptop ghi nhận số dòng và kiểm giữ seed, với 200 hoặc 4xx. | Tôi thiết kế năm ca bổ sung và chỉ định mã 403 cho DELETE bằng JWT User. Tôi sẽ tự điền dữ liệu và chạy FR14-S04/S05. [P-053](PromptLog.md#p-053) |
 | FR-14 · Thực thi và triage · OpenAI Codex · [P-054](PromptLog.md#p-054) · [P-055](PromptLog.md#p-055) | [JSON lượt đầu](../reports/fr14-categories/before-triage/summary.json) · [JSON lượt cuối](../reports/fr14-categories/summary.json) | VALID | Mỗi lượt dùng seed sạch. Tách 12 ca bị ảnh hưởng bởi thứ tự, nới năm ca ép kiểu name, giữ strict cho 13 ca lỗi SUT. | Tôi yêu cầu giữ strict RBAC và tên thiếu/rỗng. Tôi chốt nới FR14-021–025 khi GET thực tế cho chuỗi không rỗng. [P-055](PromptLog.md#p-055) |
 | FR-14 · Ánh xạ knownBug · OpenAI Codex · [P-056](PromptLog.md#p-056) | [Bộ ca](../cases/fr14-categories.json) · [JSON strict](../reports/fr14-known-bugs/strict/fr14-categories/summary.json) · [JSON skip](../reports/fr14-known-bugs/skip/fr14-categories/summary.json) | VALID | Lượt strict tái hiện đúng 23 assertion fail ở 13 ca. Lượt skip bỏ qua đúng 23 assertion đó và 393 assertion còn lại pass. | Tôi chỉ định Issue #9–#11 theo assertion với nguồn từ JSON strict. [P-056](PromptLog.md#p-056) |
+| Ráp văn bản HW06 · OpenAI Codex · [P-057](PromptLog.md#p-057) | [Report](../Report.md) · [README](../README.md) · [AI-03](AI_Disclosure.md) · [AI-05](AI_Privacy_Checklist.md) | VALID | Bảng tổng hợp bám ba JSON strict sau triage và liên kết tới 11 Issue. Khai báo phân biệt Codex thực thi và Claude hỗ trợ plan/review. | Tôi định phạm vi ráp văn bản và mức tự chấm. Tôi sẽ rà nội dung, bổ sung transcript Claude và tự viết AI Critique. [P-057](PromptLog.md#p-057) |
 
 ## 4. Tổng kết đánh giá
 
@@ -81,12 +83,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 15 | 53,57% |
+| VALID | 16 | 55,17% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 13 | 46,43% |
-| **Tổng artifact** | **28** | **100%** |
+| INCOMPLETE | 13 | 44,83% |
+| **Tổng artifact** | **29** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 28 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 29 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 
@@ -158,6 +160,17 @@ Sau triage, tôi chốt FR14-021–025 là INCOMPLETE vì oracle không tạo ba
 | FR14-029/030 | [#11](https://github.com/tranquocvy/eshop-sut-HW06/issues/11) · HTTP 500 khi Content-Type sai | 2 |
 
 FR14-S01 gắn `main:status`, `verify-delete-did-not-change-catalog:fixture-remains` và `verify-delete-did-not-change-catalog:catalog-unchanged`. Verify schema của GET vẫn chạy. [JSON strict](../reports/fr14-known-bugs/strict/fr14-categories/summary.json) · [JSON skip](../reports/fr14-known-bugs/skip/fr14-categories/summary.json)
+
+### 4.5. Tổng hợp verdict test case AI
+
+| Verdict | Số ca AI | Tỷ lệ |
+| --- | ---: | ---: |
+| VALID | 88 | 61,97% |
+| INVALID | 5 | 3,52% |
+| INCOMPLETE | 49 | 34,51% |
+| **Tổng** | **142** | **100%** |
+
+Codex đối chiếu verdict trong ba file cases với 41, 45 và 56 ca AI đã lưu. Các ca do sinh viên viết được đếm riêng khi thống kê phạm vi. Tại bước thực thi, đối chiếu JSON strict giữ số liệu của lượt sau triage và dẫn riêng lượt ban đầu. Bảng kết quả chung ghi 153 ca Newman và 11 lỗi có Issue. Lượt chạy skip dùng để kiểm ánh xạ assertion, còn các kết quả chạy tay có biên bản riêng. Các bản raw vẫn lưu để so lại từng phán định và thay đổi oracle. [Test Summary](../Report.md#24-test-summary)
 
 ## 5. Xác nhận
 

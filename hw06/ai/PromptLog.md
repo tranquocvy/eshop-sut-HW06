@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Bản đồng bộ này đến P-056, prompt gắn knownBug FR-14 và đối chiếu Newman. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
+> Bản đồng bộ này đến P-057, prompt ráp văn bản HW06. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3790,4 +3790,66 @@ Mình sẽ dùng `eshop-api-test-generator` và `test-execution-reporting` để
 
 ```text
 Mình đã gắn đúng 23 assertion fail theo JSON gốc: 5 cho #9, 16 cho #10 và 2 cho #11. Ở FR14-S01, chỉ `main:status` và hai kiểm tra GET bị fail được gắn #9. Hai lượt Newman đang chạy.
+```
+
+<a id="msg-c8e2df0618fe675420ad"></a>
+
+#### Phản hồi 3 — 17:44:24 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push [`aa7f4a1`](https://github.com/tranquocvy/eshop-sut-HW06/commit/aa7f4a1ce1786469de69b844085f648c4d37c23d) lên `main` với tác giả Trần Quốc Vỹ. Hai lượt Newman đều chạy đủ **44 ca** từ seed sạch.
+
+| Lượt | Pass | Fail | Ca có assertion skip | Assertion skip | Exit |
+|---|---:|---:|---:|---:|---:|
+| [Strict](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr14-known-bugs/strict/fr14-categories/summary.json) | 31 | 13 | 0 | 0 | 1 |
+| [Chế độ CI local](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr14-known-bugs/skip/fr14-categories/summary.json) | 31 | 0 | 13 | 23 | 0 |
+
+Lượt strict tái hiện đúng **13 ca fail cũ**. Lượt skip bỏ qua đúng 23 assertion tương ứng, gồm **5 cho #9, 16 cho #10 và 2 cho #11**. Cả **393 assertion còn lại đều pass**. `FR14-S01` chỉ skip `main:status` và hai assertion GET đã fail.
+
+Report và AI Audit Report đã có tham chiếu Issue. PromptLog đã đồng bộ đến `P-056`. GitCommitLog trong commit đã bổ sung đủ các commit được nêu, và bản local đã xuất lại đến `aa7f4a1`.
+```
+
+<a id="msg-53c9e1d845e9587b9178"></a>
+
+## P-057
+
+- Timestamp: 17:58:26 08/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Ráp phần văn bản bài nộp HW06. Dừng cuối để mình review.\
+1\. Report.md: đảm bảo mỗi API (FR-02/FR-07/FR-14) có đủ: cách tiếp cận, pipeline 6-stage, audit (verdict), extend, execute, bug table GẮN LINK Issue (#1-#11). Thêm mục "Test Summary" tổng hợp — đọc số từ reports/{fr02-login,fr07-cart,fr14-categories}/summary.json (bản strict) và reports/\*-known-bugs/strict nếu có.\
+2\. README.md: điền bảng tự chấm (API1 30 / API2 30 / API3 30 / Skill 10) + THÊM bảng test summary mỗi API: số ca AI sinh, ca sinh viên thêm, tổng, ca chạy tự động, pass, fail, số bug. Tổng cuối. Kèm link repo public + link 11 Issue.\
+&#x20;  Số đã chốt: FR-02 total 63 (56 AI + 7 student), 5 bug #1-5 ; FR-07 total 50 (45 AI + 5 student), 3 bug #6-8 ; FR-14 total 46 (41 AI + 5 student), 3 bug #9-11. Pass/fail lấy từ summary.json strict.\
+3\. Kiểm AI_Audit_Report / AI_Disclosure / AI_Privacy_Checklist đầy đủ, khai báo cả Codex (AI thực thi) và Claude (AI hỗ trợ plan/review). KHÔNG tự viết AI_Critique (sinh viên viết tay).\
+4\. GitCommitLog.txt: xuất lại đầy đủ tới commit mới nhất.\
+5\. Commit + push (tác giả Trần Quốc Vỹ), báo hash + dán bảng test summary cho mình kiểm.
+```
+
+<a id="msg-74f92cae92f0df868afb"></a>
+
+### Output
+
+#### Phản hồi 1 — 17:58:37 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ đối chiếu các báo cáo Newman strict và hồ sơ nộp hiện có, rồi cập nhật Report và README. Mình sẽ dùng `course-ai-log` để rà khai báo Codex, Claude và checklist theo các lượt đã ghi nhận.
+```
+
+<a id="msg-e10634c606c7c6afdc82"></a>
+
+#### Phản hồi 2 — 18:00:22 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình đã đối chiếu 11 Issue trên repo public và các JSON strict. Tổng là 159 ca thiết kế, 153 ca chạy tự động, 107 pass và 46 fail. FR-02 dùng lượt strict sau triage vì `reports/fr02-login/summary.json` là lượt đầu. Mình sẽ ghi riêng kết quả chạy tay.
 ```

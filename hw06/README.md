@@ -1,5 +1,7 @@
 # HW06 · API Testing
 
+[Repository công khai](https://github.com/tranquocvy/eshop-sut-HW06) · [Danh sách Issue](https://github.com/tranquocvy/eshop-sut-HW06/issues)
+
 ## Phạm vi
 
 | Pool | Feature | API |
@@ -10,17 +12,24 @@
 
 Căn cứ kiểm thử là [API specification](../api_specification.md) và [yêu cầu hệ thống](../README.md). Các API phụ chỉ phục vụ chuẩn bị dữ liệu, kiểm tra kết quả và dọn dữ liệu.
 
-## Tóm tắt kiểm thử
+## Test Summary
 
-| API | Ca AI sinh | Ca sinh viên | Ca đã chạy | Pass | Fail | Lỗi |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| API 1 · FR-02 | 56 | 7 | 63 (61 Newman, 2 curl tay) | 44 | 19 | 5 |
-| API 2 · FR-07 | — | — | — | — | — | — |
-| API 3 · FR-14 | — | — | — | — | — | — |
+| API | Ca AI sinh | Ca sinh viên thêm | Tổng ca | Ca tự động | Pass strict | Fail strict | Số bug |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| API 1 · FR-02 | 56 | 7 | 63 | 61 | 42 | 19 | 5 |
+| API 2 · FR-07 | 45 | 5 | 50 | 48 | 34 | 14 | 3 |
+| API 3 · FR-14 | 41 | 5 | 46 | 44 | 31 | 13 | 3 |
+| **Tổng** | **142** | **17** | **159** | **153** | **107** | **46** | **11** |
 
-Kết quả FR-02 tính theo lượt Newman strict và hai ca sinh viên chạy tay. [Kết quả chi tiết và 5 Issue](Report.md#21-pool-a--post-apilogin) · [Bằng chứng curl](evidence/fr02-sqli-manual-run.txt)
+Pass và Fail lấy từ Newman strict sau triage với `skipKnownBugs=false`. Có thêm bốn ca thủ công đã có kết quả, gồm hai ca FR-02 và hai ca FR-07. FR14-S04/S05 chờ chạy tay. [Nguồn JSON và bảng đối chiếu](Report.md#24-test-summary)
 
-Smoke môi trường T00 chạy `GET /api/products`. Postman Desktop và Newman đều ghi 2/2 kiểm tra đạt.
+### Issue theo API
+
+- **FR-02** · [#1 Lộ mật khẩu](https://github.com/tranquocvy/eshop-sut-HW06/issues/1) · [#2 Khóa sau hai lần sai](https://github.com/tranquocvy/eshop-sut-HW06/issues/2) · [#3 Khóa quá 30 giây](https://github.com/tranquocvy/eshop-sut-HW06/issues/3) · [#4 HTTP 500 do Content-Type](https://github.com/tranquocvy/eshop-sut-HW06/issues/4) · [#5 Lộ trạng thái khóa](https://github.com/tranquocvy/eshop-sut-HW06/issues/5)
+- **FR-07** · [#6 Quantity ngoài miền](https://github.com/tranquocvy/eshop-sut-HW06/issues/6) · [#7 Không gộp dòng](https://github.com/tranquocvy/eshop-sut-HW06/issues/7) · [#8 Tin giá client](https://github.com/tranquocvy/eshop-sut-HW06/issues/8)
+- **FR-14** · [#9 RBAC tạo/xóa danh mục](https://github.com/tranquocvy/eshop-sut-HW06/issues/9) · [#10 Tên danh mục bắt buộc](https://github.com/tranquocvy/eshop-sut-HW06/issues/10) · [#11 HTTP 500 do Content-Type](https://github.com/tranquocvy/eshop-sut-HW06/issues/11)
+
+Smoke T00 kiểm `GET /api/products`. Postman Desktop và Newman ghi 2/2 kiểm tra đạt.
 
 ## CI/CD
 
@@ -33,11 +42,13 @@ Pipeline FR-02 chạy Newman trên Ubuntu với Node 20 và lưu HTML làm artif
 
 | Tiêu chí | Điểm tối đa | Điểm tự chấm |
 | --- | ---: | ---: |
-| API 1 · FR-02 · Đủ quy trình 5 bước | 30 | |
-| API 2 · FR-07 · Đủ quy trình 5 bước | 30 | |
-| API 3 · FR-14 · Đủ quy trình 5 bước | 30 | |
-| Agent Skill · Thiết kế trình sinh API test | 10 | |
-| **Tổng** | **100** | |
+| API 1 · FR-02 · Đủ quy trình 5 bước | 30 | 30 |
+| API 2 · FR-07 · Đủ quy trình 5 bước | 30 | 30 |
+| API 3 · FR-14 · Đủ quy trình 5 bước | 30 | 30 |
+| Agent Skill · Thiết kế trình sinh API test | 10 | 10 |
+| **Tổng** | **100** | **100** |
+
+Điểm tự chấm dự kiến theo mức sinh viên cung cấp cho bản rà soát. Tiến độ các hạng mục còn lại được ghi trong báo cáo.
 
 ## Hồ sơ bài nộp
 

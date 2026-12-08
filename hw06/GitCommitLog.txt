@@ -1,5 +1,9 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+aa7f4a1ce1786469de69b844085f648c4d37c23d
+2026-12-08T17:44:09+07:00
+test(hw06): link FR-14 known bugs and verify skip mode
+
 fc0c1cf8d730604de6c853caaac2ee4898362258
 2026-12-08T17:39:31+07:00
 docs(hw06): add FR-14 500-on-wrong-content-type bug evidence screenshots

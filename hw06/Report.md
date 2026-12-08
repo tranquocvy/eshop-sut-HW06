@@ -14,11 +14,26 @@ Các API phụ dùng cho đăng ký tài khoản, đọc giỏ hàng, đọc ho�
 
 ### 1.1. Môi trường T00
 
-Backend chạy từ bản xuất sạch của SUT HW06 tại `http://localhost:3000` trên Windows 11 Home x64. Môi trường dùng Node.js 24.14.0, npm 11.21.0, Postman Desktop 11.85.1, Newman 6.2.3 và htmlextra 1.23.1. Qua HTTP, mình xác nhận hai tài khoản seed đúng vai trò, 5 sản phẩm và 3 danh mục. Cách khởi động, reset và kết quả kiểm tra riêng việc restart được ghi trong [Environment.md](Environment.md).
+Backend chạy từ bản xuất sạch của SUT HW06 tại `http://localhost:3000` trên Windows 11 Home x64. Môi trường dùng Node.js 24.14.0, npm 11.21.0, Postman Desktop 11.85.1, Newman 6.2.3 và htmlextra 1.23.1. Codex đối chiếu qua HTTP và xác nhận hai tài khoản seed đúng vai trò, 5 sản phẩm và 3 danh mục. Cách khởi động, reset và kết quả kiểm tra riêng việc restart được ghi trong [Environment.md](Environment.md).
 
 ## 2. Quy trình kiểm thử theo API
 
+### Sáu stage thiết kế
+
+Mỗi cột dẫn output gốc của stage trên API tương ứng. Tôi duyệt quy tắc và oracle trước khi ghép ca. FR-14 gộp các stage liên tiếp theo ba gate đã duyệt.
+
+| Stage | FR-02 · Login | FR-07 · Cart | FR-14 · Categories |
+| --- | --- | --- | --- |
+| 1. Model endpoint | Credentials, login và `users/me`. [Model](ai/raw/fr02-login/01-endpoint-P-012.md) | POST/GET cart, giá catalog và fixture A/B. [Model](ai/raw/fr07-cart/01-endpoint-P-036.md) | POST/GET/DELETE, fixture Admin/User từ login. [Model](ai/raw/fr14-categories/01-endpoint-P-049.md) |
+| 2. Phân hoạch và BVA | Email, password, body rỗng hoặc sai kiểu và trường dư. [Phân hoạch](ai/raw/fr02-login/02-domain-bva-P-013.md) | ID, name, price, quantity, giá lệch catalog và media type. [Phân hoạch](ai/raw/fr07-cart/02-domain-bva-P-037.md) | Name thiếu/rỗng, Unicode, trường dư và các điểm độ dài 254/255/256. [Phân hoạch](ai/raw/fr14-categories/02-domain-bva-P-050.md) |
+| 3. Trạng thái | Đếm lần đăng nhập sai, khóa, hết khóa và kiểm token đã cấp. [Trạng thái](ai/raw/fr02-login/03-state-P-014.md) | Thêm trùng ID, đọc lại giỏ và cô lập hai tài khoản. [Trạng thái](ai/raw/fr07-cart/03-state-P-037.md) | So danh sách trước/sau, tạo rồi xóa danh mục riêng bằng Admin. [Trạng thái](ai/raw/fr14-categories/03-state-P-050.md) |
+| 4. SEC | Trường mật khẩu trong response, JWT hợp lệ và không lộ lý do đăng nhập lỗi. [Ánh xạ SEC](ai/raw/fr02-login/04-security-P-015.md) | JWT, cô lập giỏ, đơn giá và probe dữ liệu literal. [Ánh xạ SEC](ai/raw/fr07-cart/04-security-P-038.md) | JWT, role Admin và hai probe literal qua HTTP. [Ánh xạ SEC](ai/raw/fr14-categories/04-security-P-051.md) |
+| 5. Schema | Login, phản hồi lỗi, đăng ký fixture và danh tính `users/me`. [Schema](ai/raw/fr02-login/05-response-schema-P-016.md) | Schema POST/GET và ràng buộc cho phản hồi lỗi dạng JSON. [Schema](ai/raw/fr07-cart/05-response-schema-P-038.md) | Kết quả tạo, danh sách và hai role của login fixture. [Schema](ai/raw/fr14-categories/05-response-schema-P-051.md) |
+| 6. Ghép và validate | 56 ca AI. [Bảng phủ](ai/raw/fr02-login/06-combine-P-017.md) | 45 ca AI. [Bảng phủ](ai/raw/fr07-cart/06-combine-P-039.md) | 41 ca AI. [Bảng phủ](ai/raw/fr14-categories/06-combine-P-052.md) |
+
 ### 2.1. Pool A · POST /api/login
+
+Tôi dùng bảng dữ liệu Newman để kiểm miền credentials và chuỗi request riêng để kiểm bộ đếm, thời gian khóa và JWT. Các ca khóa dùng fixture riêng để tránh ảnh hưởng tài khoản seed. GET `users/me` xác nhận danh tính và shape của phản hồi.
 
 | Bước | Kết quả và minh chứng |
 | --- | --- |
@@ -26,7 +41,7 @@ Backend chạy từ bản xuất sạch của SUT HW06 tại `http://localhost:3
 | 2. Audit và sửa từng test case AI sinh | Verdict bản AI gốc gồm 32 VALID, 3 INVALID và 21 INCOMPLETE. Ghi lý do và bản sửa theo ca. [AI Audit Report](ai/AI_Audit_Report.md#42-thống-kê-test-case-fr-02) · [Test cases](cases/fr02-login.json) |
 | 3. Bổ sung test case do sinh viên viết | Tôi bổ sung 7 ca, gồm 5 ca chạy Newman và 2 ca SEC-05 chạy tay. [Test cases](cases/fr02-login.json) · [Ghi nhận curl](evidence/fr02-sqli-manual-run.txt) |
 | 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Tổng cộng **63 ca đã chạy, 44 pass, 19 fail** theo bảng dưới. [Lượt đầu](reports/fr02-login/Report.md) · [Lượt rà oracle](reports/fr02-oracle-review/fr02-login/Report.md) |
-| 5. Báo lỗi và gắn minh chứng | 5 Issue. `knownBug` ánh xạ từng assertion fail tới Issue tương ứng. [Danh mục lỗi và ảnh](#6-tổng-hợp-lỗi) |
+| 5. Báo lỗi và gắn minh chứng | 5 Issue. `knownBug` ánh xạ từng assertion fail tới Issue tương ứng. [Issue #1–#5 và ảnh](#fr-02--năm-lỗi-đã-ghi-nhận) |
 
 | Lượt kiểm dùng cho kết quả chính | Số ca | Pass | Fail | Bằng chứng |
 | --- | ---: | ---: | ---: | --- |
@@ -40,13 +55,15 @@ Lượt riêng để kiểm chế độ CI all-pass bật `skipKnownBugs=true` v
 
 ### 2.2. Pool B · POST /api/cart
 
+Tôi đối chiếu giá qua catalog và đọc lại giỏ để kiểm tác động của POST. Hai token A/B kiểm cô lập giỏ. Chuỗi gộp dòng dùng cùng tiến trình backend, còn các hàng CSV có tài khoản riêng.
+
 | Bước | Kết quả và minh chứng |
 | --- | --- |
 | 1. Sinh test case với AI theo từng bước | 45 ca từ sáu stage, bao phủ phân hoạch đầu vào, trạng thái, SEC và schema. [Đầu vào black-box](inputs/fr07-cart/) · [Output sáu stage](ai/raw/fr07-cart/) |
 | 2. Audit và sửa từng test case AI sinh | Sau triage, 24 VALID, 20 INCOMPLETE, 1 INVALID. [AI Audit Report](ai/AI_Audit_Report.md#43-thống-kê-test-case-fr-07) · [Bộ case FR-07](cases/fr07-cart.json) |
 | 3. Bổ sung test case do sinh viên viết | Năm ca FR07-S01–S05 gồm ba ca tự động và hai ca tôi chạy tay. [Biên bản FR07-S04/S05](evidence/fr07-cart-manual-run.txt) |
 | 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Sau triage, Newman strict chạy 48 ca với 34 pass, 14 fail, 0 skip. [JSON](reports/fr07-cart/summary.json) · [HTML Requests](reports/fr07-cart/requests.html) · [HTML CSV](reports/fr07-cart/csv.html) |
-| 5. Báo lỗi và gắn minh chứng | 21 assertion fail thuộc 14 ca được gắn Issue theo từng assertion. [Tổng hợp lỗi FR-07](#fr-07--ba-lỗi-quan-sát-qua-http) |
+| 5. Báo lỗi và gắn minh chứng | 21 assertion fail thuộc 14 ca được gắn Issue theo từng assertion. [Issue #6–#8 và ảnh](#fr-07--ba-lỗi-quan-sát-qua-http) |
 
 Tôi rà lượt strict ban đầu có **14 pass / 34 fail** và chốt nới oracle cho 20 ca. [Lượt ban đầu](reports/fr07-cart/before-triage/summary.json) · [P-047](ai/PromptLog.md#p-047)
 
@@ -57,13 +74,15 @@ Tôi rà lượt strict ban đầu có **14 pass / 34 fail** và chốt nới or
 
 ### 2.3. Pool C · POST /api/categories
 
+Tôi dùng JWT Admin và User từ hai fixture xác nhận vai trò. GET trước/sau giúp kiểm việc thêm, không tạo hoặc xóa theo ID. Chuỗi vòng đời dùng danh mục do chính ca tạo trên backend cô lập.
+
 | Bước | Kết quả và minh chứng |
 | --- | --- |
 | 1. Sinh test case với AI theo từng bước | 41 ca qua ba gate, có phân hoạch/boundary, trạng thái, SEC và schema. [Raw stage và bảng phủ](ai/raw/fr14-categories/06-combine-P-052.md) |
 | 2. Audit và sửa từng test case AI sinh | 32 VALID, 8 INCOMPLETE, 1 INVALID sau triage. [AI Audit Report](ai/AI_Audit_Report.md#44-thống-kê-test-case-fr-14) · [Bộ ca](cases/fr14-categories.json) |
 | 3. Bổ sung test case do sinh viên viết | Năm ca bổ sung, gồm ba chuỗi HTTP và hai ca MANUAL chờ chạy tay. |
 | 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | 44 ca tự động. Lượt strict cuối 31 pass, 13 fail, 0 skip. [HTML Requests](reports/fr14-categories/requests.html) · [JSON tổng hợp](reports/fr14-categories/summary.json) · [CSV đầu vào](data/fr14-categories-requests.csv) |
-| 5. Báo lỗi và gắn minh chứng | 23 assertion fail thuộc 13 ca có tham chiếu Issue. [Tổng hợp lỗi FR-14](#fr-14--ba-nhóm-lỗi-quan-sát-qua-http) |
+| 5. Báo lỗi và gắn minh chứng | 23 assertion fail thuộc 13 ca có tham chiếu Issue. [Issue #9–#11 và ảnh](#fr-14--ba-nhóm-lỗi-quan-sát-qua-http) |
 
 Ba lượt đều chạy trên backend cô lập xuất từ Git với npm ci theo lockfile. Seed có 5 sản phẩm, 3 danh mục và Laptop ID 2. Preflight xác nhận đăng nhập lấy được một JWT Admin và một JWT User. Newman strict giữ trọn các chuỗi fixture và GET, vì vậy CSV là bản trích đầu vào của 44 ca và không được dùng làm iteration data. Hai ca MANUAL nằm ngoài lượt thực thi.
 
@@ -75,18 +94,41 @@ Hai lượt đối chiếu knownBug dùng backend seed riêng trên cổng 3000 
 | (b) Oracle để mở | FR14-021–025 lưu lần lượt tên chuỗi 0, 123, 1, [object Object], [object Object]. Tôi chốt 200 và kiểm đọc lại chuỗi không rỗng theo ID. Các oracle trùng tên, dài, Unicode, ký tự đặc biệt và trường dư đã theo nhánh 200, đều pass sau khi xử lý fixture. [P-055](ai/PromptLog.md#p-055) |
 | (c) Môi trường và fixture | Lượt đầu có 14 pass, 30 fail. Các dòng name null ở FR14-015/020/026/027 làm các ca FR14-028, 031–037, 039–041 và S03 fail schema danh sách dù assertion nghiệp vụ đạt. Chuyển bốn ca này về cuối. Ca lifecycle kết thúc nhóm dùng danh sách sạch. Lượt chỉ đổi thứ tự có 26 pass, 18 fail. [JSON đầu](reports/fr14-categories/before-triage/summary.json) · [JSON đổi thứ tự](reports/fr14-categories/fixture-order/summary.json) |
 
+### 2.4. Test Summary
+
+Các cột Pass và Fail đếm theo case ID ở lượt Newman strict sau triage, với `skipKnownBugs=false`. Mỗi API chỉ được tính một lần.
+
+| API | Ca AI sinh | Ca sinh viên thêm | Tổng ca | Ca tự động | Pass strict | Fail strict | Số bug | Nguồn JSON strict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| API 1 · FR-02 | 56 | 7 | 63 | 61 | 42 | 19 | 5 | [Kết quả strict](reports/fr02-known-bugs/strict/fr02-login/summary.json) |
+| API 2 · FR-07 | 45 | 5 | 50 | 48 | 34 | 14 | 3 | [Kết quả strict](reports/fr07-known-bugs/strict/fr07-cart/summary.json) |
+| API 3 · FR-14 | 41 | 5 | 46 | 44 | 31 | 13 | 3 | [Kết quả strict](reports/fr14-known-bugs/strict/fr14-categories/summary.json) |
+| **Tổng** | **142** | **17** | **159** | **153** | **107** | **46** | **11** | |
+
+[JSON FR-02 ban đầu](reports/fr02-login/summary.json) ghi 17 pass và 44 fail trước triage. [JSON FR-02 sau rà oracle](reports/fr02-oracle-review/fr02-login/summary.json) khớp 42 pass và 19 fail của lượt strict có knownBug. [JSON FR-07 sau triage](reports/fr07-cart/summary.json) và [JSON FR-14 sau triage](reports/fr14-categories/summary.json) lần lượt khớp 34/14 và 31/13 trong các lượt strict có knownBug.
+
+| API | Ca thủ công có kết quả | Ca thủ công chờ thực thi | Bằng chứng |
+| --- | ---: | ---: | --- |
+| FR-02 | 2 | 0 | [FR02-S06/S07](evidence/fr02-sqli-manual-run.txt) |
+| FR-07 | 2 | 0 | [FR07-S04/S05](evidence/fr07-cart-manual-run.txt) |
+| FR-14 | 0 | 2 | [FR14-S04/S05](cases/fr14-categories.json) |
+| **Tổng** | **4** | **2** | |
+
+Hồ sơ có kết quả thực thi cho 157/159 ca, gồm 153 ca tự động và bốn ca thủ công.
+
 ## 3. Postman và Newman
 
-| Tính năng đã dùng ở T00 | Cách dùng |
+| Tính năng Postman/Newman | Cách dùng |
 | --- | --- |
 | Workspace | Tôi dùng workspace `HW06-23120410` trong Postman Desktop. |
-| Collection | [HW06](collections/HW06.postman_collection.json) chứa request kiểm tra môi trường. |
-| Folder | `Smoke` nhóm request `GET /api/products`. |
+| Collection | [HW06](collections/HW06.postman_collection.json) chứa Smoke và ba API. |
+| Folder | `Smoke` nhóm request kiểm môi trường. Mỗi API có folder riêng. FR-02 và FR-07 có thêm folder CSV. |
 | Environment | [HW06 Local](collections/HW06.Local.postman_environment.json) trỏ tới `http://localhost:3000`. |
 | Variables | `baseUrl` và `studentId` được dùng cho URL và header. Environment cũng chứa biến tài khoản seed cho bước setup. |
 | Pre-request script cấp collection | Thêm hoặc cập nhật `X-Student-Id` trên mỗi request rồi in giá trị ra Console. |
-| Test script | Kiểm tra HTTP 200 và response body là mảng JSON. |
-| Newman CLI và htmlextra | Chạy folder Smoke với environment local, hiển thị kết quả CLI và xuất báo cáo HTML. |
+| Test script | Smoke kiểm HTTP 200 và mảng JSON. Ba API dùng assertion cho mã HTTP, schema, body và trạng thái đọc lại. |
+| Data-driven | [CSV FR-02](data/fr02-login-partitions.csv) và [CSV FR-07](data/fr07-cart-partitions.csv) cấp dữ liệu từng case. [CSV FR-14](data/fr14-categories-requests.csv) là bản trích input để review. FR-14 chạy các request sequence. |
+| Newman CLI và htmlextra | Chạy Smoke và từng API bằng environment phù hợp, giữ HTML và JSON để đối chiếu. |
 
 Tôi chạy request trong Postman Desktop và chụp ảnh lúc **14:40 ngày 06/12/2026 (UTC+7)**. Ảnh hiển thị **200 OK**, **2/2 kiểm tra đạt** và dòng Console `X-Student-Id: 23120410`. [Ảnh Console Postman](evidence/t00/postman-console-20261206-1440-utc-plus-07.png)
 
@@ -100,29 +142,22 @@ Lượt Newman có **1 request, 2 assertion pass, 0 fail**. Báo cáo xác nhậ
 | Commit mẫu all-pass | `23a6fba`, 42 pass, 0 fail, 19 skip. [Run 47644998378](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378) |
 | Commit mẫu có một fail | `6d4b3dd`, 42 pass, 1 fail, 18 skip. Assertion `FR02-046 main:status` nhận HTTP 500 thay vì 400 hoặc 415. [Run 47645664244](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244) |
 
-Quy trình, ánh xạ Issue và chỗ chèn hai ảnh Actions nằm trong [CI_Report.md](CI_Report.md).
+Hai nhật ký Actions và ảnh mẫu nằm trong báo cáo CI. Codex kiểm chế độ skip của FR-07 và FR-14 bằng Newman local theo yêu cầu của tôi. [CI Report](CI_Report.md) · [FR-07 skip](reports/fr07-known-bugs/skip/fr07-cart/summary.json) · [FR-14 skip](reports/fr14-known-bugs/skip/fr14-categories/summary.json)
 
 ## 5. Agent Skill
 
-Tôi thiết kế quy trình G9.5 cho một endpoint mỗi lượt, dựa trên API spec và trích FR/SEC trong `inputs/`. Mỗi stage do tôi gọi bằng một prompt riêng. Codex lưu output nguyên văn vào `ai/raw/<api>/` và chờ tôi duyệt. Quy trình lấy căn cứ từ tài liệu và các kết quả đã duyệt, với quan sát hệ thống qua HTTP. [SKILL.md](skills/eshop-api-test-generator/SKILL.md) · [Giả mã G9.5](skills/eshop-api-test-generator/design/pseudocode.py)
+Tôi thiết kế quy trình G9.5 cho một endpoint mỗi lượt, dựa trên API spec và trích FR/SEC trong `inputs/`. Tôi dùng prompt theo stage hoặc theo nhóm stage đã chốt. Codex lưu output gốc vào `ai/raw/<api>/` và chờ tôi duyệt các gate. Quy trình lấy căn cứ từ tài liệu và các kết quả đã duyệt, với quan sát hệ thống qua HTTP. [SKILL.md](skills/eshop-api-test-generator/SKILL.md) · [Giả mã G9.5](skills/eshop-api-test-generator/design/pseudocode.py)
 
-| Stage | Đầu ra để tôi review |
-| --- | --- |
-| 1. Model endpoint | Bảng Markdown về đường dẫn, auth, tham số và phản hồi, kèm OpenAPI fragment YAML. |
-| 2. Domain và BVA | Bảng phân hoạch từng tham số, giá trị biên và nguồn. |
-| 3. Trạng thái | Bảng trạng thái trước, hành động, trạng thái sau và cách quan sát. |
-| 4. Ánh xạ SEC | Bảng SEC-01–07 với phạm vi và bằng chứng HTTP có thể quan sát. |
-| 5. Response schema | Bảng hợp đồng phản hồi và JSON Schema. |
-| 6. Ghép case | Ít nhất 35 ca AI cho API, lưu vào `cases/<api>.json` và chạy validator. |
+Đầu ra và minh chứng theo từng API nằm trong [bảng sáu stage](#sáu-stage-thiết-kế).
 
-- Tôi chọn một collection **HW06** chung, có folder riêng cho từng API. Runner gọi Newman riêng từng API, chạy folder request và folder CSV với file dữ liệu tương ứng. Mỗi hàng CSV và tên assertion truy được tới một `caseId`. Mã ca AI dạng `FR02-001`, mã ca tôi viết dạng `FR02-S01`.
+- Tôi chọn một collection **HW06** chung, có folder riêng cho từng API. Runner gọi Newman riêng từng API. FR-02 và FR-07 dùng cả folder request và folder CSV. FR-14 dùng request sequence để giữ các phép GET đối chiếu. Mỗi hàng CSV và tên assertion truy được tới một `caseId`. Mã ca AI dạng `FR02-001`, mã ca tôi viết dạng `FR02-S01`.
 - Expected ghi `oracle` là `SPEC`, `FR` hoặc `CONVENTION`. Tôi duyệt expected tạm với lý do cụ thể khi spec thiếu. Runner lấy bộ case đã audit và bổ sung ca sinh viên để xuất collection, CSV và Excel chính thức. Bước generate chỉ validate JSON.
 - Lượt mặc định và local để `skipKnownBugs=false`. Một lượt CI riêng có thể bật cờ và ghi số assertion skip cùng Issue. Newman xuất HTML và JSON theo API. HTML giữ request/response body và che header `Authorization` cùng giá trị token.
 - Tôi yêu cầu dùng [ExcelJS 4.4.0](package.json) đã ghim phiên bản để sinh sheet Test Cases và Summary. **Cuối bài:** mở rộng `export-excel.mjs` để nhận nhiều file cases và xuất một workbook gộp ba API, có sheet **Summary** tổng.
 
 Fixture tạm ở T01 kiểm được validate, build collection và CSV, chạy Newman, xuất Excel và thống kê assertion skip. Lượt kiểm lại HTML dùng thêm request login và đọc hồ sơ trên local. Kết quả là 3 case đạt, 14 assertion đạt. Body request, response và các header thông thường vẫn hiện. Token và header Authorization đã được che.
 
-**Sơ đồ: sinh viên tự vẽ, sẽ bổ sung**. Video demo chưa thực hiện.
+Tôi sẽ bổ sung sơ đồ, video demo và workbook tổng hợp khi đóng gói.
 
 ## 6. Tổng hợp lỗi
 
@@ -160,7 +195,7 @@ FR14-S01 gắn Issue #9 cho main:status và hai assertion GET bị fail. Các as
 
 ## 7. Kết luận
 
-Chưa thực hiện.
+Ba API có 159 ca thiết kế, trong đó 142 ca do AI sinh và 17 ca do tôi bổ sung. Newman strict đã chạy 153 ca, ghi 107 pass và 46 fail. 46 ca fail liên kết tới 11 Issue theo từng assertion. Bằng chứng HTTP bao phủ lỗi khóa và lộ thông tin ở login, sai bất biến giỏ, thiếu kiểm quyền danh mục, kiểm tên và xử lý media type. Báo cáo ghi riêng các ca thủ công và các lượt chỉ dùng để xác minh chế độ skip.
 
 ## 8. Phụ lục AI và lịch sử commit
 
@@ -170,3 +205,10 @@ Chưa thực hiện.
 - [Privacy Checklist · AI-05](ai/AI_Privacy_Checklist.md)
 - [AI Critique](ai/AI_Critique.md) · Chưa thực hiện.
 - [Git commit log](GitCommitLog.txt)
+
+### Khai báo bắt buộc về AI
+
+I use AI tools for the following tasks,
+
+- **OpenAI Codex** hỗ trợ xây dựng bộ test và script, thực thi Newman, đối chiếu assertion, tổng hợp bằng chứng và soạn hồ sơ. [PromptLog](ai/PromptLog.md)
+- **Claude** hỗ trợ lập kế hoạch, brainstorm, soạn prompt và review. Transcript của Claude được tôi bổ sung khi đóng gói. [AI Disclosure](ai/AI_Disclosure.md)
