@@ -1819,7 +1819,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-017",
@@ -1927,7 +1933,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-018",
@@ -2034,7 +2046,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-019",
@@ -2141,7 +2159,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-021",
@@ -2941,7 +2965,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#11",
+        "assertionIds": [
+          "main:status"
+        ],
+        "reason": "Body không được parse với media type sai. SUT trả HTTP 500 thay cho 400/415."
+      }
     },
     {
       "id": "FR14-030",
@@ -3048,7 +3078,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#11",
+        "assertionIds": [
+          "main:status"
+        ],
+        "reason": "Body không được parse với media type sai. SUT trả HTTP 500 thay cho 400/415."
+      }
     },
     {
       "id": "FR14-031",
@@ -4015,7 +4051,14 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#9",
+        "assertionIds": [
+          "main:status",
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-12 và SEC-03: JWT User thực hiện được thao tác quản lý danh mục yêu cầu role Admin."
+      }
     },
     {
       "id": "FR14-039",
@@ -4554,7 +4597,15 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#9",
+        "assertionIds": [
+          "main:status",
+          "verify-delete-did-not-change-catalog:fixture-remains",
+          "verify-delete-did-not-change-catalog:catalog-unchanged"
+        ],
+        "reason": "FR-12 và SEC-03: JWT User thực hiện được thao tác quản lý danh mục yêu cầu role Admin."
+      }
     },
     {
       "title": "Tên đúng ba dấu cách ASCII không được tạo danh mục",
@@ -4657,7 +4708,13 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "verify-no-new-category:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "title": "Quan sát hai lượt Admin thêm trùng tên Laptop của seed",
@@ -5159,7 +5216,14 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-after-post:schema",
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-020",
@@ -5265,7 +5329,15 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-baseline:schema",
+          "read-after-post:schema",
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-026",
@@ -5370,7 +5442,15 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-baseline:schema",
+          "read-after-post:schema",
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "id": "FR14-027",
@@ -5478,7 +5558,15 @@
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": {
+        "issue": "#10",
+        "assertionIds": [
+          "read-baseline:schema",
+          "read-after-post:schema",
+          "read-after-post:catalog-unchanged"
+        ],
+        "reason": "FR-14: tên thiếu, rỗng hoặc toàn khoảng trắng vẫn tạo danh mục, làm thay đổi danh sách và có thể lưu name null."
+      }
     },
     {
       "title": "SEC-05 · Quan sát name literal và bảo toàn danh mục qua HTTP",

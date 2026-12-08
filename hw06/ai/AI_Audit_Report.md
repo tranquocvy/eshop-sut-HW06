@@ -73,6 +73,7 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 | FR-14 · Bộ ca AI gốc · OpenAI Codex · [P-052](PromptLog.md#p-052) | [Bản AI gốc](raw/fr14-categories/06-cases-P-052.json) · [Bảng phủ](raw/fr14-categories/06-combine-P-052.md) · [Bộ ca sau audit](../cases/fr14-categories.json) | INCOMPLETE | Bộ gốc có 41 ca và qua validator. FR14-002 gắn sai nguồn oracle. FR14-001/031 thiếu so ID khác nhau. FR14-041 thiếu kiểm tên fixture vắng trước khi tạo. | Tôi giao Codex audit sau gate 3. Codex sửa bốn ca và ghi từng thay đổi trong audit.revision. Tôi sẽ rà soát verdict và bản sửa trước khi duyệt bộ ca. [P-052](PromptLog.md#p-052) |
 | FR-14 · Bộ ca sinh viên · OpenAI Codex · [P-053](PromptLog.md#p-053) | [FR14-S01–S05](../cases/fr14-categories.json) | VALID | Bộ ca qua validator và có ba chuỗi REQUEST. Hai ca SEC-04/05 dùng placeholder MANUAL theo yêu cầu. Ca trùng tên Laptop ghi nhận số dòng và kiểm giữ seed, với 200 hoặc 4xx. | Tôi thiết kế năm ca bổ sung và chỉ định mã 403 cho DELETE bằng JWT User. Tôi sẽ tự điền dữ liệu và chạy FR14-S04/S05. [P-053](PromptLog.md#p-053) |
 | FR-14 · Thực thi và triage · OpenAI Codex · [P-054](PromptLog.md#p-054) · [P-055](PromptLog.md#p-055) | [JSON lượt đầu](../reports/fr14-categories/before-triage/summary.json) · [JSON lượt cuối](../reports/fr14-categories/summary.json) | VALID | Mỗi lượt dùng seed sạch. Tách 12 ca bị ảnh hưởng bởi thứ tự, nới năm ca ép kiểu name, giữ strict cho 13 ca lỗi SUT. | Tôi yêu cầu giữ strict RBAC và tên thiếu/rỗng. Tôi chốt nới FR14-021–025 khi GET thực tế cho chuỗi không rỗng. [P-055](PromptLog.md#p-055) |
+| FR-14 · Ánh xạ knownBug · OpenAI Codex · [P-056](PromptLog.md#p-056) | [Bộ ca](../cases/fr14-categories.json) · [JSON strict](../reports/fr14-known-bugs/strict/fr14-categories/summary.json) · [JSON skip](../reports/fr14-known-bugs/skip/fr14-categories/summary.json) | VALID | Lượt strict tái hiện đúng 23 assertion fail ở 13 ca. Lượt skip bỏ qua đúng 23 assertion đó và 393 assertion còn lại pass. | Tôi chỉ định Issue #9–#11 theo assertion với nguồn từ JSON strict. [P-056](PromptLog.md#p-056) |
 
 ## 4. Tổng kết đánh giá
 
@@ -80,12 +81,12 @@ Công cụ kiểm thử đã dùng đến T00 gồm Postman Desktop 11.85.1, New
 
 | Verdict | Số artifact | Tỷ lệ |
 | --- | ---: | ---: |
-| VALID | 14 | 51,85% |
+| VALID | 15 | 53,57% |
 | INVALID | 0 | 0% |
-| INCOMPLETE | 13 | 48,15% |
-| **Tổng artifact** | **27** | **100%** |
+| INCOMPLETE | 13 | 46,43% |
+| **Tổng artifact** | **28** | **100%** |
 
-Tỷ lệ tính trên toàn bộ 27 artifact ở mục 3.
+Tỷ lệ tính trên toàn bộ 28 artifact ở mục 3.
 
 ### 4.2. Thống kê test case FR-02
 
@@ -147,6 +148,16 @@ FR14-002 đổi nguồn oracle thành CONVENTION cho mã và body thành công. 
 Sau bước extend, bộ FR-14 có **46 ca** gồm 41 AI và 5 STUDENT. Ca sinh viên gồm 3 REQUEST và 2 MANUAL. Cả năm có ghi lý do phần phủ bổ sung. Hai ca MANUAL chờ tôi điền giá trị và thực thi. Bảng verdict ở trên tính trên 41 ca AI. [Bộ ca](../cases/fr14-categories.json) · [P-053](PromptLog.md#p-053)
 
 Sau triage, tôi chốt FR14-021–025 là INCOMPLETE vì oracle không tạo ban đầu siết kiểu name khi đặc tả để mở. Codex cập nhật từng ca và kiểm được tên đã ép kiểu bằng GET. Hai ca MANUAL vẫn chờ lần chạy tay của tôi. [P-055](PromptLog.md#p-055) · [Kết quả strict](../reports/fr14-categories/summary.json)
+
+#### Tham chiếu knownBug của FR-14
+
+| Ca | knownBug references | Số assertion skip |
+| --- | --- | ---: |
+| FR14-038, FR14-S01 | [#9](https://github.com/tranquocvy/eshop-sut-HW06/issues/9) · RBAC FR-12/SEC-03 | 5 |
+| FR14-015–020, FR14-026/027, FR14-S02 | [#10](https://github.com/tranquocvy/eshop-sut-HW06/issues/10) · Tên bắt buộc FR-14 | 16 |
+| FR14-029/030 | [#11](https://github.com/tranquocvy/eshop-sut-HW06/issues/11) · HTTP 500 khi Content-Type sai | 2 |
+
+FR14-S01 gắn `main:status`, `verify-delete-did-not-change-catalog:fixture-remains` và `verify-delete-did-not-change-catalog:catalog-unchanged`. Verify schema của GET vẫn chạy. [JSON strict](../reports/fr14-known-bugs/strict/fr14-categories/summary.json) · [JSON skip](../reports/fr14-known-bugs/skip/fr14-categories/summary.json)
 
 ## 5. Xác nhận
 

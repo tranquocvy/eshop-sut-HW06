@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Bản đồng bộ này đến P-055, gồm lượt thực thi FR-14 và quyết định nới năm ca ép kiểu name. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
+> Bản đồng bộ này đến P-056, prompt gắn knownBug FR-14 và đối chiếu Newman. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3713,4 +3713,81 @@ Mình sẽ nới FR14-021–025 theo kết quả GET. Cả năm đều lưu chu�
 
 ```text
 Lượt cuối từ seed sạch đạt 31 pass và 13 fail. Cả năm ca đã nới oracle đều pass. 13 ca còn fail thuộc ba nhóm đã đối chiếu qua HTTP: RBAC, tên bắt buộc và lỗi `500` khi body không được parse.
+```
+
+<a id="msg-e35cd5f56704c31d115e"></a>
+
+#### Phản hồi 3 — 17:23:10 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+FR-14 strict từ seed sạch chạy **44 ca tự động: 31 pass, 13 fail, 0 skip**. Năm ca ép kiểu `FR14-021–025` đã pass sau khi nới oracle. Mười hai ca bị ảnh hưởng bởi dữ liệu `name: null` từ lượt đầu đã pass sau khi đổi thứ tự chạy. [HTML Newman](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr14-categories/requests.html) · [JSON tổng hợp](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/reports/fr14-categories/summary.json)
+
+| Ca còn fail | Expected | Actual |
+|---|---|---|
+| `FR14-038` | JWT User tạo danh mục → `403`, danh sách giữ nguyên | `200 Category created`, GET thấy danh mục mới ID `32` |
+| `FR14-S01` | JWT User xóa danh mục → `403`, dòng fixture vẫn còn | `200 Category deleted`, GET xác nhận ID `35` đã mất |
+| `FR14-015`, `026`, `027` | Thiếu `name`, `{}` hoặc body 0 byte → từ chối hoặc không tạo | `200`, GET thấy dòng mới có `name: null` |
+| `FR14-020` | `name: null` → từ chối hoặc không tạo | `200`, GET thấy dòng mới có `name: null` |
+| `FR14-016` | `name: ""` → từ chối hoặc không tạo | `200 Category created`, GET thấy ID `18` có `name: ""` |
+| `FR14-017`, `018`, `019`, `S02` | Tên toàn khoảng trắng → từ chối hoặc không tạo | `200`, GET lưu nguyên dấu cách, whitespace hỗn hợp, NBSP hoặc ba dấu cách tương ứng |
+| `FR14-029`, `030` | Media type sai → `400/415`, danh sách giữ nguyên | `500` HTML vì `req.body` chưa được xác định. Danh sách giữ nguyên |
+
+**Ca để chụp minh chứng** là `FR14-038` cho **User tạo danh mục** và `FR14-016` cho **tên rỗng**. Trong HTML, đối chiếu phản hồi POST `200` với dòng cùng ID ở GET kế tiếp. Với `FR14-038`, bước `login-user` xác nhận `role: user`.
+
+Đã push [`4cc2ce1`](https://github.com/tranquocvy/eshop-sut-HW06/commit/4cc2ce1a973ac62aa9444c017b2ad92d09f0547c) lên `main`. Report, Audit và PromptLog đến `P-055` đã cập nhật. `GitCommitLog.txt` ở local đã xuất lại đến commit này. Collection chạy các chuỗi HTTP đầy đủ, còn CSV là bản trích đầu vào để đối chiếu. Hai ca `MANUAL` nằm ngoài lượt chạy. Chưa mở Issue hay gắn `knownBug`.
+```
+
+<a id="msg-08422a042ea04efc967b"></a>
+
+## P-056
+
+- Timestamp: 17:40:48 08/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Gắn knownBug FR-14 + verify CI all-pass. Dừng cuối để mình review.\
+\
+1\. Trong cases/fr14-categories.json, gắn knownBug THEO TỪNG assertion đang fail (đọc assertion id từ reports/fr14-categories/summary.json), KHÔNG theo cả case:\
+&#x20;  \- Issue #9 (RBAC FR-12/SEC-03): assertion fail của ca FR14-038 (user tạo) và FR14-S01 (user xóa — gồm main:status và verify-delete-did-not-change-catalog:\*).\
+&#x20;  \- Issue #10 (name bắt buộc FR-14): assertion fail của ca FR14-015,016,017,018,019,020,026,027,S02.\
+&#x20;  \- Issue #11 (500 sai Content-Type): assertion fail của ca FR14-029,030.\
+\
+2\. Chạy run-newman.mjs fr14-categories từ seed sạch:\
+&#x20;  \- skipKnownBugs=TRUE  -> 0 ca fail (assertion knownBug bị skip).\
+&#x20;  \- skipKnownBugs=FALSE -> vẫn đúng 13 ca fail cũ.\
+&#x20;  Báo mình cả hai con số.\
+\
+3\. Cập nhật Report.md (bảng bug FR-14 gắn link Issue #9/#10/#11) + AI_Audit_Report (cột knownBug references).\
+\
+4\. Reconcile GitCommitLog.txt đầy đủ: gồm cả các commit evidence của mình (3944701, b200674, fc0c1cf) và các commit FR-14 (2a9120c, a0ffe41, 4cc2ce1) tới commit mới này.\
+\
+5\. Commit + push (tác giả Trần Quốc Vỹ), báo hash.
+```
+
+<a id="msg-8b16d2a0f59521524a95"></a>
+
+### Output
+
+#### Phản hồi 1 — 17:40:52 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` và `test-execution-reporting` để lấy đúng assertion fail từ JSON rồi gắn Issue. Sau đó mình sẽ chạy Newman strict và chế độ skip trên hai backend seed riêng để đối chiếu kết quả.
+```
+
+<a id="msg-8a78a3e5e3f7981c1a2e"></a>
+
+#### Phản hồi 2 — 17:42:29 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình đã gắn đúng 23 assertion fail theo JSON gốc: 5 cho #9, 16 cho #10 và 2 cho #11. Ở FR14-S01, chỉ `main:status` và hai kiểm tra GET bị fail được gắn #9. Hai lượt Newman đang chạy.
 ```

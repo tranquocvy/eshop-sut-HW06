@@ -1,0 +1,2821 @@
+{
+  "apiId": "fr14-categories",
+  "casesRevision": "HW06 generated fr14-categories sha256=c4a14b3197c9ea80ed7057ce91e82b9e36f04079fe75d0eddeadb05577eb5001",
+  "skipKnownBugs": false,
+  "unskipCases": [],
+  "cases": 44,
+  "passedCases": 31,
+  "failedCases": 13,
+  "skippedCases": 0,
+  "passedAssertions": 393,
+  "failedAssertions": 23,
+  "missingAssertions": 0,
+  "skippedAssertions": 0,
+  "skippedIssues": {},
+  "results": [
+    {
+      "caseId": "FR14-001",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-seed-catalog:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-seed-catalog:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-seed-catalog:three-seed-rows",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:created-id-differs",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:original-seed-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:two-rows-with-seed-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-002",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-003",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-004",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-005",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-006",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-007",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-008",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-009",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-010",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-011",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-012",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-013",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-014",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-016",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-017",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-018",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-019",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-021",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-row-with-coerced-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-022",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-row-with-coerced-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-023",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-row-with-coerced-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-024",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-row-with-coerced-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-025",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-coerced-category:created-row-with-coerced-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-028",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 400,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-029",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 500,
+          "issue": "#11"
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-030",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 500,
+          "issue": "#11"
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-031",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-repeat:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-repeat:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-repeat:name-does-not-exist-before",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "create-first:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "create-first:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:created-id-differs",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-both-created:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-both-created:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-both-created:first-created-present",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-both-created:second-created-present",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-both-created:two-lines-with-the-new-name",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-032",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-control-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-control-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:existing-category-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-033",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:description-input-ignored",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-034",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-control-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-control-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:existing-category-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:description-input-ignored",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-035",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 401,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-036",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-037",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 403,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-038",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-user:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-user:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#9"
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#9"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-039",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-probe-controls:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-probe-controls:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:baseline-category-0-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:baseline-category-1-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:baseline-category-2-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-040",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-probe-controls:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-probe-controls:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-row-matches",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:created-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:baseline-category-0-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:baseline-category-1-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-created-category:baseline-category-2-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-S01",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-fixture-name-absent:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-fixture-name-absent:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-fixture-name-absent:name-not-used",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "create-delete-fixture:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "create-delete-fixture:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-user-delete:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-user-delete:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-user-delete:fixture-present",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-user:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-user:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#9"
+        },
+        {
+          "id": "verify-delete-did-not-change-catalog:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-delete-did-not-change-catalog:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-delete-did-not-change-catalog:fixture-remains",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#9"
+        },
+        {
+          "id": "verify-delete-did-not-change-catalog:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#9"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-S02",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-blank:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-blank:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-no-new-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-no-new-category:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "verify-no-new-category:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-S03",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-laptop-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-laptop-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-laptop-baseline:original-seed-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-laptop-baseline:original-laptop-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "create-laptop-first:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-first-duplicate:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-first-duplicate:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-first-duplicate:original-seed-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-first-duplicate:original-laptop-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-first-duplicate:rejection-keeps-baseline",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-second-duplicate:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-second-duplicate:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-second-duplicate:original-seed-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-second-duplicate:original-laptop-kept",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-second-duplicate:rejection-keeps-first-result",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-041",
+      "mode": "requests",
+      "result": "PASS",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-lifecycle-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-lifecycle-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-lifecycle-baseline:lifecycle-name-absent-before-create",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-delete:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-delete:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-delete:new-lifecycle-row",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-before-delete:new-id-unique",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "delete-created-category:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-delete:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-delete:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-delete:deleted-id-absent",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-delete:original-list-restored",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-015",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-020",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-026",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    },
+    {
+      "caseId": "FR14-027",
+      "mode": "requests",
+      "result": "FAIL",
+      "assertions": [
+        {
+          "id": "login-admin:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "login-admin:schema",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-baseline:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "main:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:status",
+          "result": "PASS",
+          "httpStatus": 200,
+          "issue": null
+        },
+        {
+          "id": "read-after-post:schema",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        },
+        {
+          "id": "read-after-post:catalog-unchanged",
+          "result": "FAIL",
+          "httpStatus": 200,
+          "issue": "#10"
+        }
+      ]
+    }
+  ]
+}

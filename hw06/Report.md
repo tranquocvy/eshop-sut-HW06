@@ -63,9 +63,11 @@ Tôi rà lượt strict ban đầu có **14 pass / 34 fail** và chốt nới or
 | 2. Audit và sửa từng test case AI sinh | 32 VALID, 8 INCOMPLETE, 1 INVALID sau triage. [AI Audit Report](ai/AI_Audit_Report.md#44-thống-kê-test-case-fr-14) · [Bộ ca](cases/fr14-categories.json) |
 | 3. Bổ sung test case do sinh viên viết | Năm ca bổ sung, gồm ba chuỗi HTTP và hai ca MANUAL chờ chạy tay. |
 | 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | 44 ca tự động. Lượt strict cuối 31 pass, 13 fail, 0 skip. [HTML Requests](reports/fr14-categories/requests.html) · [JSON tổng hợp](reports/fr14-categories/summary.json) · [CSV đầu vào](data/fr14-categories-requests.csv) |
-| 5. Báo lỗi và gắn minh chứng | Ba nhóm lỗi có bằng chứng HTTP. [Tổng hợp lỗi FR-14](#fr-14--ba-nhóm-lỗi-quan-sát-qua-http) |
+| 5. Báo lỗi và gắn minh chứng | 23 assertion fail thuộc 13 ca có tham chiếu Issue. [Tổng hợp lỗi FR-14](#fr-14--ba-nhóm-lỗi-quan-sát-qua-http) |
 
 Ba lượt đều chạy trên backend cô lập xuất từ Git với npm ci theo lockfile. Seed có 5 sản phẩm, 3 danh mục và Laptop ID 2. Preflight xác nhận đăng nhập lấy được một JWT Admin và một JWT User. Newman strict giữ trọn các chuỗi fixture và GET, vì vậy CSV là bản trích đầu vào của 44 ca và không được dùng làm iteration data. Hai ca MANUAL nằm ngoài lượt thực thi.
+
+Hai lượt đối chiếu knownBug dùng backend seed riêng trên cổng 3000 và 3038. Strict ghi **31 pass, 13 fail, 0 skip**. Chế độ CI local chạy đủ 44 ca, exit 0 và ghi **31 PASS, 0 FAIL, 13 ca có assertion skip**. Đúng 23 assertion được bỏ qua, 393 assertion còn lại vẫn pass. [JSON strict](reports/fr14-known-bugs/strict/fr14-categories/summary.json) · [JSON skip](reports/fr14-known-bugs/skip/fr14-categories/summary.json)
 
 | Nhóm triage | Kết quả |
 | --- | --- |
@@ -148,9 +150,11 @@ FR07-040 gắn assertion số dòng với [#7](https://github.com/tranquocvy/esh
 
 | Lỗi | Expected | Actual ở lượt cuối | Ca và bằng chứng |
 | --- | --- | --- | --- |
-| RBAC FR-12/SEC-03 | JWT role User nhận 403 và danh mục không đổi. | POST 200 tạo danh mục ID 32. DELETE 200 xóa danh mục fixture ID 35. GET xác nhận cả hai thay đổi. | FR14-038, FR14-S01 · [HTML Requests](reports/fr14-categories/requests.html) |
-| Tên bắt buộc FR-14 | Thiếu, null, rỗng hoặc toàn khoảng trắng bị từ chối hoặc không tạo dòng. | POST 200 và GET có dòng mới mang name null, rỗng hoặc chỉ whitespace. FR14-016 lưu name rỗng ở ID 18. | FR14-015–020, FR14-026/027, FR14-S02 · [HTML Requests](reports/fr14-categories/requests.html) |
-| Unhandled error khi body không được parse | Media type sai trả 400/415 và danh sách giữ nguyên. | text/plain và form đều trả 500 HTML. Phản hồi nêu lỗi đọc name vì req.body chưa được xác định. Danh sách giữ nguyên. | FR14-029/030 · [HTML Requests](reports/fr14-categories/requests.html) |
+| [#9](https://github.com/tranquocvy/eshop-sut-HW06/issues/9) · RBAC FR-12/SEC-03 | JWT role User nhận 403 và danh mục không đổi. | POST 200 tạo danh mục ID 32. DELETE 200 xóa danh mục fixture ID 35. GET xác nhận cả hai thay đổi. | FR14-038, FR14-S01 · [HTML Requests](reports/fr14-categories/requests.html) · [Ảnh Issue #9](evidence/bugs/bug09-rbac-user-can-manage-categories/fr14-038-get-shows-id32.png) |
+| [#10](https://github.com/tranquocvy/eshop-sut-HW06/issues/10) · Tên bắt buộc FR-14 | Thiếu, null, rỗng hoặc toàn khoảng trắng bị từ chối hoặc không tạo dòng. | POST 200 và GET có dòng mới mang name null, rỗng hoặc chỉ whitespace. FR14-016 lưu name rỗng ở ID 18. | FR14-015–020, FR14-026/027, FR14-S02 · [HTML Requests](reports/fr14-categories/requests.html) · [Ảnh Issue #10](evidence/bugs/bug10-name-required-not-enforced/fr14-016-get-shows-empty-name.png) |
+| [#11](https://github.com/tranquocvy/eshop-sut-HW06/issues/11) · Unhandled error khi body không được parse | Media type sai trả 400/415 và danh sách giữ nguyên. | text/plain và form đều trả 500 HTML. Phản hồi nêu lỗi đọc name vì req.body chưa được xác định. Danh sách giữ nguyên. | FR14-029/030 · [HTML Requests](reports/fr14-categories/requests.html) · [Ảnh Issue #11](evidence/bugs/bug11-500-on-wrong-content-type/fr14-029-main-500-text-plain.png) |
+
+FR14-S01 gắn Issue #9 cho main:status và hai assertion GET bị fail. Các assertion khác trong cùng ca vẫn chạy.
 
 Để lấy minh chứng, FR14-038 có bước login-user, phản hồi tạo 200 và GET chứa ID trả từ POST. FR14-016 có body name rỗng, phản hồi tạo 200 và GET chứa dòng name rỗng. Hai ca này có thể đối chiếu qua tên bước trong HTML.
 

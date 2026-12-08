@@ -1,5 +1,21 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+fc0c1cf8d730604de6c853caaac2ee4898362258
+2026-12-08T17:39:31+07:00
+docs(hw06): add FR-14 500-on-wrong-content-type bug evidence screenshots
+
+b2006745b6340d9428c3d9b4bdf5c20e7388c9af
+2026-12-08T17:38:01+07:00
+docs(hw06): add FR-14 name-required bug evidence screenshots
+
+3944701f32a3bf2f29c118ab5865b31bd8e0ade3
+2026-12-08T17:35:28+07:00
+docs(hw06): add FR-14 RBAC bug evidence screenshots
+
+4cc2ce1a973ac62aa9444c017b2ad92d09f0547c
+2026-12-08T17:22:49+07:00
+test(hw06): execute and triage FR-14 category cases
+
 818accb88c17b6a14f30b616dd52213b5c92a0df
 2026-12-08T17:08:50+07:00
 test(hw06): extend FR-14 with student cases
