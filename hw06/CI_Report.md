@@ -2,7 +2,7 @@
 
 ## Pipeline
 
-Workflow chạy khi có `push` và khi được gọi bằng `workflow_dispatch`. Job dùng `ubuntu-latest` và Node.js 20. [Workflow GitHub Actions](../.github/workflows/api-tests.yml)
+Workflow chạy khi có `push` và khi được gọi bằng `workflow_dispatch`. Job dùng `ubuntu-latest` và Node.js 20. [Workflow GitHub Actions](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/.github/workflows/api-tests.yml)
 
 1. Checkout repository, thiết lập Node.js 20 và chạy `npm ci` trong `backend/` và `hw06/` theo hai lockfile.
 2. Khởi động `node server.js` trên cổng 3000. Vòng lặp gọi `GET /api/products` cho đến khi backend sẵn sàng.
@@ -33,4 +33,4 @@ Lượt CI mặc định skip 41 assertion đã ánh xạ tới năm Issue. Các
 
 Commit mẫu đỏ chỉ đặt `CI_UNSKIP_CASES=FR02-046`. Newman chạy lại assertion `FR02-046 main:status` theo oracle HTTP `400/415` và nhận HTTP `500` từ SUT. 40 assertion thuộc các lỗi còn lại vẫn được skip. GitHub Actions ghi Newman exit code 1 và upload HTML của lượt đó. [Bước chạy Newman của run đỏ](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244/job/146069891928)
 
-Workflow hiện chạy ở cấu hình all-pass, với `--skip-known-bugs` và danh sách ngoại lệ trống. [Workflow hiện hành](../.github/workflows/api-tests.yml)
+Workflow hiện chạy ở cấu hình all-pass, với `--skip-known-bugs` và danh sách ngoại lệ trống. [Workflow hiện hành](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/.github/workflows/api-tests.yml)

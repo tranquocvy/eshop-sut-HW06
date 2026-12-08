@@ -1,5 +1,29 @@
 HW06 - Git commit log (git log, commits before this file was exported)
 
+c072b817b66e5b7b165ab12040e77a7f81e78399
+2026-12-08T19:16:03+07:00
+docs(hw06): export PDF for Report, AI Audit, AI Critique
+
+eb946f29d38c30c040dfd50a81344f099058dccb
+2026-12-08T19:13:27+07:00
+docs(hw06): export combined 3-API Excel (test cases + summary)
+
+fd158843af8c247af8234b9ae879d5fcb0dd3365
+2026-12-08T18:55:13+07:00
+docs(hw06): revert AI Critique to plain 200-300 word format
+
+2fe711fb3918c7ef97a41e677462f16a7d109602
+2026-12-08T18:47:32+07:00
+docs(hw06): finalize AI Critique, Claude prompt log, skill diagram
+
+e6ad51debe4495bcd7e57e7010f56b49fe903b5c
+2026-12-08T18:39:08+07:00
+test(fr14): fill S04/S05 security payloads + manual-run evidence
+
+3c56fa814c643d366c1aef55bb18b93a9624b3c4
+2026-12-08T18:03:46+07:00
+docs(hw06): assemble submission text and test summary
+
 aa7f4a1ce1786469de69b844085f648c4d37c23d
 2026-12-08T17:44:09+07:00
 test(hw06): link FR-14 known bugs and verify skip mode

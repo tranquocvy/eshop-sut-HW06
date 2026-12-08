@@ -10,7 +10,7 @@
 | B | FR-07 · Giỏ hàng | `POST /api/cart` |
 | C | FR-14 · Quản lý danh mục | `POST /api/categories` |
 
-Căn cứ kiểm thử là [API specification](../api_specification.md) và [yêu cầu hệ thống](../README.md). Các API phụ chỉ phục vụ chuẩn bị dữ liệu, kiểm tra kết quả và dọn dữ liệu.
+Căn cứ kiểm thử lấy từ commit nền `85af3ba`. Các API phụ phục vụ chuẩn bị dữ liệu, kiểm tra kết quả và dọn dữ liệu. [API specification](https://github.com/tranquocvy/eshop-sut-HW06/blob/85af3ba/api_specification.md) · [Yêu cầu hệ thống](https://github.com/tranquocvy/eshop-sut-HW06/blob/85af3ba/README.md)
 
 ## Test Summary
 
@@ -21,7 +21,7 @@ Căn cứ kiểm thử là [API specification](../api_specification.md) và [yê
 | API 3 · FR-14 | 41 | 5 | 46 | 44 | 31 | 13 | 3 |
 | **Tổng** | **142** | **17** | **159** | **153** | **107** | **46** | **11** |
 
-Pass và Fail lấy từ Newman strict sau triage với `skipKnownBugs=false`. Có thêm bốn ca thủ công đã có kết quả, gồm hai ca FR-02 và hai ca FR-07. FR14-S04/S05 chờ chạy tay. [Nguồn JSON và bảng đối chiếu](Report.md#24-test-summary)
+Pass và Fail lấy từ Newman strict sau triage với `skipKnownBugs=false`. Ngoài bảng này, mỗi API có hai ca chạy tay đã lưu kết quả. [Nguồn JSON và bảng đối chiếu](Report.md#24-test-summary)
 
 ### Issue theo API
 
@@ -33,7 +33,7 @@ Smoke T00 kiểm `GET /api/products`. Postman Desktop và Newman ghi 2/2 kiểm 
 
 ## CI/CD
 
-Pipeline FR-02 chạy Newman trên Ubuntu với Node 20 và lưu HTML làm artifact. [Workflow](../.github/workflows/api-tests.yml) · [Báo cáo CI](CI_Report.md)
+Pipeline FR-02 chạy Newman trên Ubuntu với Node 20 và lưu HTML làm artifact. [Workflow](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/.github/workflows/api-tests.yml) · [Báo cáo CI](CI_Report.md)
 
 - All pass · 42 pass, 0 fail, 19 skip. [Run 47644998378](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378)
 - Một fail · 42 pass, 1 fail, 18 skip. [Run 47645664244](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244)
@@ -59,6 +59,9 @@ Pipeline FR-02 chạy Newman trên Ubuntu với Node 20 và lưu HTML làm artif
 - [Ảnh Postman Console](evidence/t00/postman-console-20261206-1440-utc-plus-07.png) và [Newman smoke HTML](reports/t00-smoke/newman.html)
 - [Git commit log](GitCommitLog.txt)
 - [Prompt Log · Codex](ai/PromptLog.md)
+- [Prompt Log · Claude](ai/ClaudePromptLog.md)
+- [Tệp Excel test cases + summary](exports/HW06_API_Tests.xlsx)
+- [Bản PDF](exports/pdf/)
 - [AI Audit Report · AI-02](ai/AI_Audit_Report.md)
 - [AI Disclosure · AI-03](ai/AI_Disclosure.md)
 - [Privacy Checklist · AI-05](ai/AI_Privacy_Checklist.md)
