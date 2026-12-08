@@ -211,4 +211,4 @@ Ba API có 159 ca thiết kế, trong đó 142 ca do AI sinh và 17 ca do tôi b
 I use AI tools for the following tasks,
 
 - **OpenAI Codex** hỗ trợ xây dựng bộ test và script, thực thi Newman, đối chiếu assertion, tổng hợp bằng chứng và soạn hồ sơ. [PromptLog](ai/PromptLog.md)
-- **Claude** hỗ trợ lập kế hoạch, brainstorm, soạn prompt và review. Transcript của Claude được tôi bổ sung khi đóng gói. [AI Disclosure](ai/AI_Disclosure.md)
+- **Claude** hỗ trợ lập kế hoạch, brainstorm, soạn prompt và review. [Prompt Log Claude](ai/ClaudePromptLog.md) · [AI Disclosure](ai/AI_Disclosure.md)

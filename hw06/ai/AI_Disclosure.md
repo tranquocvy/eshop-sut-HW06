@@ -22,7 +22,7 @@
 ### 1. Công cụ AI đã dùng
 
 - **OpenAI Codex** hỗ trợ thực thi. Tôi dùng Codex để đọc nguồn, tạo bộ test và script, chạy kiểm thử tự động, đối chiếu Newman và soạn hồ sơ. [Prompt Log Codex](PromptLog.md)
-- **Claude** hỗ trợ lập kế hoạch, brainstorm, soạn prompt và review đầu ra. Tôi bổ sung transcript Claude khi đóng gói. [Mô tả vai trò](PromptLog.md#p-001)
+- **Claude** hỗ trợ lập kế hoạch, brainstorm, soạn prompt và review đầu ra. [Prompt Log Claude](ClaudePromptLog.md)
 
 ### 2. Giai đoạn có dùng AI
 
@@ -98,7 +98,7 @@ Tôi chạy Smoke trên Postman Desktop, cung cấp ảnh Console và ghi kết 
 
 [1] OpenAI, “Codex,” trao đổi và hỗ trợ thực thi HW06, ngày 06–08/12/2026. [Prompt Log](PromptLog.md)
 
-[2] Anthropic, “Claude,” hỗ trợ lập kế hoạch, soạn prompt và review. Transcript được tôi bổ sung khi đóng gói. [Mô tả vai trò](PromptLog.md#p-001)
+[2] Anthropic, “Claude,” hỗ trợ lập kế hoạch, soạn prompt và review. [Prompt Log Claude](ClaudePromptLog.md)
 
 ## 3. Cam đoan trung thực
 
@@ -110,9 +110,9 @@ Bằng việc ký tên dưới đây, tôi cam đoan thông tin khai báo là ch
 | MSSV | 23120410 |
 | Lớp / Khóa | 23_3 |
 | Môn học | Kiểm chứng Phần mềm |
-| Giảng viên | |
-| Ngày ký | |
-| Chữ ký | |
+| Giảng viên |  |
+| Ngày ký | 08/12/2026 |
+| Chữ ký | Trần Quốc Vỹ |
 
 ## Tham khảo
 

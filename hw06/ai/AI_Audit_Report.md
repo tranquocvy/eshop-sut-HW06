@@ -39,7 +39,7 @@ I use AI tools for the following tasks,
 - Lập kế hoạch, brainstorm, soạn prompt và review với Claude. [P-001](PromptLog.md#p-001)
 - Đối chiếu JSON strict và Issue, ráp Report, README và rà ba biểu mẫu AI. [P-057](PromptLog.md#p-057)
 
-**OpenAI Codex** hỗ trợ thực thi các tác vụ kiểm thử, đọc kết quả Newman và chuẩn bị hồ sơ. **Claude** hỗ trợ plan, soạn prompt và review. Thời gian, prompt và phản hồi của Codex nằm trong Prompt Log. Tôi sẽ bổ sung transcript Claude khi đóng gói. [Prompt Log](PromptLog.md) · [AI Disclosure](AI_Disclosure.md)
+**OpenAI Codex** hỗ trợ thực thi các tác vụ kiểm thử, đọc kết quả Newman và chuẩn bị hồ sơ. **Claude** hỗ trợ plan, soạn prompt và review. Thời gian, prompt và phản hồi của Codex nằm trong Prompt Log Codex; phần hỗ trợ của Claude được dựng gọn trong Prompt Log Claude. [Prompt Log Codex](PromptLog.md) · [Prompt Log Claude](ClaudePromptLog.md) · [AI Disclosure](AI_Disclosure.md)
 
 Công cụ kiểm thử gồm Postman Desktop 11.85.1, Newman 6.2.3 và reporter htmlextra 1.23.1. [Môi trường kiểm thử](../Environment.md)
 
@@ -176,7 +176,7 @@ Codex đối chiếu verdict trong ba file cases với 41, 45 và 56 ca AI đã 
 
 | Mục | Thông tin |
 | --- | --- |
-| Họ tên sinh viên | |
-| MSSV | |
-| Ngày xác nhận | |
-| Chữ ký | |
+| Họ tên sinh viên | Trần Quốc Vỹ |
+| MSSV | 23120410 |
+| Ngày xác nhận | 08/12/2026 |
+| Chữ ký | Trần Quốc Vỹ |
