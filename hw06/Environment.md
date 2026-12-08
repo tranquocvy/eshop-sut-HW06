@@ -31,7 +31,7 @@ npm ci
 node server.js
 ```
 
-Thực hiện theo thứ tự và kiểm tra mỗi lệnh hoàn tất trước khi chạy lệnh sau. Giữ terminal chạy `node server.js` mở. Cổng 3000 cần trống trước khi khởi động. Hướng dẫn SUT có bước seed riêng. Với bản này, kiểm tra restart bên dưới xác nhận tiến trình server khởi tạo lại các fixture đã quan sát khi tự khởi động. [Hướng dẫn khởi động của SUT](../setup_guide.md)
+Thực hiện theo thứ tự và kiểm tra mỗi lệnh hoàn tất trước khi chạy lệnh sau. Giữ terminal chạy `node server.js` mở. Cổng 3000 cần trống trước khi khởi động. Hướng dẫn SUT có bước seed riêng. Với bản này, kiểm tra restart bên dưới xác nhận tiến trình server khởi tạo lại các fixture đã quan sát khi tự khởi động. [Hướng dẫn khởi động của SUT](https://github.com/tranquocvy/eshop-sut-HW06/blob/85af3ba/setup_guide.md)
 
 ## Seed và trạng thái giỏ hàng
 
@@ -44,7 +44,7 @@ Thực hiện theo thứ tự và kiểm tra mỗi lệnh hoàn tất trước k
 | Giỏ của User seed trên bản chạy cô lập | `GET /api/cart` ban đầu có 0 dòng. `POST /api/cart` trả 200 và GET kế tiếp có 1 dòng, số lượng 1. Sau khi restart riêng `node server.js` và đăng nhập lại thành công, GET có 0 dòng. |
 | Tài khoản thử mới đăng ký | Đăng ký, đăng nhập và thêm giỏ thành công trước restart. Cùng thông tin đăng nhập trả 401 sau restart. |
 
-Các request smoke đều mang `X-Student-Id`. Khi chỉ khởi động lại `node server.js`, giỏ User seed từ một dòng về rỗng. Một lần kiểm tra riêng cũng xác nhận cùng kiểu restart đưa dữ liệu tài khoản và danh mục thử về trạng thái seed như mô tả bên dưới. Giữ tiến trình backend ổn định giữa các request của một kịch bản giỏ hàng. [Tài khoản mặc định trong README](../README.md)
+Các request smoke đều mang `X-Student-Id`. Khi chỉ khởi động lại `node server.js`, giỏ User seed từ một dòng về rỗng. Một lần kiểm tra riêng cũng xác nhận cùng kiểu restart đưa dữ liệu tài khoản và danh mục thử về trạng thái seed như mô tả bên dưới. Giữ tiến trình backend ổn định giữa các request của một kịch bản giỏ hàng. [Tài khoản mặc định trong README](https://github.com/tranquocvy/eshop-sut-HW06/blob/85af3ba/README.md)
 
 ## Restart riêng `node server.js`
 
@@ -88,8 +88,15 @@ npx --no-install newman run collections/HW06.postman_collection.json -e collecti
 
 Kết quả `GET /api/products` là **200 OK**, **2 assertion pass, 0 fail**. Phần **Request Information** trong [HTML smoke](reports/t00-smoke/newman.html) ghi URL `http://localhost:3000/api/products`. Phần **Request Headers** ghi `X-Student-Id: 23120410`.
 
+## Công cụ xuất PDF
+
+Các bản PDF dùng Markdown nguồn UTF-8, markdown-it-py 4.0.0 để tạo HTML có bảng, Google Chrome headless 158.0.8127.108 để in PDF, và pypdf 6.14.0 để giữ liên kết nội bộ theo đường dẫn tương đối. Lệnh dưới đây chạy từ `hw06/`. [Script xuất PDF](exports/render-pdfs.py)
+
+```powershell
+python -m pip install markdown-it-py==4.0.0 pypdf==6.14.0
+python exports/render-pdfs.py --chrome 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+```
+
 ## Phạm vi chưa kiểm
 
-- Bộ test đầy đủ của FR-02, FR-07 và FR-14, gồm ngưỡng lockout, phân quyền khi tạo danh mục và bao phủ schema.
-- Chạy collection trong giao diện Postman Desktop, ảnh console từ pre-request script và pipeline CI/CD.
 - Phân tích cảnh báo từ npm. Khi cài, npm báo 5 vấn đề dependency ở backend và 21 vấn đề ở bộ công cụ HW06.

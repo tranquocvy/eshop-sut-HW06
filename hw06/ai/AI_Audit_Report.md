@@ -149,7 +149,7 @@ FR14-002 đổi nguồn oracle thành CONVENTION cho mã và body thành công. 
 
 Sau bước extend, bộ FR-14 có **46 ca** gồm 41 AI và 5 STUDENT. Ca sinh viên gồm 3 REQUEST và 2 MANUAL. Cả năm có ghi lý do phần phủ bổ sung. Hai ca MANUAL chờ tôi điền giá trị và thực thi. Bảng verdict ở trên tính trên 41 ca AI. [Bộ ca](../cases/fr14-categories.json) · [P-053](PromptLog.md#p-053)
 
-Sau triage, tôi chốt FR14-021–025 là INCOMPLETE vì oracle không tạo ban đầu siết kiểu name khi đặc tả để mở. Codex cập nhật từng ca và kiểm được tên đã ép kiểu bằng GET. Hai ca MANUAL vẫn chờ lần chạy tay của tôi. [P-055](PromptLog.md#p-055) · [Kết quả strict](../reports/fr14-categories/summary.json)
+Sau triage, tôi chốt FR14-021–025 là INCOMPLETE vì oracle không tạo ban đầu siết kiểu name khi đặc tả để mở. Codex cập nhật từng ca và kiểm được tên đã ép kiểu bằng GET. Khi hoàn thiện hồ sơ, tôi đã tự chạy hai ca MANUAL FR14-S04/S05 bằng curl. Cả hai đạt oracle lưu tên literal. [P-055](PromptLog.md#p-055) · [Kết quả strict](../reports/fr14-categories/summary.json) · [Biên bản chạy tay](../evidence/fr14-categories-manual-run.txt)
 
 #### Tham chiếu knownBug của FR-14
 

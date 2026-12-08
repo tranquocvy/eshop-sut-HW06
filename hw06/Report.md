@@ -1,5 +1,7 @@
 # HW06 · Báo cáo kiểm thử API
 
+[Repository công khai](https://github.com/tranquocvy/eshop-sut-HW06)
+
 ## 1. Phạm vi và căn cứ kiểm thử
 
 | Pool | Yêu cầu chính | API được kiểm thử |
@@ -8,7 +10,7 @@
 | B | FR-07 · Giỏ hàng | `POST /api/cart` |
 | C | FR-14 · Quản lý danh mục | `POST /api/categories` |
 
-Căn cứ kiểm thử black-box là [API specification](../api_specification.md) và [README của SUT](../README.md). Đặc tả API mô tả endpoint và dữ liệu. README mô tả yêu cầu FR và SEC-01–SEC-07.
+Căn cứ kiểm thử black-box là đặc tả endpoint và yêu cầu FR, SEC-01–SEC-07 tại commit nền `85af3ba`. [API specification](https://github.com/tranquocvy/eshop-sut-HW06/blob/85af3ba/api_specification.md) · [README của SUT](https://github.com/tranquocvy/eshop-sut-HW06/blob/85af3ba/README.md)
 
 Các API phụ dùng cho đăng ký tài khoản, đọc giỏ hàng, đọc hoặc dọn danh mục và kiểm tra danh tính qua `GET /api/users/me`.
 
@@ -80,11 +82,11 @@ Tôi dùng JWT Admin và User từ hai fixture xác nhận vai trò. GET trướ
 | --- | --- |
 | 1. Sinh test case với AI theo từng bước | 41 ca qua ba gate, có phân hoạch/boundary, trạng thái, SEC và schema. [Raw stage và bảng phủ](ai/raw/fr14-categories/06-combine-P-052.md) |
 | 2. Audit và sửa từng test case AI sinh | 32 VALID, 8 INCOMPLETE, 1 INVALID sau triage. [AI Audit Report](ai/AI_Audit_Report.md#44-thống-kê-test-case-fr-14) · [Bộ ca](cases/fr14-categories.json) |
-| 3. Bổ sung test case do sinh viên viết | Năm ca bổ sung, gồm ba chuỗi HTTP và hai ca MANUAL chờ chạy tay. |
+| 3. Bổ sung test case do sinh viên viết | Năm ca bổ sung, gồm ba chuỗi HTTP tự động và hai ca MANUAL do sinh viên chạy bằng curl. [Bằng chứng FR14-S04/S05](evidence/fr14-categories-manual-run.txt) |
 | 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | 44 ca tự động. Lượt strict cuối 31 pass, 13 fail, 0 skip. [HTML Requests](reports/fr14-categories/requests.html) · [JSON tổng hợp](reports/fr14-categories/summary.json) · [CSV đầu vào](data/fr14-categories-requests.csv) |
 | 5. Báo lỗi và gắn minh chứng | 23 assertion fail thuộc 13 ca có tham chiếu Issue. [Issue #9–#11 và ảnh](#fr-14--ba-nhóm-lỗi-quan-sát-qua-http) |
 
-Ba lượt đều chạy trên backend cô lập xuất từ Git với npm ci theo lockfile. Seed có 5 sản phẩm, 3 danh mục và Laptop ID 2. Preflight xác nhận đăng nhập lấy được một JWT Admin và một JWT User. Newman strict giữ trọn các chuỗi fixture và GET, vì vậy CSV là bản trích đầu vào của 44 ca và không được dùng làm iteration data. Hai ca MANUAL nằm ngoài lượt thực thi.
+Ba lượt đều chạy trên backend cô lập xuất từ Git với npm ci theo lockfile. Seed có 5 sản phẩm, 3 danh mục và Laptop ID 2. Preflight xác nhận đăng nhập lấy được một JWT Admin và một JWT User. Newman strict giữ trọn các chuỗi fixture và GET, vì vậy CSV là bản trích đầu vào của 44 ca và không được dùng làm iteration data. Sinh viên chạy hai ca MANUAL bằng curl. Cả hai đạt oracle lưu tên literal. [Kết quả chạy tay](evidence/fr14-categories-manual-run.txt)
 
 Hai lượt đối chiếu knownBug dùng backend seed riêng trên cổng 3000 và 3038. Strict ghi **31 pass, 13 fail, 0 skip**. Chế độ CI local chạy đủ 44 ca, exit 0 và ghi **31 PASS, 0 FAIL, 13 ca có assertion skip**. Đúng 23 assertion được bỏ qua, 393 assertion còn lại vẫn pass. [JSON strict](reports/fr14-known-bugs/strict/fr14-categories/summary.json) · [JSON skip](reports/fr14-known-bugs/skip/fr14-categories/summary.json)
 
@@ -111,10 +113,10 @@ Các cột Pass và Fail đếm theo case ID ở lượt Newman strict sau triag
 | --- | ---: | ---: | --- |
 | FR-02 | 2 | 0 | [FR02-S06/S07](evidence/fr02-sqli-manual-run.txt) |
 | FR-07 | 2 | 0 | [FR07-S04/S05](evidence/fr07-cart-manual-run.txt) |
-| FR-14 | 0 | 2 | [FR14-S04/S05](cases/fr14-categories.json) |
-| **Tổng** | **4** | **2** | |
+| FR-14 | 2 | 0 | [FR14-S04/S05](evidence/fr14-categories-manual-run.txt) |
+| **Tổng** | **6** | **0** | |
 
-Hồ sơ có kết quả thực thi cho 157/159 ca, gồm 153 ca tự động và bốn ca thủ công.
+Hồ sơ có kết quả thực thi cho đủ 159 ca, gồm 153 ca Newman và sáu ca thủ công.
 
 ## 3. Postman và Newman
 
@@ -138,7 +140,7 @@ Lượt Newman có **1 request, 2 assertion pass, 0 fail**. Báo cáo xác nhậ
 
 | Hạng mục | Kết quả và minh chứng |
 | --- | --- |
-| Cấu hình pipeline FR-02 | GitHub Actions chạy trên Ubuntu và Node 20. Newman chạy với `skipKnownBugs=true` và xuất artifact HTML. [Workflow](../.github/workflows/api-tests.yml) |
+| Cấu hình pipeline FR-02 | GitHub Actions chạy trên Ubuntu và Node 20. Newman chạy với `skipKnownBugs=true` và xuất artifact HTML. [Workflow](https://github.com/tranquocvy/eshop-sut-HW06/blob/main/.github/workflows/api-tests.yml) |
 | Commit mẫu all-pass | `23a6fba`, 42 pass, 0 fail, 19 skip. [Run 47644998378](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47644998378) |
 | Commit mẫu có một fail | `6d4b3dd`, 42 pass, 1 fail, 18 skip. Assertion `FR02-046 main:status` nhận HTTP 500 thay vì 400 hoặc 415. [Run 47645664244](https://github.com/tranquocvy/eshop-sut-HW06/actions/runs/47645664244) |
 
@@ -153,11 +155,13 @@ Tôi thiết kế quy trình G9.5 cho một endpoint mỗi lượt, dựa trên 
 - Tôi chọn một collection **HW06** chung, có folder riêng cho từng API. Runner gọi Newman riêng từng API. FR-02 và FR-07 dùng cả folder request và folder CSV. FR-14 dùng request sequence để giữ các phép GET đối chiếu. Mỗi hàng CSV và tên assertion truy được tới một `caseId`. Mã ca AI dạng `FR02-001`, mã ca tôi viết dạng `FR02-S01`.
 - Expected ghi `oracle` là `SPEC`, `FR` hoặc `CONVENTION`. Tôi duyệt expected tạm với lý do cụ thể khi spec thiếu. Runner lấy bộ case đã audit và bổ sung ca sinh viên để xuất collection, CSV và Excel chính thức. Bước generate chỉ validate JSON.
 - Lượt mặc định và local để `skipKnownBugs=false`. Một lượt CI riêng có thể bật cờ và ghi số assertion skip cùng Issue. Newman xuất HTML và JSON theo API. HTML giữ request/response body và che header `Authorization` cùng giá trị token.
-- Tôi yêu cầu dùng [ExcelJS 4.4.0](package.json) đã ghim phiên bản để sinh sheet Test Cases và Summary. **Cuối bài:** mở rộng `export-excel.mjs` để nhận nhiều file cases và xuất một workbook gộp ba API, có sheet **Summary** tổng.
+- Tôi yêu cầu dùng ExcelJS 4.4.0 để xuất một workbook gộp ba API. `export-excel.mjs` nhận nhiều file cases, xuất sheet riêng theo API cùng sheet **Summary** tổng, và đối chiếu revision trước khi ghép kết quả Newman. [Workbook](exports/HW06_API_Tests.xlsx) · [Phiên bản thư viện](package.json)
 
 Fixture tạm ở T01 kiểm được validate, build collection và CSV, chạy Newman, xuất Excel và thống kê assertion skip. Lượt kiểm lại HTML dùng thêm request login và đọc hồ sơ trên local. Kết quả là 3 case đạt, 14 assertion đạt. Body request, response và các header thông thường vẫn hiện. Token và header Authorization đã được che.
 
-Tôi sẽ bổ sung sơ đồ, video demo và workbook tổng hợp khi đóng gói.
+![Sơ đồ Agent Skill do sinh viên thiết kế](skills/eshop-api-test-generator/design/eshop_api_test_generator.drawio.png)
+
+[Tệp nguồn sơ đồ](skills/eshop-api-test-generator/design/eshop_api_test_generator.drawio) · [Giả mã](skills/eshop-api-test-generator/design/pseudocode.py)
 
 ## 6. Tổng hợp lỗi
 
@@ -200,10 +204,11 @@ Ba API có 159 ca thiết kế, trong đó 142 ca do AI sinh và 17 ca do tôi b
 ## 8. Phụ lục AI và lịch sử commit
 
 - [Prompt Log · Codex](ai/PromptLog.md)
+- [Prompt Log · Claude](ai/ClaudePromptLog.md)
 - [AI Audit Report · AI-02](ai/AI_Audit_Report.md)
 - [AI Disclosure · AI-03](ai/AI_Disclosure.md)
 - [Privacy Checklist · AI-05](ai/AI_Privacy_Checklist.md)
-- [AI Critique](ai/AI_Critique.md) · Chưa thực hiện.
+- [AI Critique](ai/AI_Critique.md)
 - [Git commit log](GitCommitLog.txt)
 
 ### Khai báo bắt buộc về AI
