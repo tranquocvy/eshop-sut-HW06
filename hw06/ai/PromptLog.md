@@ -2,7 +2,7 @@
 
 Phạm vi: Phiên Codex thực hiện HW06, bắt đầu từ prompt đọc đề.
 
-> Bản đồng bộ này đến P-053, prompt bổ sung năm ca sinh viên FR-14. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
+> Bản đồng bộ này đến P-055, gồm lượt thực thi FR-14 và quyết định nới năm ca ép kiểu name. Log giữ timestamp từ transcript gốc, hiển thị theo UTC+07:00. Phản hồi chốt sẽ được ghi ở lần đồng bộ kế tiếp.
 
 <a id="msg-ed7eea803519a2c7a88f"></a>
 
@@ -3595,4 +3595,122 @@ Mình sẽ dùng `eshop-api-test-generator` và `course-ai-log` để bổ sung 
 
 ```text
 Validator đã qua cả 46 ca. S01 dùng danh mục riêng do Admin tạo, còn S03 đọc danh sách trước và sau từng POST để phân biệt dòng seed với các dòng thêm mới. Mình đang đồng bộ PromptLog và Audit trước khi commit.
+```
+
+<a id="msg-52ef8182677dc6de3b6b"></a>
+
+#### Phản hồi 3 — 17:09:03 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+> Nội dung đã được xử lý; không phải nguyên văn đầy đủ. Đã ẩn email hoặc phần đường dẫn cá nhân.
+
+```text
+Đã push [`818accb`](https://github.com/tranquocvy/eshop-sut-HW06/commit/818accb88c17b6a14f30b616dd52213b5c92a0df) lên `main` với tác giả Trần Quốc Vỹ. Validator xác nhận **46 ca FR-14 gồm 41 AI và 5 STUDENT**. [Bộ ca FR-14](/[gốc workspace đã ẩn]/HW06/eshop-sut-HW06/hw06/cases/fr14-categories.json)
+
+- `S01` kiểm JWT User nhận `403` khi xóa danh mục fixture, rồi GET xác nhận dòng vẫn còn.
+- `S02` gửi đúng ba dấu cách và kiểm danh sách không đổi.
+- `S03` gửi tên seed `Laptop` hai lần, theo dõi số dòng và ID sau từng lần. Ca giữ dòng seed theo ID và chấp nhận `200` hoặc `4xx`. Khi chạy, `fr14LaptopSeedId` lấy từ GET trên seed sạch.
+- `S04/S05` dùng `MANUAL` và `__STUDENT_PAYLOAD__`, chờ bạn điền và chạy tay.
+
+PromptLog đã đồng bộ đến `P-053`, Audit đã cập nhật, và `GitCommitLog.txt` ở local đã xuất lại đến `818accb`.
+```
+
+<a id="msg-5133c2885ff9fcb8de61"></a>
+
+## P-054
+
+- Timestamp: 17:09:23 08/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+```text
+Execute FR-14.\
+1\. Build collection + CSV từ cases/fr14-categories.json (ca MANUAL loại khỏi build). skipKnownBugs=false, chưa gắn knownBug.\
+2\. Backend local sạch (npm ci nếu cần, node server.js), login lấy cả admin token và user token. Chạy run-newman.mjs cho fr14-categories, xuất HTML/JSON vào reports/fr14-categories/.\
+3\. Phân loại từng ca fail theo đúng oracle đã chốt:\
+&#x20;  (a) BUG THẬT: RBAC (user tạo/xóa được -> FR-12/SEC-03) ; Name bắt buộc (tạo được tên rỗng/thiếu -> FR-14) ; nếu thiếu name gây 500 thì ghi bug phụ "unhandled error".\
+&#x20;  (b) NỚI oracle (spec im lặng): trùng tên, tên dài, unicode, ký tự đặc biệt, field dư -> sửa expected về 200 + verdict INCOMPLETE + audit.revision ("spec im lặng, nới").\
+&#x20;  (c) môi trường/fixture.\
+4\. SỬA oracle nhóm (b) ngay trong cases JSON. GIỮ STRICT nhóm (a). Chưa gắn knownBug, chưa Issue.\
+5\. Chạy lại skipKnownBugs=false, xác nhận chỉ còn nhóm (a) fail.\
+6\. Cập nhật Report.md (3 nhóm) + Audit. Commit + push, cập nhật GitCommitLog, báo hash.\
+7\. BÁO MÌNH: tổng pass/fail + danh sách ca nhóm (a) kèm expected vs actual, và cho biết ca nào chứng minh RBAC (user tạo) / name-rỗng để mình hướng dẫn chụp.
+```
+
+<a id="msg-7df4d412bcf4ab938f1c"></a>
+
+### Output
+
+#### Phản hồi 1 — 17:09:28 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ dùng `eshop-api-test-generator` và `test-execution-reporting` để chạy FR-14 strict từ seed sạch. Mình sẽ đối chiếu từng ca fail với HTTP và trạng thái danh mục rồi mới sửa oracle. Các ca RBAC và tên bắt buộc sẽ giữ expected đã chốt.
+```
+
+<a id="msg-4e8477b178c8bdb1427f"></a>
+
+#### Phản hồi 2 — 17:12:36 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Lượt đầu ghi 14 pass và 30 fail. GET xác nhận User tạo và xóa được danh mục, còn tên thiếu/rỗng được lưu. Các dòng `name: null` cũng làm hỏng kiểm tra schema ở những ca chạy sau. Mình sẽ xử lý ảnh hưởng thứ tự chạy trước khi đếm lại lỗi.
+```
+
+<a id="msg-f84634a0eaabd262ca9c"></a>
+
+#### Phản hồi 3 — 17:12:37 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+FR14-021–025 gửi số, boolean, mảng hoặc object. SUT trả 200 và ép thành tên chuỗi. Gate trước yêu cầu các ca này không được tạo dòng, còn nhóm nới lần này không liệt kê sai kiểu. Bạn muốn xử lý năm ca này thế nào?
+
+- Giữ oracle không được tạo
+- Nới oracle, ghi nhận tên sau ép kiểu
+```
+
+<a id="msg-a3e75fd33afc5531f1a7"></a>
+
+## P-055
+
+- Timestamp: 17:13:49 08/12/2026 (UTC+07:00)
+- Công cụ: OpenAI Codex
+
+### Prompt
+
+> Lựa chọn sinh viên gửi qua hộp thoại duyệt.
+
+```text
+FR14-021–025 (name là số/boolean/mảng/object): NỚI oracle.
+- expected = 200, name bị ép thành chuỗi non-empty, GET thấy dòng với name chuỗi đó. Không phải bug (spec im lặng về kiểu name).
+- audit.verdict = INCOMPLETE, audit.revision ghi "Spec/FR-14 không quy định kiểu name; SUT ép chuỗi non-empty, nới oracle về 200."
+- NGOẠI LỆ: nếu ca nào GET cho ra name rỗng ("") hoặc null (vd boolean false -> "" ), thì ca đó thuộc nhóm strict 'name rỗng' (bug B FR-14), expected từ chối. Kiểm GET thực tế để quyết.
+Giữ nguyên strict cho: user-token (RBAC) và name thiếu/""/toàn khoảng trắng.
+```
+
+<a id="msg-818580791a9e429442b5"></a>
+
+### Output
+
+#### Phản hồi 1 — 17:14:05 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Mình sẽ nới FR14-021–025 theo kết quả GET. Cả năm đều lưu chuỗi không rỗng, gồm `"0"`, `"123"`, `"1"` và `"[object Object]"`. Các ca thiếu, rỗng hoặc toàn khoảng trắng vẫn kiểm không tạo. Mình sẽ chạy bản sửa từ seed sạch.
+```
+
+<a id="msg-867974f37b5974aa3ee5"></a>
+
+#### Phản hồi 2 — 17:20:46 08/12/2026 (UTC+07:00)
+
+- Công cụ: OpenAI Codex
+
+```text
+Lượt cuối từ seed sạch đạt 31 pass và 13 fail. Cả năm ca đã nới oracle đều pass. 13 ca còn fail thuộc ba nhóm đã đối chiếu qua HTTP: RBAC, tên bắt buộc và lỗi `500` khi body không được parse.
 ```

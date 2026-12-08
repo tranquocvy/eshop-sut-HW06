@@ -285,7 +285,7 @@
         "reason": "Đếm đủ hai dòng cùng tên vẫn có thể pass nếu POST trả ID seed cũ thay cho ID mới.",
         "revision": "So trực tiếp ID POST với ID seed bằng notEquals và giữ hai kiểm tra GET."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -395,7 +395,7 @@
         "reason": "Gắn SPEC cho baseline nhưng mã 200, message và ID phản hồi đến từ quy ước P-049. SPEC chỉ nêu request.",
         "revision": "Đổi oracle chính thành CONVENTION và giữ tham chiếu SPEC cho endpoint/body."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -505,7 +505,7 @@
         "reason": "Kiểm name một ký tự, schema tạo và đúng ID/name khi đọc lại.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -614,7 +614,7 @@
         "reason": "Phân biệt tên không rỗng có đệm với blank, kiểm giữ cả khoảng trắng đầu/cuối.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -723,7 +723,7 @@
         "reason": "Tách whitespace nội bộ và đối chiếu literal qua GET.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -833,7 +833,7 @@
         "reason": "Dùng đại diện 254 ký tự trước điểm quan sát 255, đối chiếu đủ độ dài qua literal.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -943,7 +943,7 @@
         "reason": "Kiểm đúng 255 ký tự mà không đặt đây là biên tối đa.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1053,7 +1053,7 @@
         "reason": "Kiểm 256 ký tự và không coi độ dài trên 255 là lỗi.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1162,7 +1162,7 @@
         "reason": "Kiểm tên tiếng Việt có dấu và cách lưu nguyên văn.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1271,7 +1271,7 @@
         "reason": "Kiểm Unicode CJK khác nhóm chữ Latin với đối chiếu theo ID.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1380,7 +1380,7 @@
         "reason": "Kiểm ký tự ngoài BMP bằng so sánh tên đã decode.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1489,7 +1489,7 @@
         "reason": "Kiểm dạng dấu tổ hợp theo literal đã duyệt, không suy thêm quy tắc chuẩn hóa.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1598,7 +1598,7 @@
         "reason": "Đại diện ký tự đặc biệt hợp lệ, đối chiếu cả tên lẫn ID mới.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1707,114 +1707,7 @@
         "reason": "Tách ký tự cần escape trong JSON và so chuỗi sau decode.",
         "revision": null
       },
-      "status": "DRAFT",
-      "execution": {
-        "mode": "REQUEST"
-      },
-      "knownBug": null
-    },
-    {
-      "id": "FR14-015",
-      "title": "Body có trường dư nhưng thiếu name",
-      "techniques": [
-        "DOMAIN"
-      ],
-      "preconditions": [
-        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
-      ],
-      "steps": {
-        "before": [
-          {
-            "id": "login-admin",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{seedAdminEmail}}",
-                "password": "{{seedAdminPassword}}"
-              }
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-login-admin-200"
-            },
-            "capture": {
-              "case_fr14_admin_token": [
-                "token"
-              ]
-            }
-          },
-          {
-            "id": "read-baseline",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
-            }
-          }
-        ],
-        "after": [
-          {
-            "id": "read-after-post",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
-                  "path": [],
-                  "value": "{{case_fr14_baseline}}"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      "request": {
-        "bearerVariable": "case_fr14_admin_token",
-        "body": {
-          "description": "fixture"
-        }
-      },
-      "expected": {
-        "status": [
-          400,
-          200
-        ]
-      },
-      "source": "AI",
-      "sourcePrompts": [
-        "P-049",
-        "P-050",
-        "P-051",
-        "P-052"
-      ],
-      "oracle": "FR",
-      "oracleRefs": [
-        "N-14 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
-      ],
-      "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
-      "audit": {
-        "verdict": "VALID",
-        "reason": "Thiếu name dù có field dư, kiểm mã và GET chứng minh không tạo.",
-        "revision": null
-      },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -1922,7 +1815,7 @@
         "reason": "Giữ giá trị rỗng đúng biên 0 ký tự và kiểm snapshot.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2030,7 +1923,7 @@
         "reason": "Tên một dấu cách thuộc blank và giữ bất biến danh sách.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2137,7 +2030,7 @@
         "reason": "Dùng tập whitespace ASCII hỗn hợp nhằm kiểm lớp blank nhiều ký tự.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2244,113 +2137,7 @@
         "reason": "Kiểm blank Unicode đã duyệt và không tạo.",
         "revision": null
       },
-      "status": "DRAFT",
-      "execution": {
-        "mode": "REQUEST"
-      },
-      "knownBug": null
-    },
-    {
-      "id": "FR14-020",
-      "title": "Name là null",
-      "techniques": [
-        "DOMAIN"
-      ],
-      "preconditions": [
-        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
-      ],
-      "steps": {
-        "before": [
-          {
-            "id": "login-admin",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{seedAdminEmail}}",
-                "password": "{{seedAdminPassword}}"
-              }
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-login-admin-200"
-            },
-            "capture": {
-              "case_fr14_admin_token": [
-                "token"
-              ]
-            }
-          },
-          {
-            "id": "read-baseline",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
-            }
-          }
-        ],
-        "after": [
-          {
-            "id": "read-after-post",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
-                  "path": [],
-                  "value": "{{case_fr14_baseline}}"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      "request": {
-        "bearerVariable": "case_fr14_admin_token",
-        "body": {
-          "name": null
-        }
-      },
-      "expected": {
-        "status": [
-          400,
-          200
-        ]
-      },
-      "source": "AI",
-      "sourcePrompts": [
-        "P-049",
-        "P-050",
-        "P-051",
-        "P-052"
-      ],
-      "oracle": "CONVENTION",
-      "oracleRefs": [
-        "N-19 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
-      ],
-      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
-      "audit": {
-        "verdict": "VALID",
-        "reason": "Giữ JSON null tách chuỗi rỗng và theo oracle không tạo.",
-        "revision": null
-      },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -2396,15 +2183,12 @@
             "expected": {
               "status": 200,
               "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
             }
           }
         ],
         "after": [
           {
-            "id": "read-after-post",
+            "id": "read-coerced-category",
             "request": {
               "method": "GET",
               "path": "/api/categories"
@@ -2414,10 +2198,23 @@
               "schemaRef": "category-list-200",
               "assertions": [
                 {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
                   "path": [],
-                  "value": "{{case_fr14_baseline}}"
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-row-with-coerced-name",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "0"
+                  },
+                  "value": 1
                 }
               ]
             }
@@ -2431,10 +2228,8 @@
         }
       },
       "expected": {
-        "status": [
-          400,
-          200
-        ]
+        "status": 200,
+        "schemaRef": "category-create-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2446,21 +2241,24 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "N-20 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
+        "P-055 · Kiểu name chưa được quy định. Chấp nhận 200 khi GET thấy tên chuỗi không rỗng đã quan sát."
       ],
-      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
+      "oracleReason": "POST 200 và GET chứa dòng mới theo ID cùng chuỗi \"0\"; chuỗi này không rỗng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Dùng số 0 để phân biệt giá trị số falsy với trường bị bỏ hẳn.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi không tạo với kiểu dữ liệu ngoài chuỗi. Lượt strict ghi HTTP 200 và GET lưu \"0\"; spec không nêu cách ép kiểu.",
+        "revision": "Spec/FR-14 không quy định kiểu name; SUT ép chuỗi non-empty, nới oracle về 200."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": null,
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      }
     },
     {
       "id": "FR14-022",
@@ -2502,15 +2300,12 @@
             "expected": {
               "status": 200,
               "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
             }
           }
         ],
         "after": [
           {
-            "id": "read-after-post",
+            "id": "read-coerced-category",
             "request": {
               "method": "GET",
               "path": "/api/categories"
@@ -2520,10 +2315,23 @@
               "schemaRef": "category-list-200",
               "assertions": [
                 {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
                   "path": [],
-                  "value": "{{case_fr14_baseline}}"
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-row-with-coerced-name",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "123"
+                  },
+                  "value": 1
                 }
               ]
             }
@@ -2537,10 +2345,8 @@
         }
       },
       "expected": {
-        "status": [
-          400,
-          200
-        ]
+        "status": 200,
+        "schemaRef": "category-create-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2552,21 +2358,24 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "N-21 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
+        "P-055 · Kiểu name chưa được quy định. Chấp nhận 200 khi GET thấy tên chuỗi không rỗng đã quan sát."
       ],
-      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
+      "oracleReason": "POST 200 và GET chứa dòng mới theo ID cùng chuỗi \"123\"; chuỗi này không rỗng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Dùng số khác 0 để kiểm sai kiểu mà không lẫn lớp falsy.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi không tạo với kiểu dữ liệu ngoài chuỗi. Lượt strict ghi HTTP 200 và GET lưu \"123\"; spec không nêu cách ép kiểu.",
+        "revision": "Spec/FR-14 không quy định kiểu name; SUT ép chuỗi non-empty, nới oracle về 200."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": null,
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      }
     },
     {
       "id": "FR14-023",
@@ -2608,15 +2417,12 @@
             "expected": {
               "status": 200,
               "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
             }
           }
         ],
         "after": [
           {
-            "id": "read-after-post",
+            "id": "read-coerced-category",
             "request": {
               "method": "GET",
               "path": "/api/categories"
@@ -2626,10 +2432,23 @@
               "schemaRef": "category-list-200",
               "assertions": [
                 {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
                   "path": [],
-                  "value": "{{case_fr14_baseline}}"
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-row-with-coerced-name",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "1"
+                  },
+                  "value": 1
                 }
               ]
             }
@@ -2643,10 +2462,8 @@
         }
       },
       "expected": {
-        "status": [
-          400,
-          200
-        ]
+        "status": 200,
+        "schemaRef": "category-create-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2658,21 +2475,24 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "N-22 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
+        "P-055 · Kiểu name chưa được quy định. Chấp nhận 200 khi GET thấy tên chuỗi không rỗng đã quan sát."
       ],
-      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
+      "oracleReason": "POST 200 và GET chứa dòng mới theo ID cùng chuỗi \"1\"; chuỗi này không rỗng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Dùng boolean thật trong JSON và đối chiếu danh sách giữ nguyên.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi không tạo với kiểu dữ liệu ngoài chuỗi. Lượt strict ghi HTTP 200 và GET lưu \"1\"; spec không nêu cách ép kiểu.",
+        "revision": "Spec/FR-14 không quy định kiểu name; SUT ép chuỗi non-empty, nới oracle về 200."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": null,
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      }
     },
     {
       "id": "FR14-024",
@@ -2714,15 +2534,12 @@
             "expected": {
               "status": 200,
               "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
             }
           }
         ],
         "after": [
           {
-            "id": "read-after-post",
+            "id": "read-coerced-category",
             "request": {
               "method": "GET",
               "path": "/api/categories"
@@ -2732,10 +2549,23 @@
               "schemaRef": "category-list-200",
               "assertions": [
                 {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
                   "path": [],
-                  "value": "{{case_fr14_baseline}}"
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-row-with-coerced-name",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "[object Object]"
+                  },
+                  "value": 1
                 }
               ]
             }
@@ -2751,10 +2581,8 @@
         }
       },
       "expected": {
-        "status": [
-          400,
-          200
-        ]
+        "status": 200,
+        "schemaRef": "category-create-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2766,21 +2594,24 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "N-23 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
+        "P-055 · Kiểu name chưa được quy định. Chấp nhận 200 khi GET thấy tên chuỗi không rỗng đã quan sát."
       ],
-      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
+      "oracleReason": "POST 200 và GET chứa dòng mới theo ID cùng chuỗi \"[object Object]\"; chuỗi này không rỗng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Dùng mảng có phần tử và kiểm không tạo danh mục bằng ép kiểu.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi không tạo với kiểu dữ liệu ngoài chuỗi. Lượt strict ghi HTTP 200 và GET lưu \"[object Object]\"; spec không nêu cách ép kiểu.",
+        "revision": "Spec/FR-14 không quy định kiểu name; SUT ép chuỗi non-empty, nới oracle về 200."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
+      "knownBug": null,
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      }
     },
     {
       "id": "FR14-025",
@@ -2822,15 +2653,12 @@
             "expected": {
               "status": 200,
               "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
             }
           }
         ],
         "after": [
           {
-            "id": "read-after-post",
+            "id": "read-coerced-category",
             "request": {
               "method": "GET",
               "path": "/api/categories"
@@ -2840,10 +2668,23 @@
               "schemaRef": "category-list-200",
               "assertions": [
                 {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
+                  "id": "created-id-unique",
+                  "op": "matchingCount",
                   "path": [],
-                  "value": "{{case_fr14_baseline}}"
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "created-row-with-coerced-name",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "[object Object]"
+                  },
+                  "value": 1
                 }
               ]
             }
@@ -2859,10 +2700,8 @@
         }
       },
       "expected": {
-        "status": [
-          400,
-          200
-        ]
+        "status": 200,
+        "schemaRef": "category-create-200"
       },
       "source": "AI",
       "sourcePrompts": [
@@ -2874,234 +2713,24 @@
       "oracle": "CONVENTION",
       "oracleRefs": [
         "N-24 / ST-03",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
+        "P-055 · Kiểu name chưa được quy định. Chấp nhận 200 khi GET thấy tên chuỗi không rỗng đã quan sát."
       ],
-      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
+      "oracleReason": "POST 200 và GET chứa dòng mới theo ID cùng chuỗi \"[object Object]\"; chuỗi này không rỗng.",
       "audit": {
-        "verdict": "VALID",
-        "reason": "Dùng JSON object thay name và kiểm không tạo.",
-        "revision": null
+        "verdict": "INCOMPLETE",
+        "reason": "Bản AI gốc đòi không tạo với kiểu dữ liệu ngoài chuỗi. Lượt strict ghi HTTP 200 và GET lưu \"[object Object]\"; spec không nêu cách ép kiểu.",
+        "revision": "Spec/FR-14 không quy định kiểu name; SUT ép chuỗi non-empty, nới oracle về 200."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
-      "knownBug": null
-    },
-    {
-      "id": "FR14-026",
-      "title": "Body JSON là object rỗng",
-      "techniques": [
-        "DOMAIN",
-        "STATE"
-      ],
-      "preconditions": [
-        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
-      ],
-      "steps": {
-        "before": [
-          {
-            "id": "login-admin",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{seedAdminEmail}}",
-                "password": "{{seedAdminPassword}}"
-              }
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-login-admin-200"
-            },
-            "capture": {
-              "case_fr14_admin_token": [
-                "token"
-              ]
-            }
-          },
-          {
-            "id": "read-baseline",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
-            }
-          }
-        ],
-        "after": [
-          {
-            "id": "read-after-post",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
-                  "path": [],
-                  "value": "{{case_fr14_baseline}}"
-                }
-              ]
-            }
-          }
+      "knownBug": null,
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
         ]
-      },
-      "request": {
-        "bearerVariable": "case_fr14_admin_token",
-        "body": {}
-      },
-      "expected": {
-        "status": [
-          400,
-          200
-        ]
-      },
-      "source": "AI",
-      "sourcePrompts": [
-        "P-049",
-        "P-050",
-        "P-051",
-        "P-052"
-      ],
-      "oracle": "FR",
-      "oracleRefs": [
-        "B-01 / ST-03",
-        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
-        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
-      ],
-      "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
-      "audit": {
-        "verdict": "VALID",
-        "reason": "Body object rỗng theo lớp name thiếu, có GET trước và sau.",
-        "revision": null
-      },
-      "status": "DRAFT",
-      "execution": {
-        "mode": "REQUEST"
-      },
-      "knownBug": null
-    },
-    {
-      "id": "FR14-027",
-      "title": "Body JSON dài 0 byte",
-      "techniques": [
-        "DOMAIN",
-        "STATE"
-      ],
-      "preconditions": [
-        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
-      ],
-      "steps": {
-        "before": [
-          {
-            "id": "login-admin",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{seedAdminEmail}}",
-                "password": "{{seedAdminPassword}}"
-              }
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-login-admin-200"
-            },
-            "capture": {
-              "case_fr14_admin_token": [
-                "token"
-              ]
-            }
-          },
-          {
-            "id": "read-baseline",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200"
-            },
-            "capture": {
-              "case_fr14_baseline": []
-            }
-          }
-        ],
-        "after": [
-          {
-            "id": "read-after-post",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "catalog-unchanged",
-                  "op": "equals",
-                  "path": [],
-                  "value": "{{case_fr14_baseline}}"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      "request": {
-        "bearerVariable": "case_fr14_admin_token",
-        "rawBody": "",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "expected": {
-        "status": [
-          400,
-          200
-        ]
-      },
-      "source": "AI",
-      "sourcePrompts": [
-        "P-049",
-        "P-050",
-        "P-051",
-        "P-052"
-      ],
-      "oracle": "CONVENTION",
-      "oracleRefs": [
-        "B-02 / ST-03",
-        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
-        "P-051 · Body 0 byte theo oracle name thiếu.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
-      ],
-      "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
-      "audit": {
-        "verdict": "VALID",
-        "reason": "Dùng rawBody 0 byte với media type JSON và đúng oracle name thiếu.",
-        "revision": null
-      },
-      "status": "DRAFT",
-      "execution": {
-        "mode": "REQUEST"
-      },
-      "knownBug": null
+      }
     },
     {
       "id": "FR14-028",
@@ -3201,7 +2830,7 @@
         "reason": "Duy trì JSON hỏng trên wire, kiểm 400 và không đổi danh sách.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3308,7 +2937,7 @@
         "reason": "Giữ body JSON hợp lệ và đổi media type sang text/plain để cô lập biến Content-Type.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3415,7 +3044,7 @@
         "reason": "Kiểm media type form với serialization riêng, 400/415 và không tạo.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3587,7 +3216,7 @@
         "reason": "Bản gốc kiểm hai dòng cùng tên và kiểm hai biến ID riêng nhưng chưa chứng minh chúng khác nhau.",
         "revision": "So trực tiếp ID của POST thứ hai với ID đầu bằng notEquals."
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3729,7 +3358,7 @@
         "reason": "Thử id client trùng dòng đối chứng. Ca kiểm ID dòng mới duy nhất và giữ tên dòng cũ.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -3850,7 +3479,7 @@
         "reason": "Thêm marker description và kiểm nó không xuất hiện ở dòng mới.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4003,7 +3632,7 @@
         "reason": "Kiểm đồng thời cả hai trường dư với dòng đối chứng và marker description.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4087,7 +3716,7 @@
         "reason": "Không cấp Bearer, kiểm chính xác 401 và bất biến danh sách.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4172,7 +3801,7 @@
         "reason": "Phân biệt chuỗi JWT sai cấu trúc với thiếu header, kiểm 403 và không tạo.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4277,7 +3906,7 @@
         "reason": "Dùng JWT fixture hợp lệ trước phép kiểm chữ ký sai, giữ oracle 403 và không tạo.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4382,7 +4011,7 @@
         "reason": "Xác minh role User từ login seed trước POST. Giữ 403 strict và kiểm không tạo.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4560,7 +4189,7 @@
         "reason": "Probe markup trơ đối chiếu literal và ba dòng đối chứng. Giữ kết luận trong phạm vi HTTP.",
         "revision": null
       },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -4738,187 +4367,7 @@
         "reason": "Probe tên chứa dấu nháy và từ khóa văn bản trơ. GET đọc đúng literal và ba dòng đối chứng.",
         "revision": null
       },
-      "status": "DRAFT",
-      "execution": {
-        "mode": "REQUEST"
-      },
-      "knownBug": null
-    },
-    {
-      "id": "FR14-041",
-      "title": "Vòng đời Admin tạo, xem, xóa danh mục riêng",
-      "techniques": [
-        "STATE",
-        "SCHEMA"
-      ],
-      "preconditions": [
-        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt.",
-        "Chạy cuối trên backend cô lập có thể reset. Dùng riêng ID từ thao tác tạo của ca."
-      ],
-      "steps": {
-        "before": [
-          {
-            "id": "login-admin",
-            "request": {
-              "method": "POST",
-              "path": "/api/login",
-              "body": {
-                "email": "{{seedAdminEmail}}",
-                "password": "{{seedAdminPassword}}"
-              }
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-login-admin-200"
-            },
-            "capture": {
-              "case_fr14_admin_token": [
-                "token"
-              ]
-            }
-          },
-          {
-            "id": "read-lifecycle-baseline",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "lifecycle-name-absent-before-create",
-                  "op": "matchingCount",
-                  "path": [],
-                  "where": {
-                    "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
-                  },
-                  "value": 0
-                }
-              ]
-            },
-            "capture": {
-              "case_fr14_baseline": []
-            }
-          }
-        ],
-        "after": [
-          {
-            "id": "read-before-delete",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "new-lifecycle-row",
-                  "op": "matchingCount",
-                  "path": [],
-                  "where": {
-                    "id": "{{case_fr14_created_id}}",
-                    "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
-                  },
-                  "value": 1
-                },
-                {
-                  "id": "new-id-unique",
-                  "op": "matchingCount",
-                  "path": [],
-                  "where": {
-                    "id": "{{case_fr14_created_id}}"
-                  },
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "id": "delete-created-category",
-            "request": {
-              "method": "DELETE",
-              "path": "/api/categories/{{case_fr14_created_id}}",
-              "bearerVariable": "case_fr14_admin_token"
-            },
-            "expected": {
-              "status": [
-                200,
-                204
-              ]
-            }
-          },
-          {
-            "id": "read-after-delete",
-            "request": {
-              "method": "GET",
-              "path": "/api/categories"
-            },
-            "expected": {
-              "status": 200,
-              "schemaRef": "category-list-200",
-              "assertions": [
-                {
-                  "id": "deleted-id-absent",
-                  "op": "matchingCount",
-                  "path": [],
-                  "where": {
-                    "id": "{{case_fr14_created_id}}"
-                  },
-                  "value": 0
-                },
-                {
-                  "id": "original-list-restored",
-                  "op": "equals",
-                  "path": [],
-                  "value": "{{case_fr14_baseline}}"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      "request": {
-        "bearerVariable": "case_fr14_admin_token",
-        "body": {
-          "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
-        }
-      },
-      "expected": {
-        "status": 200,
-        "schemaRef": "category-create-200"
-      },
-      "capture": {
-        "case_fr14_created_id": [
-          "id"
-        ]
-      },
-      "source": "AI",
-      "sourcePrompts": [
-        "P-049",
-        "P-050",
-        "P-051",
-        "P-052"
-      ],
-      "oracle": "FR",
-      "oracleRefs": [
-        "ST-05",
-        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
-        "FR-12 và SEC-03, README.md tại 85af3ba · thao tác ghi phải có JWT hợp lệ với role admin.",
-        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
-        "P-049 · Admin hợp lệ nhận 200, message Category created, ID và GET thấy danh mục mới.",
-        "P-050 · DELETE 200/204 và GET xác nhận mất dòng vừa tạo.",
-        "Stage 5 duyệt tại P-052 · schema response FR-14."
-      ],
-      "oracleReason": "FR-14 cho phép Admin thêm, xem và xóa. Mã và schema của từng bước theo P-049/P-050.",
-      "audit": {
-        "verdict": "INCOMPLETE",
-        "reason": "Bản gốc kiểm ID và tên trước DELETE nhưng baseline chưa chứng minh tên dành cho ca này chưa tồn tại.",
-        "revision": "Thêm kiểm tra tên lifecycle vắng ở GET baseline trước khi tạo để phân biệt dòng mới với dữ liệu có trước."
-      },
-      "status": "DRAFT",
+      "status": "APPROVED",
       "execution": {
         "mode": "REQUEST"
       },
@@ -5422,6 +4871,612 @@
       "execution": {
         "mode": "REQUEST",
         "note": "Đối chiếu ba GET trong report. Ghi số dòng Laptop, danh sách ID và trạng thái giữ nguyên hoặc tăng thêm sau từng lần POST. Nếu ID bị lặp hoặc một POST làm phát sinh nhiều dòng, lưu quan sát để triage."
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR14-041",
+      "title": "Vòng đời Admin tạo, xem, xóa danh mục riêng",
+      "techniques": [
+        "STATE",
+        "SCHEMA"
+      ],
+      "preconditions": [
+        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt.",
+        "Chạy cuối nhóm có danh sách hợp lệ, trước các ca đầu vào đã quan sát có thể lưu name null. Dùng backend cô lập có thể reset và chỉ dùng ID tạo bởi chính ca."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-lifecycle-baseline",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "lifecycle-name-absent-before-create",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
+                  },
+                  "value": 0
+                }
+              ]
+            },
+            "capture": {
+              "case_fr14_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-before-delete",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "new-lifecycle-row",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}",
+                    "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
+                  },
+                  "value": 1
+                },
+                {
+                  "id": "new-id-unique",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "delete-created-category",
+            "request": {
+              "method": "DELETE",
+              "path": "/api/categories/{{case_fr14_created_id}}",
+              "bearerVariable": "case_fr14_admin_token"
+            },
+            "expected": {
+              "status": [
+                200,
+                204
+              ]
+            }
+          },
+          {
+            "id": "read-after-delete",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "deleted-id-absent",
+                  "op": "matchingCount",
+                  "path": [],
+                  "where": {
+                    "id": "{{case_fr14_created_id}}"
+                  },
+                  "value": 0
+                },
+                {
+                  "id": "original-list-restored",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "name": "FR14-{{fr14RunId}}-vong-doi-cuoi"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "schemaRef": "category-create-200"
+      },
+      "capture": {
+        "case_fr14_created_id": [
+          "id"
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-049",
+        "P-050",
+        "P-051",
+        "P-052"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "ST-05",
+        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
+        "FR-12 và SEC-03, README.md tại 85af3ba · thao tác ghi phải có JWT hợp lệ với role admin.",
+        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
+        "P-049 · Admin hợp lệ nhận 200, message Category created, ID và GET thấy danh mục mới.",
+        "P-050 · DELETE 200/204 và GET xác nhận mất dòng vừa tạo.",
+        "Stage 5 duyệt tại P-052 · schema response FR-14."
+      ],
+      "oracleReason": "FR-14 cho phép Admin thêm, xem và xóa. Mã và schema của từng bước theo P-049/P-050.",
+      "audit": {
+        "verdict": "INCOMPLETE",
+        "reason": "Bản gốc kiểm ID và tên trước DELETE nhưng baseline chưa chứng minh tên dành cho ca này chưa tồn tại.",
+        "revision": "Thêm kiểm tra tên lifecycle vắng ở GET baseline trước khi tạo để phân biệt dòng mới với dữ liệu có trước."
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR14-015",
+      "title": "Body có trường dư nhưng thiếu name",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-baseline",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-after-post",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "catalog-unchanged",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "description": "fixture"
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          200
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-049",
+        "P-050",
+        "P-051",
+        "P-052"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "N-14 / ST-03",
+        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
+        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
+        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
+        "Stage 5 duyệt tại P-052 · schema response FR-14."
+      ],
+      "oracleReason": "FR-14 bắt buộc tên hợp lệ. Mã 400 hoặc 200 không tạo lấy theo gate đã duyệt.",
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Thiếu name dù có field dư, kiểm mã và GET chứng minh không tạo.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR14-020",
+      "title": "Name là null",
+      "techniques": [
+        "DOMAIN"
+      ],
+      "preconditions": [
+        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-baseline",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-after-post",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "catalog-unchanged",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {
+          "name": null
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          200
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-049",
+        "P-050",
+        "P-051",
+        "P-052"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "N-19 / ST-03",
+        "API specification, dòng 104 tại 85af3ba · JSON name trên POST /api/categories.",
+        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
+        "Stage 5 duyệt tại P-052 · schema response FR-14."
+      ],
+      "oracleReason": "P-050 áp dụng quy ước không chấp nhận null/sai kiểu. GET phải giữ snapshot.",
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Giữ JSON null tách chuỗi rỗng và theo oracle không tạo.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR14-026",
+      "title": "Body JSON là object rỗng",
+      "techniques": [
+        "DOMAIN",
+        "STATE"
+      ],
+      "preconditions": [
+        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-baseline",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-after-post",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "catalog-unchanged",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "body": {}
+      },
+      "expected": {
+        "status": [
+          400,
+          200
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-049",
+        "P-050",
+        "P-051",
+        "P-052"
+      ],
+      "oracle": "FR",
+      "oracleRefs": [
+        "B-01 / ST-03",
+        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
+        "P-050/P-051 · Hai nhánh 400 hoặc 200 khi name không hợp lệ đều yêu cầu không phát sinh dòng.",
+        "Stage 5 duyệt tại P-052 · schema response FR-14."
+      ],
+      "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Body object rỗng theo lớp name thiếu, có GET trước và sau.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "FR14-027",
+      "title": "Body JSON dài 0 byte",
+      "techniques": [
+        "DOMAIN",
+        "STATE"
+      ],
+      "preconditions": [
+        "Chạy tuần tự trên backend cô lập dùng riêng cho bài. Cấp fr14RunId duy nhất cho mỗi lượt."
+      ],
+      "steps": {
+        "before": [
+          {
+            "id": "login-admin",
+            "request": {
+              "method": "POST",
+              "path": "/api/login",
+              "body": {
+                "email": "{{seedAdminEmail}}",
+                "password": "{{seedAdminPassword}}"
+              }
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-login-admin-200"
+            },
+            "capture": {
+              "case_fr14_admin_token": [
+                "token"
+              ]
+            }
+          },
+          {
+            "id": "read-baseline",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200"
+            },
+            "capture": {
+              "case_fr14_baseline": []
+            }
+          }
+        ],
+        "after": [
+          {
+            "id": "read-after-post",
+            "request": {
+              "method": "GET",
+              "path": "/api/categories"
+            },
+            "expected": {
+              "status": 200,
+              "schemaRef": "category-list-200",
+              "assertions": [
+                {
+                  "id": "catalog-unchanged",
+                  "op": "equals",
+                  "path": [],
+                  "value": "{{case_fr14_baseline}}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "bearerVariable": "case_fr14_admin_token",
+        "rawBody": "",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "expected": {
+        "status": [
+          400,
+          200
+        ]
+      },
+      "source": "AI",
+      "sourcePrompts": [
+        "P-049",
+        "P-050",
+        "P-051",
+        "P-052"
+      ],
+      "oracle": "CONVENTION",
+      "oracleRefs": [
+        "B-02 / ST-03",
+        "FR-14, README.md dòng 186–189 tại 85af3ba · tên bắt buộc, không được để trống.",
+        "P-051 · Body 0 byte theo oracle name thiếu.",
+        "Stage 5 duyệt tại P-052 · schema response FR-14."
+      ],
+      "oracleReason": "Chấp nhận các mã đã chốt chỉ khi GET cho thấy danh sách giữ nguyên.",
+      "audit": {
+        "verdict": "VALID",
+        "reason": "Dùng rawBody 0 byte với media type JSON và đúng oracle name thiếu.",
+        "revision": null
+      },
+      "status": "APPROVED",
+      "execution": {
+        "mode": "REQUEST"
       },
       "knownBug": null
     },

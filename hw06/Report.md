@@ -59,11 +59,19 @@ Tôi rà lượt strict ban đầu có **14 pass / 34 fail** và chốt nới or
 
 | Bước | Kết quả và minh chứng |
 | --- | --- |
-| 1. Sinh test case với AI theo từng bước | Chưa thực hiện |
-| 2. Audit và sửa từng test case AI sinh | Chưa thực hiện |
-| 3. Bổ sung test case do sinh viên viết | Chưa thực hiện |
-| 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | Chưa thực hiện |
-| 5. Báo lỗi và gắn minh chứng | Chưa thực hiện |
+| 1. Sinh test case với AI theo từng bước | 41 ca qua ba gate, có phân hoạch/boundary, trạng thái, SEC và schema. [Raw stage và bảng phủ](ai/raw/fr14-categories/06-combine-P-052.md) |
+| 2. Audit và sửa từng test case AI sinh | 32 VALID, 8 INCOMPLETE, 1 INVALID sau triage. [AI Audit Report](ai/AI_Audit_Report.md#44-thống-kê-test-case-fr-14) · [Bộ ca](cases/fr14-categories.json) |
+| 3. Bổ sung test case do sinh viên viết | Năm ca bổ sung, gồm ba chuỗi HTTP và hai ca MANUAL chờ chạy tay. |
+| 4. Thực thi, ghi kết quả và dẫn báo cáo chạy | 44 ca tự động. Lượt strict cuối 31 pass, 13 fail, 0 skip. [HTML Requests](reports/fr14-categories/requests.html) · [JSON tổng hợp](reports/fr14-categories/summary.json) · [CSV đầu vào](data/fr14-categories-requests.csv) |
+| 5. Báo lỗi và gắn minh chứng | Ba nhóm lỗi có bằng chứng HTTP. [Tổng hợp lỗi FR-14](#fr-14--ba-nhóm-lỗi-quan-sát-qua-http) |
+
+Ba lượt đều chạy trên backend cô lập xuất từ Git với npm ci theo lockfile. Seed có 5 sản phẩm, 3 danh mục và Laptop ID 2. Preflight xác nhận đăng nhập lấy được một JWT Admin và một JWT User. Newman strict giữ trọn các chuỗi fixture và GET, vì vậy CSV là bản trích đầu vào của 44 ca và không được dùng làm iteration data. Hai ca MANUAL nằm ngoài lượt thực thi.
+
+| Nhóm triage | Kết quả |
+| --- | --- |
+| (a) Lỗi SUT | Giữ strict cho 2 ca RBAC, 9 ca tên bắt buộc và 2 ca 500 do body không được parse. Cả 13 ca vẫn fail. |
+| (b) Oracle để mở | FR14-021–025 lưu lần lượt tên chuỗi 0, 123, 1, [object Object], [object Object]. Tôi chốt 200 và kiểm đọc lại chuỗi không rỗng theo ID. Các oracle trùng tên, dài, Unicode, ký tự đặc biệt và trường dư đã theo nhánh 200, đều pass sau khi xử lý fixture. [P-055](ai/PromptLog.md#p-055) |
+| (c) Môi trường và fixture | Lượt đầu có 14 pass, 30 fail. Các dòng name null ở FR14-015/020/026/027 làm các ca FR14-028, 031–037, 039–041 và S03 fail schema danh sách dù assertion nghiệp vụ đạt. Chuyển bốn ca này về cuối. Ca lifecycle kết thúc nhóm dùng danh sách sạch. Lượt chỉ đổi thứ tự có 26 pass, 18 fail. [JSON đầu](reports/fr14-categories/before-triage/summary.json) · [JSON đổi thứ tự](reports/fr14-categories/fixture-order/summary.json) |
 
 ## 3. Postman và Newman
 
@@ -135,6 +143,16 @@ Fixture tạm ở T01 kiểm được validate, build collection và CSV, chạy
 | [#8](https://github.com/tranquocvy/eshop-sut-HW06/issues/8) · Tin giá client | Theo oracle toàn vẹn giá đã duyệt, API từ chối giá lệch hoặc lưu đơn giá catalog. POST 200 và GET trả giá client, gồm giá rất thấp, 0 và giá âm. | FR07-020, 021, 022, 023, 024, S02 | [HTML Requests](reports/fr07-cart/requests.html) · [Ảnh Issue #8](evidence/bugs/bug08-client-price-tampering/fr07-022-response-price-0.01.png) |
 
 FR07-040 gắn assertion số dòng với [#7](https://github.com/tranquocvy/eshop-sut-HW06/issues/7) và assertion giá với [#8](https://github.com/tranquocvy/eshop-sut-HW06/issues/8). FR07-S01 gắn assertion gộp kiêm kiểm tên và giá với [#7](https://github.com/tranquocvy/eshop-sut-HW06/issues/7).
+
+### FR-14 · Ba nhóm lỗi quan sát qua HTTP
+
+| Lỗi | Expected | Actual ở lượt cuối | Ca và bằng chứng |
+| --- | --- | --- | --- |
+| RBAC FR-12/SEC-03 | JWT role User nhận 403 và danh mục không đổi. | POST 200 tạo danh mục ID 32. DELETE 200 xóa danh mục fixture ID 35. GET xác nhận cả hai thay đổi. | FR14-038, FR14-S01 · [HTML Requests](reports/fr14-categories/requests.html) |
+| Tên bắt buộc FR-14 | Thiếu, null, rỗng hoặc toàn khoảng trắng bị từ chối hoặc không tạo dòng. | POST 200 và GET có dòng mới mang name null, rỗng hoặc chỉ whitespace. FR14-016 lưu name rỗng ở ID 18. | FR14-015–020, FR14-026/027, FR14-S02 · [HTML Requests](reports/fr14-categories/requests.html) |
+| Unhandled error khi body không được parse | Media type sai trả 400/415 và danh sách giữ nguyên. | text/plain và form đều trả 500 HTML. Phản hồi nêu lỗi đọc name vì req.body chưa được xác định. Danh sách giữ nguyên. | FR14-029/030 · [HTML Requests](reports/fr14-categories/requests.html) |
+
+Để lấy minh chứng, FR14-038 có bước login-user, phản hồi tạo 200 và GET chứa ID trả từ POST. FR14-016 có body name rỗng, phản hồi tạo 200 và GET chứa dòng name rỗng. Hai ca này có thể đối chiếu qua tên bước trong HTML.
 
 ## 7. Kết luận
 
