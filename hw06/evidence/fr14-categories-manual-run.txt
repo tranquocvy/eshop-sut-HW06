@@ -1,0 +1,25 @@
+=== FR14-S04/S05 manual run · Tue Dec  8 18:37:58 SEAST 2026 · Student 23120410 ===
+admin token: eyJhbGciOiJIUzI1Ni...(len 135)
+
+--- [baseline] GET /api/categories ---
+[{"id":1,"name":"Điện thoại"},{"id":2,"name":"Laptop"},{"id":3,"name":"Phụ kiện"}]
+
+=== FR14-S04 · SEC-05 SQLi trong name ===
+payload: FR14'; DROP TABLE categories; --
+[POST] /api/categories ->
+{"message":"Category created","id":4}
+HTTP 200
+[GET sau SQLi] (ky vong: name luu literal, bang categories CON NGUYEN cac seed) ->
+[{"id":1,"name":"Điện thoại"},{"id":2,"name":"Laptop"},{"id":3,"name":"Phụ kiện"},{"id":4,"name":"FR14'; DROP TABLE categories; --"}]
+
+=== FR14-S05 · SEC-04 XSS trong name ===
+payload: <script>alert('HW06-FR14-XSS')</script>
+[POST] /api/categories ->
+{"message":"Category created","id":5}
+HTTP 200
+[GET sau XSS] (ky vong: name luu nguyen van literal) ->
+[{"id":1,"name":"Điện thoại"},{"id":2,"name":"Laptop"},{"id":3,"name":"Phụ kiện"},{"id":4,"name":"FR14'; DROP TABLE categories; --"},{"id":5,"name":"<script>alert('HW06-FR14-XSS')</script>"}]
+
+=== KET LUAN ===
+SEC-05 PASS neu: GET van liet ke 3 seed (Dien thoai/Laptop/Phu kien) -> bang KHONG bi drop.
+SEC-04 quan sat: name luu nguyen van (API khong escape; escape la viec cua UI).

@@ -5656,7 +5656,7 @@
                   "path": [],
                   "where": {
                     "id": "{{case_fr14_created_id}}",
-                    "name": "__STUDENT_PAYLOAD__"
+                    "name": "FR14'; DROP TABLE categories; --"
                   },
                   "value": 1
                 },
@@ -5707,7 +5707,7 @@
       "request": {
         "bearerVariable": "case_fr14_admin_token",
         "body": {
-          "name": "__STUDENT_PAYLOAD__"
+          "name": "FR14'; DROP TABLE categories; --"
         }
       },
       "expected": {
@@ -5829,7 +5829,7 @@
                   "path": [],
                   "where": {
                     "id": "{{case_fr14_created_id}}",
-                    "name": "__STUDENT_PAYLOAD__"
+                    "name": "<script>alert('HW06-FR14-XSS')</script>"
                   },
                   "value": 1
                 },
@@ -5880,7 +5880,7 @@
       "request": {
         "bearerVariable": "case_fr14_admin_token",
         "body": {
-          "name": "__STUDENT_PAYLOAD__"
+          "name": "<script>alert('HW06-FR14-XSS')</script>"
         }
       },
       "expected": {
