@@ -50,6 +50,8 @@ Pipeline FR-02 chạy Newman trên Ubuntu với Node 20 và lưu HTML làm artif
 
 Điểm tự chấm dự kiến theo mức sinh viên cung cấp cho bản rà soát. Tiến độ các hạng mục còn lại được ghi trong báo cáo.
 
+**Hạng mục khuyến khích chưa thực hiện:** video demo Agent Skill — đề chỉ *khuyến khích* (encouraged), không bắt buộc, nên không ảnh hưởng điểm. Sơ đồ và giả mã (bắt buộc) đã nộp đủ.
+
 ## Hồ sơ bài nộp
 
 - [Báo cáo kiểm thử API](Report.md)

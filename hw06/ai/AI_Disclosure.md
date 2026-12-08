@@ -12,7 +12,7 @@
 | Mã bài tập | HW06-AI |
 | Tên bài tập | API Testing |
 | Chính sách AI | Open |
-| Cấp độ AI (1–5) | |
+| Cấp độ AI (1–5) | 4 |
 | Ngày lập khai báo | 06/12/2026, cập nhật 08/12/2026 |
 | Họ tên sinh viên | TRẦN QUỐC VỸ |
 | MSSV | 23120410 |

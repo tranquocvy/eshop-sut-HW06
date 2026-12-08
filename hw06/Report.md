@@ -201,6 +201,8 @@ FR14-S01 gắn Issue #9 cho main:status và hai assertion GET bị fail. Các as
 
 Ba API có 159 ca thiết kế, trong đó 142 ca do AI sinh và 17 ca do tôi bổ sung. Newman strict đã chạy 153 ca, ghi 107 pass và 46 fail. 46 ca fail liên kết tới 11 Issue theo từng assertion. Bằng chứng HTTP bao phủ lỗi khóa và lộ thông tin ở login, sai bất biến giỏ, thiếu kiểm quyền danh mục, kiểm tên và xử lý media type. Báo cáo ghi riêng các ca thủ công và các lượt chỉ dùng để xác minh chế độ skip.
 
+Hạng mục khuyến khích chưa thực hiện: video demo Agent Skill — đề chỉ khuyến khích chứ không bắt buộc, nên không làm. Các tài liệu bắt buộc, gồm sơ đồ và giả mã của trình sinh test, đã nộp đủ.
+
 ## 8. Phụ lục AI và lịch sử commit
 
 - [Prompt Log · Codex](ai/PromptLog.md)
